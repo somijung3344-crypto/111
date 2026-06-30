@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Wellness &amp; Workout Guide | Verdant Table</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "inverse-primary": "#a1d494",
+                        "tertiary": "#553112",
+                        "on-primary-container": "#9dd090",
+                        "surface-container-low": "#f2f4f2",
+                        "primary-container": "#2d5a27",
+                        "surface": "#f8faf8",
+                        "error-container": "#ffdad6",
+                        "on-primary-fixed-variant": "#23501e",
+                        "inverse-on-surface": "#eff1ef",
+                        "error": "#ba1a1a",
+                        "surface-container-high": "#e6e9e7",
+                        "primary-fixed-dim": "#a1d494",
+                        "on-error-container": "#93000a",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed-dim": "#f4bb92",
+                        "surface-container-highest": "#e1e3e1",
+                        "surface-variant": "#e1e3e1",
+                        "inverse-surface": "#2e3130",
+                        "background": "#f8faf8",
+                        "tertiary-fixed": "#ffdcc5",
+                        "outline-variant": "#c2c9bb",
+                        "on-secondary-fixed": "#2f1400",
+                        "secondary-container": "#ffab69",
+                        "on-secondary-fixed-variant": "#6f3800",
+                        "on-error": "#ffffff",
+                        "on-surface": "#191c1b",
+                        "surface-tint": "#3b6934",
+                        "secondary-fixed-dim": "#ffb780",
+                        "surface-container": "#eceeec",
+                        "on-secondary-container": "#783d01",
+                        "primary": "#154212",
+                        "on-tertiary-fixed-variant": "#653d1e",
+                        "on-background": "#191c1b",
+                        "on-tertiary-container": "#f0b78f",
+                        "surface-dim": "#d8dad9",
+                        "on-primary-fixed": "#002201",
+                        "on-primary": "#ffffff",
+                        "on-surface-variant": "#42493e",
+                        "tertiary-container": "#704727",
+                        "secondary-fixed": "#ffdcc4",
+                        "primary-fixed": "#bcf0ae",
+                        "outline": "#72796e",
+                        "surface-bright": "#f8faf8",
+                        "secondary": "#8e4e14",
+                        "on-tertiary-fixed": "#301400"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-max": "1280px",
+                        "gutter": "24px",
+                        "margin-desktop": "40px",
+                        "margin-mobile": "16px",
+                        "unit": "8px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "display-lg": ["Playfair Display"],
+                        "display-lg-mobile": ["Playfair Display"],
+                        "headline-md": ["Playfair Display"],
+                        "body-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-sm": ["Playfair Display"],
+                        "label-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "display-lg-mobile": ["36px", {"lineHeight": "42px", "fontWeight": "700"}],
+                        "headline-md": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                        "headline-sm": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.03em", "fontWeight": "500"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md overflow-x-hidden">
+<!-- TopNavBar Navigation Shell -->
+<header class="w-full top-0 sticky z-50 bg-surface-container-lowest/80 backdrop-blur-md shadow-sm">
+<nav class="flex justify-between items-center px-margin-desktop py-4 max-w-container-max mx-auto">
+<div class="text-headline-md font-headline-md font-bold text-primary">Verdant Table</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-on-surface-variant font-label-md hover:text-primary transition-colors duration-200" href="#">Home</a>
+<a class="text-on-surface-variant font-label-md hover:text-primary transition-colors duration-200" href="#">Recipes</a>
+<a class="text-on-surface-variant font-label-md hover:text-primary transition-colors duration-200" href="#">Calorie Calculator</a>
+<a class="text-on-surface-variant font-label-md hover:text-primary transition-colors duration-200" href="#">Wellness Tips</a>
+<a class="text-primary font-label-md border-b-2 border-primary pb-1 transition-colors duration-200" href="#">Workout Guide</a>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex items-center bg-surface-container rounded-full px-4 py-1.5 gap-2 border border-outline-variant/30">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-label-md w-32 placeholder:text-on-surface-variant" placeholder="Search..." type="text"/>
+</div>
+<button class="scale-95 active:scale-90 transition-transform p-2 rounded-full hover:bg-surface-container">
+<span class="material-symbols-outlined text-primary">person</span>
+</button>
+<button class="md:hidden p-2">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</nav>
+</header>
+<main class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop pt-12 pb-24">
+<!-- Hero Header -->
+<div class="mb-16 text-center max-w-3xl mx-auto">
+<span class="inline-block px-4 py-1.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm uppercase tracking-widest mb-4">The Vitality Portal</span>
+<h1 class="text-display-lg-mobile md:text-display-lg font-display-lg text-primary mb-6">Nourish Your Body, Elevate Your Spirit.</h1>
+<p class="text-body-lg text-on-surface-variant">A curated synergy of mindful living practices and efficient movement patterns designed to fit seamlessly into your day.</p>
+</div>
+<!-- Split Layout Container -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+<!-- Left Side: Healthy Living Tips (Magazine Style) -->
+<section class="lg:col-span-7 space-y-12">
+<div class="flex items-center justify-between border-b border-outline-variant pb-4">
+<h2 class="text-headline-sm font-headline-sm text-primary">Healthy Living Tips</h2>
+<a class="text-label-md text-secondary hover:underline flex items-center gap-1" href="#">View Archive <span class="material-symbols-outlined text-[16px]">arrow_forward</span></a>
+</div>
+<!-- Main Feature Tip -->
+<article class="group cursor-pointer">
+<div class="relative rounded-xl overflow-hidden aspect-[16/10] mb-6 shadow-md transition-all duration-500 group-hover:shadow-xl">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover:scale-105" data-alt="A serene morning scene with soft sunlight filtering through a minimalist linen-curtained window onto a wooden nightstand with a glass of water and a journal. The aesthetic is clean, organic, and calm, reflecting a high-end wellness brand's focus on restorative sleep and morning rituals." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAPr9M4McM9tiKZf_l0114u4xjfwmh6mBBaGQ1EqbeYz8Uy-9QBLGiW6MhaRRiT70dK3v4FmRly336ttSgQ3z0KZM6XGC5C2R71Vc3eDnHWDqfjcNLiiNrifeOJuAqggKaKC2pwJ2QW-HYVZeeHx8n8zCQedaoFPvJMhmj21nX6VliSq7CqBH7orJQj9cIfNxUeRvqKAf-nBUGPk-AoyHGN1Y-PRAwnlRJllVKskYBO0hLJw_nFQUuiVOmvI9-kx9nStjLLTJxzY3A')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex flex-col justify-end p-8">
+<span class="text-white/80 font-label-sm mb-2">Restorative Practices • 8 min read</span>
+<h3 class="text-white text-headline-sm font-headline-sm mb-2">The Circadian Code: Master Your Sleep Architecture</h3>
+</div>
+</div>
+<p class="text-body-md text-on-surface-variant leading-relaxed">Understanding the delicate balance of light exposure and melatonin production isn't just about feeling rested—it's the foundation of metabolic health and cognitive longevity...</p>
+</article>
+<!-- Bento Style Tips Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<article class="flex flex-col gap-4 group">
+<div class="aspect-square rounded-lg overflow-hidden bg-surface-container-high relative">
+<div class="w-full h-full bg-cover bg-center group-hover:scale-110 transition-transform duration-500" data-alt="Close-up macro shot of fresh water being poured into a sleek, minimalist crystal glass with a slice of cucumber and mint. The lighting is bright and crisp, highlighting water droplets and refraction to evoke a sense of pure hydration and refreshing vitality." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAL-P_YlYP2Bdc2N1jFlVzho29BhxBfPqzo-G-6FlERA5WDDekNHEkl1gL4pXr2iWMuWCl_UxyYkxjL-FLHDqX156jdwHRu3_dfl74yBg1gN6WppZTQIlqY8iS0r1lHxN8MA8YbQQZOyewmT5YIfMFKdIKZhCF18qiBuvAtbQu_hiJ6WefLvjQywvEp5qGjZAXKjZxlxYUQsaQBuma9euMWepXPqMBOwetw4FyFgFLHO6jGmTSCI_ZJI5sH9IrC3guIGrWKWnD3OP0')"></div>
+<span class="absolute top-4 left-4 bg-white/90 px-3 py-1 rounded-full text-label-sm text-primary font-bold shadow-sm">Nutrition</span>
+</div>
+<div>
+<h4 class="text-headline-sm font-headline-sm text-primary group-hover:text-secondary transition-colors">Beyond H2O: Smart Hydration</h4>
+<p class="text-label-md text-on-surface-variant mt-2">Why electrolytes matter more than the quantity of water you drink daily.</p>
+</div>
+</article>
+<article class="flex flex-col gap-4 group">
+<div class="aspect-square rounded-lg overflow-hidden bg-surface-container-high relative">
+<div class="w-full h-full bg-cover bg-center group-hover:scale-110 transition-transform duration-500" data-alt="A focused young woman in a sage green yoga set practicing mindfulness in a sun-drenched, minimalist studio. She is sitting in a meditative pose with a soft focus on her peaceful expression, surrounded by natural oak and indoor plants. The mood is tranquil and premium." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDw39uspEV3nwgoBvMuCogH29Qtj_bXKbujgCzwUT1iucPKzaQxAIq78Qziumdi23TmdMhuMXG8GUt6C-v2n7OkILCMLX5weMcgUHbP5C1IaKOiutnCukH9agLWAt2fKbYKahOtV44gQ3TIQlXlKz00bjKD7er84-_l1V1YLZ0T4O6YPzdGocIss7URUoTWZm4_-FI_QNPktoLMjWi6DoYJHyTgPvUePznvSc309ufAwZ7dZE6k44C8_pAU-OZhYgbBlU4D6YYu5J0')"></div>
+<span class="absolute top-4 left-4 bg-white/90 px-3 py-1 rounded-full text-label-sm text-primary font-bold shadow-sm">Mindfulness</span>
+</div>
+<div>
+<h4 class="text-headline-sm font-headline-sm text-primary group-hover:text-secondary transition-colors">Digital Detox Protocols</h4>
+<p class="text-label-md text-on-surface-variant mt-2">Managing cortisol levels in an always-on world through micro-boundaries.</p>
+</div>
+</article>
+</div>
+</section>
+<!-- Right Side: Quick Home Workouts (Card Layout) -->
+<section class="lg:col-span-5 bg-surface-container-low rounded-3xl p-8 md:p-10">
+<div class="flex items-center justify-between mb-8">
+<h2 class="text-headline-sm font-headline-sm text-primary">Quick Workouts</h2>
+<span class="material-symbols-outlined text-primary cursor-pointer">tune</span>
+</div>
+<div class="space-y-6">
+<!-- Exercise Card 1 -->
+<div class="bg-surface rounded-2xl p-4 flex gap-4 items-center shadow-sm hover:shadow-md transition-shadow group cursor-pointer border border-outline-variant/20">
+<div class="w-24 h-24 rounded-xl overflow-hidden shrink-0 relative">
+<div class="w-full h-full bg-cover bg-center" data-alt="A cinematic action shot of a person doing a high-intensity mountain climber exercise on a professional dark grey yoga mat. The lighting is dramatic, high-contrast, showcasing muscle definition and sweat, suggesting a high-energy home workout session." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA-L9huvUlRP7xHubj-OZDvU4K3BNSrYfh_c_8yYIq3f-Kvpj5YOMmVACzrzKDDsFJwrAyn9xbfTcWlQdKLgG77mx_TAYF0wvvEMPv-4s85Dp4j-z8BN7og6aK4zGoP8HaUiw2kfFlw1zGSYP21eEATjxxsSj-jfyXu9GNkw6zyLq-QaM05vRseEqS-zz-XpFXtZOenlxGwN3yIsdfnH0KNQ4KEL2sEXxaZ0lF7d8b4BMU1MrHA6h2obC36qsvZRPehRklXK6nfXHQ')"></div>
+<div class="absolute inset-0 flex items-center justify-center bg-black/20 group-hover:bg-black/10 transition-colors">
+<span class="material-symbols-outlined text-white text-3xl" style="font-variation-settings: 'FILL' 1;">play_circle</span>
+</div>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start">
+<h5 class="font-bold text-on-surface">Core Ignition Flow</h5>
+<span class="bg-tertiary-fixed text-on-tertiary-fixed px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider">Advanced</span>
+</div>
+<p class="text-label-sm text-on-surface-variant mt-1">15 Mins • High Intensity</p>
+<div class="flex gap-2 mt-2">
+<span class="bg-surface-container text-on-surface-variant px-2 py-0.5 rounded-full text-[10px]">No Equipment</span>
+<span class="bg-surface-container text-on-surface-variant px-2 py-0.5 rounded-full text-[10px]">Fat Burn</span>
+</div>
+</div>
+</div>
+<!-- Exercise Card 2 -->
+<div class="bg-surface rounded-2xl p-4 flex gap-4 items-center shadow-sm hover:shadow-md transition-shadow group cursor-pointer border border-outline-variant/20">
+<div class="w-24 h-24 rounded-xl overflow-hidden shrink-0 relative">
+<div class="w-full h-full bg-cover bg-center" data-alt="A peaceful image of a person stretching their hamstrings with a yoga strap in a bright, modern living room. The aesthetic is soft and inviting, with warm wood tones and a large Monstera plant in the background, representing a recovery or flexibility-focused session." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBwjUDAQOiNfiDqpDYUrxRJ2U1erzoAL4d5xcFikSYs3gyH4531GGThDMeUjiZNrHb_BRq8WWn6fTRUHzZ-8FuS1XqMjWOlxVxZurT0ZZyzpJqR11RKtkuZ6BxyFfsGAV_F7pHaJUbzm8YQX2avKSWIOICvKvYRdXx9G6Mipu9tQPd7iKFs5MPPqPfOF7rC5mwP-IpU1Xi7F7EqpO-GXW0ETjHWN8uFZ2CtAATF-2ozSAKC02OwzY5KDkPh2UGU5sLMs_rY8fXeJi8')"></div>
+<div class="absolute inset-0 flex items-center justify-center bg-black/20 group-hover:bg-black/10 transition-colors">
+<span class="material-symbols-outlined text-white text-3xl" style="font-variation-settings: 'FILL' 1;">play_circle</span>
+</div>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start">
+<h5 class="font-bold text-on-surface">Sunrise Mobility</h5>
+<span class="bg-primary-fixed text-on-primary-fixed px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider">Beginner</span>
+</div>
+<p class="text-label-sm text-on-surface-variant mt-1">10 Mins • Flexibility</p>
+<div class="flex gap-2 mt-2">
+<span class="bg-surface-container text-on-surface-variant px-2 py-0.5 rounded-full text-[10px]">Active Recovery</span>
+<span class="bg-surface-container text-on-surface-variant px-2 py-0.5 rounded-full text-[10px]">Joint Health</span>
+</div>
+</div>
+</div>
+<!-- Exercise Card 3 -->
+<div class="bg-surface rounded-2xl p-4 flex gap-4 items-center shadow-sm hover:shadow-md transition-shadow group cursor-pointer border border-outline-variant/20">
+<div class="w-24 h-24 rounded-xl overflow-hidden shrink-0 relative">
+<div class="w-full h-full bg-cover bg-center" data-alt="Action shot of a person performing air squats in a sunlit home gym. The individual is wearing high-performance athletic wear in a terracotta shade. The scene is clean, empowering, and focuses on form and strength within a domestic setting." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBAZ96Lmuq7lkN2f9bgmEcwQX3--Y2aHP4wpBPq7HNX4BI_nkKiumEPNeqr5tF3Tat_91v8KxdO8fzqtcSTCxggonFT6G23bP_kihOAIKsYwOGC2tqIMrDXhmhawpVI8SQy5XxPVmQ8ROSXDNb0i_tJPyTtMqvFuG0w0D8A_UAYW5G6ODn2gIcaZY1mosUHCPDQVPr7Z4AGQWU1nWyPSiPYpYDvu8fT4YtH8IPfbdyeejQWQY53A_Q-uiEHOrYMwEtLQo1G7A4viNE')"></div>
+<div class="absolute inset-0 flex items-center justify-center bg-black/20 group-hover:bg-black/10 transition-colors">
+<span class="material-symbols-outlined text-white text-3xl" style="font-variation-settings: 'FILL' 1;">play_circle</span>
+</div>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start">
+<h5 class="font-bold text-on-surface">Lower Body Sculpt</h5>
+<span class="bg-secondary-fixed text-on-secondary-fixed px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider">Intermediate</span>
+</div>
+<p class="text-label-sm text-on-surface-variant mt-1">20 Mins • Strength</p>
+<div class="flex gap-2 mt-2">
+<span class="bg-surface-container text-on-surface-variant px-2 py-0.5 rounded-full text-[10px]">Glutes &amp; Quads</span>
+<span class="bg-surface-container text-on-surface-variant px-2 py-0.5 rounded-full text-[10px]">Calorie Burn</span>
+</div>
+</div>
+</div>
+<!-- CTA for personalized guide -->
+<div class="mt-12 bg-primary p-8 rounded-2xl text-white relative overflow-hidden group">
+<div class="relative z-10">
+<h4 class="text-headline-sm font-headline-sm mb-4">Want a custom plan?</h4>
+<p class="text-body-md opacity-90 mb-6 leading-relaxed">Tell us your goals, and our experts will curate a 4-week wellness journey tailored specifically for you.</p>
+<button class="bg-on-primary text-primary px-6 py-2.5 rounded-lg font-label-md hover:bg-primary-fixed transition-colors">Build My Guide</button>
+</div>
+<span class="material-symbols-outlined absolute -bottom-4 -right-4 text-9xl opacity-10 group-hover:rotate-12 transition-transform duration-700">fitness_center</span>
+</div>
+</div>
+</section>
+</div>
+<!-- Weekly Wellness Stats / Infographic Section -->
+<section class="mt-24 border-t border-outline-variant pt-16">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="flex flex-col items-center text-center p-6 bg-surface-container-lowest rounded-2xl shadow-sm">
+<span class="material-symbols-outlined text-secondary text-4xl mb-4">local_drink</span>
+<h6 class="text-label-md font-bold text-on-surface">Daily Hydration Goal</h6>
+<div class="mt-4 relative w-24 h-24">
+<svg class="w-full h-full transform -rotate-90">
+<circle class="text-surface-container-high" cx="48" cy="48" fill="transparent" r="40" stroke="currentColor" stroke-width="8"></circle>
+<circle class="text-secondary" cx="48" cy="48" fill="transparent" r="40" stroke="currentColor" stroke-dasharray="251.2" stroke-dashoffset="62.8" stroke-width="8"></circle>
+</svg>
+<div class="absolute inset-0 flex items-center justify-center font-bold text-primary">75%</div>
+</div>
+<p class="mt-4 text-label-sm text-on-surface-variant">2.1L / 2.8L achieved today</p>
+</div>
+<div class="flex flex-col items-center text-center p-6 bg-surface-container-lowest rounded-2xl shadow-sm">
+<span class="material-symbols-outlined text-primary text-4xl mb-4">bolt</span>
+<h6 class="text-label-md font-bold text-on-surface">Calorie Expenditure</h6>
+<div class="mt-6 w-full space-y-3">
+<div class="w-full bg-surface-container-high rounded-full h-4 relative overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 82%"></div>
+</div>
+<div class="flex justify-between text-[11px] font-bold text-on-surface-variant">
+<span>ACTIVE BURN</span>
+<span>1,420 / 1,800 KCAL</span>
+</div>
+</div>
+<p class="mt-6 text-label-sm text-on-surface-variant">You're 15% more active than last week!</p>
+</div>
+<div class="flex flex-col items-center text-center p-6 bg-surface-container-lowest rounded-2xl shadow-sm">
+<span class="material-symbols-outlined text-tertiary text-4xl mb-4">nights_stay</span>
+<h6 class="text-label-md font-bold text-on-surface">Sleep Quality</h6>
+<div class="mt-4 flex items-end gap-1 h-24">
+<div class="w-3 bg-tertiary-fixed h-1/2 rounded-t-sm"></div>
+<div class="w-3 bg-tertiary-fixed h-3/4 rounded-t-sm"></div>
+<div class="w-3 bg-tertiary-fixed h-2/3 rounded-t-sm"></div>
+<div class="w-3 bg-tertiary h-full rounded-t-sm"></div>
+<div class="w-3 bg-tertiary-fixed h-4/5 rounded-t-sm"></div>
+<div class="w-3 bg-tertiary-fixed h-3/5 rounded-t-sm"></div>
+<div class="w-3 bg-tertiary-fixed h-5/6 rounded-t-sm"></div>
+</div>
+<p class="mt-6 text-label-sm text-on-surface-variant">7h 42m avg. duration (Deep Sleep: 22%)</p>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full bg-surface-container-low dark:bg-on-background">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter px-margin-desktop py-12 max-w-container-max mx-auto">
+<div>
+<div class="text-headline-sm font-headline-sm font-bold text-primary mb-4">Verdant Table</div>
+<p class="text-body-md text-on-surface-variant">Nourishing your body, mind, and spirit.</p>
+<p class="text-label-sm text-on-surface-variant mt-8">© 2024 Verdant Table. All rights reserved.</p>
+</div>
+<div class="flex flex-col gap-3">
+<h4 class="text-label-md font-bold text-primary uppercase tracking-widest mb-2">Explore</h4>
+<a class="text-on-surface-variant text-label-sm hover:text-secondary transition-colors" href="#">Newsletter Signup</a>
+<a class="text-on-surface-variant text-label-sm hover:text-secondary transition-colors" href="#">About Us</a>
+<a class="text-on-surface-variant text-label-sm hover:text-secondary transition-colors" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant text-label-sm hover:text-secondary transition-colors" href="#">Contact</a>
+</div>
+<div>
+<h4 class="text-label-md font-bold text-primary uppercase tracking-widest mb-4">Social Community</h4>
+<div class="flex gap-4">
+<a class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center hover:bg-primary transition-all group" href="#">
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant group-hover:text-white">public</span>
+</a>
+<a class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center hover:bg-primary transition-all group" href="#">
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant group-hover:text-white">camera</span>
+</a>
+<a class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center hover:bg-primary transition-all group" href="#">
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant group-hover:text-white">play_arrow</span>
+</a>
+</div>
+<div class="mt-8">
+<p class="text-label-sm text-on-surface-variant italic font-medium">"Health is a relationship between you and your body."</p>
+</div>
+</div>
+</div>
+</footer>
+<!-- FAB for mobile Quick Access -->
+<button class="md:hidden fixed bottom-6 right-6 w-14 h-14 bg-primary text-white rounded-full shadow-lg flex items-center justify-center active:scale-90 transition-transform">
+<span class="material-symbols-outlined">add</span>
+</button>
+</body></html>

@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Verdant Table | Recipe Browser</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "inverse-primary": "#a1d494",
+                    "tertiary": "#553112",
+                    "on-primary-container": "#9dd090",
+                    "surface-container-low": "#f2f4f2",
+                    "primary-container": "#2d5a27",
+                    "surface": "#f8faf8",
+                    "error-container": "#ffdad6",
+                    "on-primary-fixed-variant": "#23501e",
+                    "inverse-on-surface": "#eff1ef",
+                    "error": "#ba1a1a",
+                    "surface-container-high": "#e6e9e7",
+                    "primary-fixed-dim": "#a1d494",
+                    "on-error-container": "#93000a",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-fixed-dim": "#f4bb92",
+                    "surface-container-highest": "#e1e3e1",
+                    "surface-variant": "#e1e3e1",
+                    "inverse-surface": "#2e3130",
+                    "background": "#f8faf8",
+                    "tertiary-fixed": "#ffdcc5",
+                    "outline-variant": "#c2c9bb",
+                    "on-secondary-fixed": "#2f1400",
+                    "secondary-container": "#ffab69",
+                    "on-secondary-fixed-variant": "#6f3800",
+                    "on-error": "#ffffff",
+                    "on-surface": "#191c1b",
+                    "surface-tint": "#3b6934",
+                    "secondary-fixed-dim": "#ffb780",
+                    "surface-container": "#eceeec",
+                    "on-secondary-container": "#783d01",
+                    "primary": "#154212",
+                    "on-tertiary-fixed-variant": "#653d1e",
+                    "on-background": "#191c1b",
+                    "on-tertiary-container": "#f0b78f",
+                    "surface-dim": "#d8dad9",
+                    "on-primary-fixed": "#002201",
+                    "on-primary": "#ffffff",
+                    "on-surface-variant": "#42493e",
+                    "tertiary-container": "#704727",
+                    "secondary-fixed": "#ffdcc4",
+                    "primary-fixed": "#bcf0ae",
+                    "outline": "#72796e",
+                    "surface-bright": "#f8faf8",
+                    "secondary": "#8e4e14",
+                    "on-tertiary-fixed": "#301400"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "container-max": "1280px",
+                    "gutter": "24px",
+                    "margin-desktop": "40px",
+                    "margin-mobile": "16px",
+                    "unit": "8px"
+            },
+            "fontFamily": {
+                    "body-md": ["Inter"],
+                    "display-lg": ["Playfair Display"],
+                    "display-lg-mobile": ["Playfair Display"],
+                    "headline-md": ["Playfair Display"],
+                    "body-lg": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-sm": ["Playfair Display"],
+                    "label-sm": ["Inter"]
+            },
+            "fontSize": {
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "display-lg-mobile": ["36px", {"lineHeight": "42px", "fontWeight": "700"}],
+                    "headline-md": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "headline-sm": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.03em", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .filled-icon {
+            font-variation-settings: 'FILL' 1;
+        }
+        .recipe-card-shadow {
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+            transition: box-shadow 0.3s ease, transform 0.3s ease;
+        }
+        .recipe-card-shadow:hover {
+            box-shadow: 0 8px 30px rgba(21, 66, 18, 0.08);
+            transform: translateY(-4px);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #c2c9bb;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md selection:bg-primary-fixed selection:text-on-primary-fixed overflow-x-hidden">
+<!-- Top Navigation Bar -->
+<header class="bg-surface-container-lowest dark:bg-inverse-surface w-full top-0 sticky z-50 shadow-sm">
+<nav class="flex justify-between items-center px-margin-desktop py-4 max-w-container-max mx-auto">
+<div class="text-headline-md font-headline-md font-bold text-primary dark:text-on-primary-container">
+                Verdant Table
+            </div>
+<div class="hidden md:flex items-center space-x-8">
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed transition-colors duration-200 text-label-md font-label-md" href="#">Home</a>
+<a class="text-primary dark:text-primary-fixed border-b-2 border-primary dark:border-primary-fixed pb-1 text-label-md font-label-md" href="#">Recipes</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed transition-colors duration-200 text-label-md font-label-md" href="#">Calorie Calculator</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed transition-colors duration-200 text-label-md font-label-md" href="#">Wellness Tips</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed transition-colors duration-200 text-label-md font-label-md" href="#">Workout Guide</a>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden lg:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="bg-surface-container-low border-none rounded-full py-2 pl-10 pr-4 text-body-md w-64 focus:ring-2 focus:ring-primary" placeholder="Search ingredients..." type="text"/>
+</div>
+<button class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container scale-95 active:scale-90 transition-transform">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+</button>
+</div>
+</nav>
+</header>
+<main class="max-w-container-max mx-auto px-margin-desktop py-8 grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Sidebar Filters -->
+<aside class="lg:col-span-3 space-y-8">
+<div class="flex items-center justify-between lg:hidden mb-4">
+<h2 class="font-headline-sm text-headline-sm">Filters</h2>
+<button class="p-2 bg-surface-container rounded-lg"><span class="material-symbols-outlined">tune</span></button>
+</div>
+<div class="hidden lg:block space-y-10">
+<!-- Search Bar (Sidebar Mobile Fallback) -->
+<div class="lg:hidden relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-xl py-3 pl-10 pr-4 text-body-md" placeholder="Search ingredients..." type="text"/>
+</div>
+<!-- Dietary Section -->
+<section>
+<h3 class="text-label-md font-label-md uppercase tracking-wider text-outline mb-4">Dietary Preferences</h3>
+<div class="flex flex-wrap gap-2">
+<button class="px-4 py-2 rounded-full bg-primary-container text-on-primary-container text-label-sm font-label-sm">Vegan</button>
+<button class="px-4 py-2 rounded-full bg-surface-container text-on-surface-variant hover:bg-outline-variant/20 transition-colors text-label-sm font-label-sm">Keto</button>
+<button class="px-4 py-2 rounded-full bg-surface-container text-on-surface-variant hover:bg-outline-variant/20 transition-colors text-label-sm font-label-sm">Gluten-Free</button>
+<button class="px-4 py-2 rounded-full bg-surface-container text-on-surface-variant hover:bg-outline-variant/20 transition-colors text-label-sm font-label-sm">Paleo</button>
+<button class="px-4 py-2 rounded-full bg-surface-container text-on-surface-variant hover:bg-outline-variant/20 transition-colors text-label-sm font-label-sm">Vegetarian</button>
+</div>
+</section>
+<!-- Meal Type Section -->
+<section>
+<h3 class="text-label-md font-label-md uppercase tracking-wider text-outline mb-4">Meal Type</h3>
+<ul class="space-y-3">
+<li class="flex items-center gap-3 cursor-pointer group">
+<div class="w-5 h-5 rounded border-2 border-outline group-hover:border-primary transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px] text-on-primary opacity-0 group-data-[active=true]:opacity-100">check</span>
+</div>
+<span class="text-body-md text-on-surface-variant group-hover:text-primary">Breakfast</span>
+</li>
+<li class="flex items-center gap-3 cursor-pointer group" data-active="true">
+<div class="w-5 h-5 rounded bg-primary border-2 border-primary transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px] text-white">check</span>
+</div>
+<span class="text-body-md text-primary font-bold">Lunch</span>
+</li>
+<li class="flex items-center gap-3 cursor-pointer group">
+<div class="w-5 h-5 rounded border-2 border-outline group-hover:border-primary transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px] text-on-primary opacity-0 group-data-[active=true]:opacity-100">check</span>
+</div>
+<span class="text-body-md text-on-surface-variant group-hover:text-primary">Dinner</span>
+</li>
+<li class="flex items-center gap-3 cursor-pointer group">
+<div class="w-5 h-5 rounded border-2 border-outline group-hover:border-primary transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px] text-on-primary opacity-0 group-data-[active=true]:opacity-100">check</span>
+</div>
+<span class="text-body-md text-on-surface-variant group-hover:text-primary">Snacks</span>
+</li>
+</ul>
+</section>
+<!-- Ingredients Checklist -->
+<section>
+<h3 class="text-label-md font-label-md uppercase tracking-wider text-outline mb-4">Must Include</h3>
+<div class="space-y-4">
+<div class="relative">
+<input class="w-full bg-transparent border-b border-outline focus:border-primary focus:ring-0 text-body-md py-1" placeholder="Add ingredient..." type="text"/>
+</div>
+<div class="flex flex-wrap gap-2 pt-2">
+<span class="inline-flex items-center gap-1 bg-secondary-fixed text-on-secondary-fixed px-3 py-1 rounded-lg text-label-sm font-label-sm">
+                                Avocado <button class="material-symbols-outlined text-sm">close</button>
+</span>
+<span class="inline-flex items-center gap-1 bg-secondary-fixed text-on-secondary-fixed px-3 py-1 rounded-lg text-label-sm font-label-sm">
+                                Spinach <button class="material-symbols-outlined text-sm">close</button>
+</span>
+</div>
+</div>
+</section>
+<!-- Nutritional Ranges -->
+<section>
+<h3 class="text-label-md font-label-md uppercase tracking-wider text-outline mb-4">Max Calories</h3>
+<input class="w-full accent-primary bg-surface-container h-2 rounded-lg appearance-none cursor-pointer" type="range"/>
+<div class="flex justify-between mt-2 text-label-sm font-label-sm text-outline">
+<span>0 kcal</span>
+<span>1200 kcal</span>
+</div>
+</section>
+</div>
+</aside>
+<!-- Main Content Area -->
+<div class="lg:col-span-9">
+<!-- Header & Sorting -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+<div>
+<h1 class="text-display-lg-mobile md:text-display-lg font-display-lg mb-2">Curated Healthy Recipes</h1>
+<p class="text-body-lg text-on-surface-variant max-w-xl">Nourish your body with recipes that prioritize fresh ingredients and balanced nutrition.</p>
+</div>
+<div class="flex items-center gap-4">
+<span class="text-label-md text-outline">Sort by:</span>
+<select class="bg-transparent border-none font-bold text-primary focus:ring-0 cursor-pointer">
+<option>Most Recent</option>
+<option>Shortest Prep Time</option>
+<option>Lowest Calories</option>
+<option>Most Popular</option>
+</select>
+</div>
+</div>
+<!-- Recipe Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
+<!-- Card 1 -->
+<article class="bg-white rounded-xl overflow-hidden recipe-card-shadow group relative">
+<div class="relative h-64 overflow-hidden">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" data-alt="A vibrant and colorful Buddha bowl topped with fresh avocados, roasted sweet potatoes, crisp kale, and a drizzle of creamy tahini dressing. The bowl is set against a clean, bright white background with soft, natural morning light casting gentle shadows. The aesthetic is clean and modern-minimalist, highlighting the organic textures and fresh ingredients." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDm3MEtXPOim4ka1I-pI2T-laLEUlxzy-xKx5gWnpuz_ne9lkige7TQbGzX0UwOkebloatQUUQj_Bzn-bMxNSEBTlQHciJxL3xKLsYYxtvtFyzkprMnu19zR-YtjSNuwiY9vGbJ6US5Sir_gXcqE_7q7LorWHAl97hU22u3DbCPXRqZinx1oT2qLV1mu7N0xc5nvp27xH8THX1jcQ4SjDcRFgj4kBCLyfxK4JbTEoegshz_m44_HfQLyznPKBwYgcVH4_7Wjb8kUaQ')"></div>
+<div class="absolute top-4 right-4 z-10">
+<button class="w-10 h-10 rounded-full bg-white/90 backdrop-blur shadow-sm flex items-center justify-center text-secondary hover:text-error transition-colors">
+<span class="material-symbols-outlined" data-icon="favorite">favorite</span>
+</button>
+</div>
+<div class="absolute bottom-4 left-4">
+<span class="px-3 py-1 bg-primary text-white text-label-sm font-label-sm rounded-lg">Vegan</span>
+</div>
+</div>
+<div class="p-6">
+<h4 class="text-headline-sm font-headline-sm mb-3">Zesty Tahini Glow Bowl</h4>
+<div class="flex items-center gap-6 text-on-surface-variant">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">schedule</span>
+<span class="text-label-md font-label-md">20 min</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">local_fire_department</span>
+<span class="text-label-md font-label-md">450 kcal</span>
+</div>
+</div>
+</div>
+</article>
+<!-- Card 2 -->
+<article class="bg-white rounded-xl overflow-hidden recipe-card-shadow group relative">
+<div class="relative h-64 overflow-hidden">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" data-alt="A high-quality top-down shot of a seared wild-caught salmon fillet resting on a bed of bright green asparagus and sprinkled with fresh dill and lemon zest. The lighting is crisp and airy, emphasizing the tactile quality of the flaky fish and crunchy vegetables. Set in a professional culinary style with a subtle neutral gray surface, the mood is energizing and premium." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB1QveyRoB9R33MgyRSa5kLnA3hjSo33piFwu3ugD-Byq9ILBi6Bo97xq3rXsGubYmv75KbiRL8yCM31uKfSsb9zGPqQUUBMvPcqcIe95mEqOOWTYOUpRUgU3UUXjz2dLviuO7OmzJlMpYQwKW2vN-a-fEXdRNrujtk1YcxSsw_3PDET5xtwQMze4z64c62YjdU-FN1KhpJjGND7-ArmZA66DQ3gD_9O0fPmjtCzLaWAsrJwl3p-te1Id8WF78NborSLQFQeJhthz8')"></div>
+<div class="absolute top-4 right-4 z-10">
+<button class="w-10 h-10 rounded-full bg-white/90 backdrop-blur shadow-sm flex items-center justify-center text-secondary hover:text-error transition-colors">
+<span class="material-symbols-outlined filled-icon" data-icon="favorite" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</button>
+</div>
+<div class="absolute bottom-4 left-4">
+<span class="px-3 py-1 bg-tertiary-container text-on-tertiary-container text-label-sm font-label-sm rounded-lg">Keto</span>
+</div>
+</div>
+<div class="p-6">
+<h4 class="text-headline-sm font-headline-sm mb-3">Wild Salmon &amp; Lemon Asparagus</h4>
+<div class="flex items-center gap-6 text-on-surface-variant">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">schedule</span>
+<span class="text-label-md font-label-md">15 min</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">local_fire_department</span>
+<span class="text-label-md font-label-md">380 kcal</span>
+</div>
+</div>
+</div>
+</article>
+<!-- Card 3 -->
+<article class="bg-white rounded-xl overflow-hidden recipe-card-shadow group relative">
+<div class="relative h-64 overflow-hidden">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" data-alt="Warm, fluffy quinoa porridge served in a handmade ceramic bowl, topped with a spill of almond butter, vibrant blueberries, and crushed walnuts. Sunlight streams across the bowl, creating a cozy and organic energy. The visual style is tactile and inviting, using a palette of oat, deep blue, and earthy browns to suggest wholesome vitality." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBcqYIjsBd5Dlac81x4L14IrL4J8UyoOMZutOrFFNYQE0rtpxV73JvGEMP0PEeYz0aLWeQ-EA7NEdb8L2-D2FpuNUPObyQ1EJvgTjhFp5sNTLg7KMaQOYb1lj9UppuU5N79W4TCahn7OE9169pNzKHLESF55ZO3KswOWyp0kENWD1Dl-2VGArhhJd1henCLX3GBf-2ADIxFiyEEdEYxReAu3nXoMNRmsSOUJS1KIjgLmERIVKRXiiE52ZI3wYs4Q902aB48pGGigII')"></div>
+<div class="absolute top-4 right-4 z-10">
+<button class="w-10 h-10 rounded-full bg-white/90 backdrop-blur shadow-sm flex items-center justify-center text-secondary hover:text-error transition-colors">
+<span class="material-symbols-outlined" data-icon="favorite">favorite</span>
+</button>
+</div>
+<div class="absolute bottom-4 left-4">
+<span class="px-3 py-1 bg-secondary-container text-on-secondary-container text-label-sm font-label-sm rounded-lg">Breakfast</span>
+</div>
+</div>
+<div class="p-6">
+<h4 class="text-headline-sm font-headline-sm mb-3">Almond Berry Quinoa Porridge</h4>
+<div class="flex items-center gap-6 text-on-surface-variant">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">schedule</span>
+<span class="text-label-md font-label-md">10 min</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">local_fire_department</span>
+<span class="text-label-md font-label-md">320 kcal</span>
+</div>
+</div>
+</div>
+</article>
+<!-- Card 4 -->
+<article class="bg-white rounded-xl overflow-hidden recipe-card-shadow group relative">
+<div class="relative h-64 overflow-hidden">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" data-alt="A rustic wooden board featuring colorful Mediterranean wraps filled with spicy chickpeas, crunchy cucumber, red onion, and fresh parsley. A small bowl of tzatziki sits adjacent to the wraps. The scene is bright and airy with an focus on high-contrast ingredients and natural textures. The mood is fresh, social, and vibrant." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBetxOna2twmAHrTUdLbFAO-9_rQzTwTox4FwBSR6YrYPLueYt95T8-RGH3knK0T9PI6L--y55U9KXpCz5v93TybMvm-wiXG7hOXOcyTZTdj4K-QHqOCnxgrXR6PwgILj4i-LofqFonan03yDkE5Dp0Fb0Qq3zilPJDmy7lnIcMmOav_4C7qNNG7U1t8ySs8zKQQrM4V3bMa8s_ZEaRgf7lTr86QrMgoGDPLkH4yWYHK4AEkjHUFp6959JqrxeIHv0113sdQ0eppn4')"></div>
+<div class="absolute top-4 right-4 z-10">
+<button class="w-10 h-10 rounded-full bg-white/90 backdrop-blur shadow-sm flex items-center justify-center text-secondary hover:text-error transition-colors">
+<span class="material-symbols-outlined" data-icon="favorite">favorite</span>
+</button>
+</div>
+<div class="absolute bottom-4 left-4">
+<span class="px-3 py-1 bg-primary text-white text-label-sm font-label-sm rounded-lg">Vegan</span>
+</div>
+</div>
+<div class="p-6">
+<h4 class="text-headline-sm font-headline-sm mb-3">Mediterranean Chickpea Wraps</h4>
+<div class="flex items-center gap-6 text-on-surface-variant">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">schedule</span>
+<span class="text-label-md font-label-md">25 min</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">local_fire_department</span>
+<span class="text-label-md font-label-md">510 kcal</span>
+</div>
+</div>
+</div>
+</article>
+<!-- Card 5 -->
+<article class="bg-white rounded-xl overflow-hidden recipe-card-shadow group relative">
+<div class="relative h-64 overflow-hidden">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" data-alt="A beautiful, dark-grained wooden bowl filled with a fresh kale and pomegranate salad. Shaved fennel and toasted pine nuts add texture. Soft overhead lighting highlights the glossy pomegranate seeds like tiny jewels. The aesthetic is sophisticated and moody yet remarkably clean, emphasizing the luxury of fresh, simple produce." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuATAcuc6I1WBLmaUZ9klMUlR5Yq6OGJrc9Uz1czErD2qC57nnw16ujfxEYGkN-mf9RwrSHadnEhay4TSjMw6FceSrMSKWDVDwwyzQ5iFodLXwWy0vwZa4Dwe5dELxPgaS3EDEYqmUMs6LW859yj9zWq-1JI9jtRZrmemjc_MPwYkc6tyjcKS0IhoFwF1fjQ9BDXGYIx6-3L85eUVk_sja8UViu5jRw7lESZnfAUNpMUEwz_pojgNkTH2wwDO_Krri11XYbDOYlk5lk')"></div>
+<div class="absolute top-4 right-4 z-10">
+<button class="w-10 h-10 rounded-full bg-white/90 backdrop-blur shadow-sm flex items-center justify-center text-secondary hover:text-error transition-colors">
+<span class="material-symbols-outlined" data-icon="favorite">favorite</span>
+</button>
+</div>
+<div class="absolute bottom-4 left-4">
+<span class="px-3 py-1 bg-primary-container text-on-primary-container text-label-sm font-label-sm rounded-lg">GF</span>
+</div>
+</div>
+<div class="p-6">
+<h4 class="text-headline-sm font-headline-sm mb-3">Pomegranate &amp; Kale Harvest</h4>
+<div class="flex items-center gap-6 text-on-surface-variant">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">schedule</span>
+<span class="text-label-md font-label-md">15 min</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">local_fire_department</span>
+<span class="text-label-md font-label-md">280 kcal</span>
+</div>
+</div>
+</div>
+</article>
+<!-- Card 6 -->
+<article class="bg-white rounded-xl overflow-hidden recipe-card-shadow group relative">
+<div class="relative h-64 overflow-hidden">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" data-alt="A bowl of hot, aromatic Moroccan lentil stew garnished with a dollop of Greek yogurt and chopped cilantro. The deep earthy reds of the lentils and turmeric spices are set against a minimalist marble tabletop. Steam rises softly from the bowl, creating a sense of warmth and holistic vitality. The photography is crisp and professional." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDLeouQggz-UdbecSEhtDC1qvh0NEAXNVPk5R1pr6fbkrVT0OEysQbjf6bp3uP4EArDjnuotDETGrKEJW8M0WzclKpPGV1u5crlJAGjCVTITsk68oOE1J91eyhS04dRTEF854uDnlxQOr7qEuurCTYXpXmD5g_TZShaKM2eDBUWo0YjroyQTw7f0oXdZs7zG1l8x6ikLXndexDmlaKS--yLvNTKySQwzBq2aq9GbmrHZGkhjg8p9hK7EdfzreWueNzyD2Jih8BbfQw')"></div>
+<div class="absolute top-4 right-4 z-10">
+<button class="w-10 h-10 rounded-full bg-white/90 backdrop-blur shadow-sm flex items-center justify-center text-secondary hover:text-error transition-colors">
+<span class="material-symbols-outlined" data-icon="favorite">favorite</span>
+</button>
+</div>
+<div class="absolute bottom-4 left-4">
+<span class="px-3 py-1 bg-primary text-white text-label-sm font-label-sm rounded-lg">Dinner</span>
+</div>
+</div>
+<div class="p-6">
+<h4 class="text-headline-sm font-headline-sm mb-3">Hearty Moroccan Lentil Stew</h4>
+<div class="flex items-center gap-6 text-on-surface-variant">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">schedule</span>
+<span class="text-label-md font-label-md">40 min</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">local_fire_department</span>
+<span class="text-label-md font-label-md">420 kcal</span>
+</div>
+</div>
+</div>
+</article>
+</div>
+<!-- Pagination -->
+<div class="flex justify-center mt-16 gap-2">
+<button class="w-10 h-10 rounded-lg flex items-center justify-center border border-outline hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-10 h-10 rounded-lg flex items-center justify-center bg-primary text-white font-bold">1</button>
+<button class="w-10 h-10 rounded-lg flex items-center justify-center border border-outline hover:bg-surface-container transition-colors font-bold">2</button>
+<button class="w-10 h-10 rounded-lg flex items-center justify-center border border-outline hover:bg-surface-container transition-colors font-bold">3</button>
+<span class="flex items-end px-2 text-outline">...</span>
+<button class="w-10 h-10 rounded-lg flex items-center justify-center border border-outline hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-low dark:bg-on-background w-full mt-24">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter px-margin-desktop py-12 max-w-container-max mx-auto">
+<div class="space-y-6">
+<div class="text-headline-sm font-headline-sm font-bold text-primary dark:text-on-primary-container">
+                    Verdant Table
+                </div>
+<p class="text-body-md font-body-md text-on-surface-variant leading-relaxed">
+                    © 2024 Verdant Table. Nourishing your body, mind, and spirit through the power of clean, whole foods.
+                </p>
+<div class="flex gap-4">
+<a class="opacity-80 hover:opacity-100 transition-opacity text-primary" href="#">
+<span class="material-symbols-outlined">public</span>
+</a>
+<a class="opacity-80 hover:opacity-100 transition-opacity text-primary" href="#">
+<span class="material-symbols-outlined">alternate_email</span>
+</a>
+</div>
+</div>
+<div class="md:col-span-2 grid grid-cols-2 md:grid-cols-4 gap-8">
+<div class="space-y-4">
+<h5 class="text-label-md font-label-md text-primary uppercase">Explore</h5>
+<ul class="space-y-2">
+<li><a class="text-on-surface-variant hover:text-secondary transition-colors text-label-sm font-label-sm" href="#">Recipes</a></li>
+<li><a class="text-on-surface-variant hover:text-secondary transition-colors text-label-sm font-label-sm" href="#">Meal Plans</a></li>
+<li><a class="text-on-surface-variant hover:text-secondary transition-colors text-label-sm font-label-sm" href="#">Nutrition Guide</a></li>
+</ul>
+</div>
+<div class="space-y-4">
+<h5 class="text-label-md font-label-md text-primary uppercase">Company</h5>
+<ul class="space-y-2">
+<li><a class="text-on-surface-variant hover:text-secondary transition-colors text-label-sm font-label-sm" href="#">About Us</a></li>
+<li><a class="text-on-surface-variant hover:text-secondary transition-colors text-label-sm font-label-sm" href="#">Contact</a></li>
+<li><a class="text-on-surface-variant hover:text-secondary transition-colors text-label-sm font-label-sm" href="#">Privacy Policy</a></li>
+</ul>
+</div>
+<div class="col-span-2 space-y-4">
+<h5 class="text-label-md font-label-md text-primary uppercase">Newsletter Signup</h5>
+<p class="text-label-sm font-label-sm text-on-surface-variant">Join our community for weekly recipes and wellness tips.</p>
+<div class="flex">
+<input class="bg-surface rounded-l-lg border-outline-variant focus:ring-primary w-full text-body-md px-4 py-2" placeholder="Email address" type="email"/>
+<button class="bg-primary text-white px-4 py-2 rounded-r-lg font-label-md hover:bg-primary-container transition-colors">Join</button>
+</div>
+</div>
+</div>
+</div>
+</footer>
+<!-- Micro-interaction Script -->
+<script>
+        // Toggle heart icon fill state
+        document.querySelectorAll('button').forEach(btn => {
+            if (btn.querySelector('[data-icon="favorite"]')) {
+                btn.addEventListener('click', function() {
+                    const icon = this.querySelector('span');
+                    const isFilled = icon.style.fontVariationSettings.includes("'FILL' 1");
+                    icon.style.fontVariationSettings = isFilled ? "'FILL' 0" : "'FILL' 1";
+                    
+                    if (!isFilled) {
+                        this.classList.add('text-error');
+                        // Tiny scale animation
+                        this.animate([
+                            { transform: 'scale(1)' },
+                            { transform: 'scale(1.2)' },
+                            { transform: 'scale(1)' }
+                        ], { duration: 300 });
+                    } else {
+                        this.classList.remove('text-error');
+                    }
+                });
+            }
+        });
+
+        // Simple filtering UI logic
+        document.querySelectorAll('li.group').forEach(item => {
+            item.addEventListener('click', function() {
+                const isActive = this.getAttribute('data-active') === 'true';
+                
+                // Clear others (single select for demo)
+                this.parentElement.querySelectorAll('li').forEach(li => {
+                    li.setAttribute('data-active', 'false');
+                    li.classList.remove('text-primary', 'font-bold');
+                    const box = li.querySelector('.w-5');
+                    box.classList.remove('bg-primary', 'border-primary');
+                    box.classList.add('border-outline');
+                    li.querySelector('.material-symbols-outlined').style.opacity = '0';
+                });
+
+                if (!isActive) {
+                    this.setAttribute('data-active', 'true');
+                    this.classList.add('text-primary', 'font-bold');
+                    const box = this.querySelector('.w-5');
+                    box.classList.add('bg-primary', 'border-primary');
+                    box.classList.remove('border-outline');
+                    this.querySelector('.material-symbols-outlined').style.opacity = '1';
+                }
+            });
+        });
+    </script>
+</body></html>

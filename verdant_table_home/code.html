@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Verdant Table | Holistic Vitality</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "inverse-primary": "#a1d494",
+                    "tertiary": "#553112",
+                    "on-primary-container": "#9dd090",
+                    "surface-container-low": "#f2f4f2",
+                    "primary-container": "#2d5a27",
+                    "surface": "#f8faf8",
+                    "error-container": "#ffdad6",
+                    "on-primary-fixed-variant": "#23501e",
+                    "inverse-on-surface": "#eff1ef",
+                    "error": "#ba1a1a",
+                    "surface-container-high": "#e6e9e7",
+                    "primary-fixed-dim": "#a1d494",
+                    "on-error-container": "#93000a",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-fixed-dim": "#f4bb92",
+                    "surface-container-highest": "#e1e3e1",
+                    "surface-variant": "#e1e3e1",
+                    "inverse-surface": "#2e3130",
+                    "background": "#f8faf8",
+                    "tertiary-fixed": "#ffdcc5",
+                    "outline-variant": "#c2c9bb",
+                    "on-secondary-fixed": "#2f1400",
+                    "secondary-container": "#ffab69",
+                    "on-secondary-fixed-variant": "#6f3800",
+                    "on-error": "#ffffff",
+                    "on-surface": "#191c1b",
+                    "surface-tint": "#3b6934",
+                    "secondary-fixed-dim": "#ffb780",
+                    "surface-container": "#eceeec",
+                    "on-secondary-container": "#783d01",
+                    "primary": "#154212",
+                    "on-tertiary-fixed-variant": "#653d1e",
+                    "on-background": "#191c1b",
+                    "on-tertiary-container": "#f0b78f",
+                    "surface-dim": "#d8dad9",
+                    "on-primary-fixed": "#002201",
+                    "on-primary": "#ffffff",
+                    "on-surface-variant": "#42493e",
+                    "tertiary-container": "#704727",
+                    "secondary-fixed": "#ffdcc4",
+                    "primary-fixed": "#bcf0ae",
+                    "outline": "#72796e",
+                    "surface-bright": "#f8faf8",
+                    "secondary": "#8e4e14",
+                    "on-tertiary-fixed": "#301400"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "container-max": "1280px",
+                    "gutter": "24px",
+                    "margin-desktop": "40px",
+                    "margin-mobile": "16px",
+                    "unit": "8px"
+            },
+            "fontFamily": {
+                    "body-md": ["Inter"],
+                    "display-lg": ["Playfair Display"],
+                    "display-lg-mobile": ["Playfair Display"],
+                    "headline-md": ["Playfair Display"],
+                    "body-lg": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-sm": ["Playfair Display"],
+                    "label-sm": ["Inter"]
+            },
+            "fontSize": {
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "display-lg-mobile": ["36px", {"lineHeight": "42px", "fontWeight": "700"}],
+                    "headline-md": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "headline-sm": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.03em", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .recipe-card-shadow {
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+            transition: box-shadow 0.3s ease, transform 0.3s ease;
+        }
+        .recipe-card-shadow:hover {
+            box-shadow: 0 8px 30px rgba(21, 66, 18, 0.08);
+            transform: translateY(-4px);
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- Header / TopNavBar -->
+<header class="sticky top-0 z-50 bg-surface-container-lowest/80 backdrop-blur-md shadow-sm">
+<nav class="flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 max-w-container-max mx-auto">
+<div class="text-headline-sm md:text-headline-md font-headline-md font-bold text-primary">
+                Verdant Table
+            </div>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-label-md font-label-md text-primary border-b-2 border-primary pb-1 transition-colors duration-200" href="#">Home</a>
+<a class="text-label-md font-label-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Recipes</a>
+<a class="text-label-md font-label-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Calorie Calculator</a>
+<a class="text-label-md font-label-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Wellness Tips</a>
+<a class="text-label-md font-label-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Workout Guide</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined p-2 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-colors">person</button>
+<button class="md:hidden material-symbols-outlined p-2 text-on-surface-variant" id="mobile-menu-btn">menu</button>
+</div>
+</nav>
+</header>
+<main>
+<!-- Hero Section -->
+<section class="relative overflow-hidden pt-12 pb-24 md:pt-24 md:pb-32">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop grid md:grid-cols-2 gap-12 items-center">
+<div class="z-10">
+<span class="inline-block py-1 px-3 rounded-full bg-primary-fixed text-on-primary-fixed text-label-sm font-label-sm mb-6">FRESH &amp; ORGANIC</span>
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface mb-6 leading-tight">
+                        Nourish Your Body with Every Bite
+                    </h1>
+<p class="text-body-lg text-on-surface-variant mb-10 max-w-lg">
+                        Discover a world of vibrant, whole-food recipes designed to energize your life and simplify your health journey.
+                    </p>
+<div class="flex flex-col sm:flex-row gap-4">
+<button class="bg-primary text-on-primary px-8 py-4 rounded-lg font-label-md hover:bg-primary-container transition-all shadow-md hover:shadow-lg active:scale-95">
+                            Start Your Journey
+                        </button>
+<button class="bg-surface-container-high text-primary px-8 py-4 rounded-lg font-label-md hover:bg-surface-container-highest transition-all active:scale-95">
+                            View All Recipes
+                        </button>
+</div>
+</div>
+<div class="relative group">
+<div class="absolute -inset-4 bg-primary-fixed/20 rounded-full blur-3xl opacity-50 transition-opacity duration-500 group-hover:opacity-70"></div>
+<div class="relative rounded-2xl overflow-hidden aspect-square shadow-2xl">
+<img class="w-full h-full object-cover" data-alt="A top-down, high-resolution lifestyle photograph of a vibrant Mediterranean salad bowl. The bowl contains deep green kale, bright red cherry tomatoes, creamy avocado slices, golden chickpeas, and a drizzle of lemon-tahini dressing. The lighting is soft, natural morning sunlight on a clean, light oak wooden table, creating a fresh, vital, and healthy atmosphere. The style is modern minimalist food photography with a shallow depth of field." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4vGJB8C7CVoBWR3thJvMu9HjWUzhZnHkrvZTzkIXBokBRPRLRZNjMtHTBJJS0dL1s8RXM3otLSdbLBjeNuavKH9-U3a1bRQ3aQB8sywe0n3a4kVX9affFoCwaE5WjzzIuuxCdjkvYHIbICd99mxt_fcZO_zby2Muipx5DNd3ouqhMrt_wiQgBPlFAbiBJsfxEaNhgXyfdkDjvM7CaK9khGYV0Z_mCB1k3K1uLVghxvrEZca2SjwMX0Xk7HNPt4Y_hxY3GeJ5RgEI"/>
+</div>
+<!-- Tactile Floating Badge -->
+<div class="absolute -bottom-6 -left-6 bg-white p-6 rounded-xl shadow-xl border border-surface-container-high hidden md:block">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-secondary-fixed rounded-full flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined">eco</span>
+</div>
+<div>
+<p class="text-label-md font-bold text-on-surface">100% Organic</p>
+<p class="text-label-sm text-on-surface-variant">Sustainably Sourced</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Featured Section: Trending Recipes (Bento Style) -->
+<section class="py-24 bg-surface-container-low">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="flex justify-between items-end mb-12">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-2">Today's Trending Recipes</h2>
+<p class="text-body-md text-on-surface-variant">Handpicked seasonal favorites from our community.</p>
+</div>
+<a class="hidden md:flex items-center gap-2 text-primary font-label-md hover:underline" href="#">
+                        Explore more <span class="material-symbols-outlined">arrow_forward</span>
+</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter">
+<!-- Large Feature Card -->
+<div class="md:col-span-2 md:row-span-2 group relative rounded-2xl overflow-hidden bg-white recipe-card-shadow">
+<div class="h-64 md:h-full relative">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A cinematic photo of a slow-roasted citrus salmon served on a bed of wild rice and steamed asparagus. The salmon has a glistening, honey-glazed texture with charred lemon slices on top. The background is a dark, moody stone surface that makes the vibrant colors of the salmon pop. Lighting is high-contrast, professional kitchen style, emphasizing freshness and gourmet quality." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6YqSJk9ScjU7hpmv1iV4qnBIi1QODptucgR1ive2EztYDDa-aGg-lpoA23BPTfVA4j5w5A98QNCDrqxCKGD8d7wWSZnS2SK0dlrjlCarIBXhaTym9bLSpxZ3Eif-mIK7Qtx9SFIbdyf8w2IIlZCFHg7rfRH4ee3WnV2_dDibKFh1fehGtAKvEiZFm0cBnroj8vOGiASb-F-h-3j4r3iaMZZv9eRJZ-8K2mSuDaVlie4wC0o4jHOk0Bzxg46V2wE17YF3u-MsuEzU"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+<div class="absolute top-4 right-4 bg-white/90 backdrop-blur px-3 py-1 rounded-full text-label-sm text-primary font-bold">Protein Rich</div>
+</div>
+<div class="absolute bottom-0 left-0 p-8 text-white">
+<span class="text-label-sm text-primary-fixed font-medium">35 MINS | 450 CAL</span>
+<h3 class="text-headline-sm font-headline-sm mt-2 mb-4">Citrus Glazed Wild Salmon</h3>
+<button class="bg-primary-fixed text-on-primary-fixed px-4 py-2 rounded-lg text-label-sm font-bold hover:bg-white transition-colors">View Recipe</button>
+</div>
+</div>
+<!-- Small Card 1 -->
+<div class="md:col-span-2 bg-white rounded-2xl overflow-hidden recipe-card-shadow flex flex-col sm:flex-row">
+<div class="sm:w-1/3 h-48 sm:h-auto overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A refreshing green smoothie in a tall glass, filled with spinach, green apple, cucumber, and ginger. Droplets of condensation are visible on the glass, suggesting it is ice-cold. The background is a clean white marble countertop with a few fresh mint leaves scattered around. Bright, airy lighting with a soft green and white color palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCUsW6UMoCU2P8SQ2_nkFwUNJU7ftPvx8BoNIP1igfdRk4hDIha9b6dfv5f6cxQOem3bvYxr0sgXlUwPOI54iocCR8ho9qmFa96fGrGGzNDJsl7pI3pw08Hv64K1uWGAmWJqax_ziQ8gy8W5f_aOQWjzfQG5yzHokdAIDo2zek65HNENmPwfotowmQjzqyxkt_nlvwh6HOAtJ2C8MmHBc2x6E-2hzk8B-_bLyyv7WUSOfBbdrAkIDlESIe71Y7jHsjp3kRxib04apo"/>
+</div>
+<div class="sm:w-2/3 p-6 flex flex-col justify-center">
+<span class="text-label-sm text-secondary font-medium">VEGAN</span>
+<h3 class="text-headline-sm text-on-surface mt-1">Glow Green Smoothie</h3>
+<p class="text-body-md text-on-surface-variant mt-2 line-clamp-2">Detoxify your system with our signature antioxidant-packed green blend.</p>
+<div class="mt-4 flex items-center gap-4 text-label-sm text-on-surface-variant">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[18px]">schedule</span> 5m</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[18px]">bolt</span> 180 Cal</span>
+</div>
+</div>
+</div>
+<!-- Small Card 2 -->
+<div class="md:col-span-1 bg-white rounded-2xl overflow-hidden recipe-card-shadow flex flex-col">
+<div class="h-40 relative">
+<img class="w-full h-full object-cover" data-alt="Close-up of a colorful Buddha bowl with quinoa, roasted sweet potatoes, purple cabbage, edamame, and a dollop of hummus. The textures are varied and crisp. The lighting is soft and natural, emphasizing the organic and vital energy of the ingredients. Vibrant colors against a neutral ceramic bowl." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-G74tGuzHbDUSvGGXqTc5AhGf7Bpx6-rdnODwKN8zdiqotjScOEyD3Z3gdqZd59WTyITcrQjZij0bw23BCljSqj2JmbcS0_YtDoBxL3IB-I_t3gL0YR5MXe7j3ZOu3eifUnBUCoKI43M5Ea6XoBaaxkQwIZFkpiQHDgbQYW1sbqDe8KtReQNATy0EA18LzSuv_28fLObfym8DC3V9WMs4Ro6f2TcnCNkVc-I2fGf-pCWV6ULDHCp0-U2nMYawyGmqCAU9sI7RZBU"/>
+<div class="absolute top-3 left-3 bg-secondary-container text-on-secondary-container px-2 py-0.5 rounded-full text-label-sm">High Fiber</div>
+</div>
+<div class="p-5">
+<h3 class="text-body-lg font-bold text-on-surface">Rainbow Quinoa Bowl</h3>
+<div class="mt-3 flex justify-between items-center">
+<span class="text-label-sm text-on-surface-variant">25 mins</span>
+<button class="text-primary material-symbols-outlined">favorite</button>
+</div>
+</div>
+</div>
+<!-- Small Card 3 -->
+<div class="md:col-span-1 bg-white rounded-2xl overflow-hidden recipe-card-shadow flex flex-col">
+<div class="h-40 relative">
+<img class="w-full h-full object-cover" data-alt="Healthy chia seed pudding layered with fresh berries and toasted almond slivers in a small glass jar. The pudding is creamy and textured. Set against a soft morning light background with warm, inviting tones of oat and cream. Modern minimalist breakfast aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBRLKMvehAtV8YyhRFycRAV5O0E22h9mTOeDTie44hfNxCNiYh73MJUDzurz_iO4SofdWCD5fnKZp_qUqjVkPWhpJCKr6ODwjj01oSDlY1tvZt1aDOZNWXX4QlqKPmHKj6KWUk-BOnDWdhmUDiUJRtP2RraOt2FaxCl9K0kBFO-DjZyO3fWekNQANS549hZvdJQ_OcB9mlhjYOZKlqMW-FTK-By4bEklb_k4rA2b3j060TknNoIVlZGlgu_XIx7oWJLYah-DZ6j_g8"/>
+</div>
+<div class="p-5">
+<h3 class="text-body-lg font-bold text-on-surface">Overnight Berry Chia</h3>
+<div class="mt-3 flex justify-between items-center">
+<span class="text-label-sm text-on-surface-variant">10 mins</span>
+<button class="text-primary material-symbols-outlined">favorite</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Nutrition Tips Carousel Section -->
+<section class="py-24 overflow-hidden">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="mb-12">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-2">Quick Nutrition Tips</h2>
+<p class="text-body-md text-on-surface-variant">Bite-sized knowledge for a healthier lifestyle.</p>
+</div>
+<div class="flex gap-gutter overflow-x-auto hide-scrollbar pb-8 snap-x">
+<!-- Tip 1 -->
+<div class="snap-start min-w-[300px] md:min-w-[400px] bg-tertiary-fixed rounded-2xl p-8 flex flex-col gap-6">
+<div class="w-14 h-14 bg-tertiary rounded-full flex items-center justify-center text-tertiary-fixed">
+<span class="material-symbols-outlined text-[32px]">water_drop</span>
+</div>
+<div>
+<h4 class="text-headline-sm font-headline-sm text-on-tertiary-fixed mb-3">Hydration is Key</h4>
+<p class="text-body-md text-on-tertiary-fixed-variant">Drinking a glass of water 30 minutes before a meal can aid digestion and prevent overeating by signaling fullness sooner.</p>
+</div>
+<div class="mt-auto">
+<span class="text-label-sm font-bold tracking-wider text-tertiary uppercase">Daily Habit</span>
+</div>
+</div>
+<!-- Tip 2 -->
+<div class="snap-start min-w-[300px] md:min-w-[400px] bg-primary-fixed rounded-2xl p-8 flex flex-col gap-6">
+<div class="w-14 h-14 bg-primary rounded-full flex items-center justify-center text-primary-fixed">
+<span class="material-symbols-outlined text-[32px]">restaurant</span>
+</div>
+<div>
+<h4 class="text-headline-sm font-headline-sm text-on-primary-fixed mb-3">Mindful Eating</h4>
+<p class="text-body-md text-on-primary-fixed-variant">Try putting your fork down between bites. This simple act helps you appreciate flavors more and gives your brain time to register satiety.</p>
+</div>
+<div class="mt-auto">
+<span class="text-label-sm font-bold tracking-wider text-primary uppercase">Wellness Tip</span>
+</div>
+</div>
+<!-- Tip 3 -->
+<div class="snap-start min-w-[300px] md:min-w-[400px] bg-secondary-fixed rounded-2xl p-8 flex flex-col gap-6">
+<div class="w-14 h-14 bg-secondary rounded-full flex items-center justify-center text-secondary-fixed">
+<span class="material-symbols-outlined text-[32px]">nutrition</span>
+</div>
+<div>
+<h4 class="text-headline-sm font-headline-sm text-on-secondary-fixed mb-3">Fiber First</h4>
+<p class="text-body-md text-on-secondary-fixed-variant">Starting your meals with greens or a small salad can stabilize blood sugar levels and keep your energy consistent throughout the day.</p>
+</div>
+<div class="mt-auto">
+<span class="text-label-sm font-bold tracking-wider text-secondary uppercase">Digestive Health</span>
+</div>
+</div>
+<!-- Tip 4 -->
+<div class="snap-start min-w-[300px] md:min-w-[400px] bg-surface-container-high rounded-2xl p-8 flex flex-col gap-6">
+<div class="w-14 h-14 bg-on-surface-variant rounded-full flex items-center justify-center text-surface-container-high">
+<span class="material-symbols-outlined text-[32px]">sleep</span>
+</div>
+<div>
+<h4 class="text-headline-sm font-headline-sm text-on-surface mb-3">Early Dinner</h4>
+<p class="text-body-md text-on-surface-variant">Finishing your last meal 3 hours before bed can significantly improve sleep quality and metabolic health.</p>
+</div>
+<div class="mt-auto">
+<span class="text-label-sm font-bold tracking-wider text-on-surface-variant uppercase">Sleep Hygiene</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Section: Personalized Calorie Calculator -->
+<section class="py-24">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="relative bg-primary text-on-primary rounded-3xl p-12 md:p-20 overflow-hidden shadow-2xl">
+<!-- Subtle background decoration -->
+<div class="absolute top-0 right-0 w-1/2 h-full opacity-10 pointer-events-none">
+<span class="material-symbols-outlined text-[400px] absolute -top-20 -right-20">calculate</span>
+</div>
+<div class="relative z-10 grid md:grid-cols-2 gap-12 items-center">
+<div>
+<h2 class="text-display-lg-mobile md:text-headline-md font-headline-md mb-6 leading-tight">
+                                Reach Your Goals with Precision
+                            </h2>
+<p class="text-body-lg text-primary-fixed mb-8 opacity-90">
+                                Our Personalized Calorie Calculator takes the guesswork out of nutrition. Get custom macro goals based on your lifestyle and body composition.
+                            </p>
+<ul class="space-y-4 mb-10">
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary-fixed">check_circle</span>
+<span class="text-body-md">Personalized Macro Ratios</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary-fixed">check_circle</span>
+<span class="text-body-md">Activity-Based Adjustments</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary-fixed">check_circle</span>
+<span class="text-body-md">Meal Plan Integration</span>
+</li>
+</ul>
+<button class="bg-primary-fixed text-on-primary-fixed px-10 py-5 rounded-xl font-label-md hover:bg-white hover:text-primary transition-all shadow-lg active:scale-95 flex items-center gap-3">
+<span class="material-symbols-outlined">analytics</span>
+                                Calculate My Needs
+                            </button>
+</div>
+<div class="bg-white/10 backdrop-blur-md rounded-2xl p-8 border border-white/20">
+<h4 class="text-label-md font-bold mb-6 flex items-center justify-between">
+                                Preview Insights
+                                <span class="bg-primary-fixed text-on-primary-fixed px-2 py-0.5 rounded text-[10px]">REAL-TIME</span>
+</h4>
+<div class="space-y-6">
+<div>
+<div class="flex justify-between mb-2">
+<span class="text-label-sm">Daily Protein Target</span>
+<span class="text-label-sm font-bold">140g</span>
+</div>
+<div class="w-full bg-white/20 h-2 rounded-full overflow-hidden">
+<div class="bg-primary-fixed h-full w-[70%]"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between mb-2">
+<span class="text-label-sm">Carbohydrates</span>
+<span class="text-label-sm font-bold">210g</span>
+</div>
+<div class="w-full bg-white/20 h-2 rounded-full overflow-hidden">
+<div class="bg-secondary-container h-full w-[45%]"></div>
+</div>
+</div>
+<div class="pt-4 border-t border-white/10 flex justify-between items-center">
+<span class="text-label-md">Total Calories</span>
+<span class="text-headline-sm font-headline-sm text-primary-fixed">2,240 kcal</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-low text-on-surface py-16">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter mb-12">
+<div class="md:col-span-1">
+<div class="text-headline-sm font-headline-sm font-bold text-primary mb-4">Verdant Table</div>
+<p class="text-body-md text-on-surface-variant mb-6">
+                        Nourishing your body, mind, and spirit through holistic nutrition and mindful living.
+                    </p>
+<div class="flex gap-4">
+<a class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center hover:bg-primary hover:text-on-primary transition-colors" href="#">
+<svg class="w-5 h-5 fill-current" viewbox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"></path></svg>
+</a>
+<a class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center hover:bg-primary hover:text-on-primary transition-colors" href="#">
+<svg class="w-5 h-5 fill-current" viewbox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.058-1.69-.072-4.949-.072zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"></path></svg>
+</a>
+</div>
+</div>
+<div>
+<h5 class="font-bold text-label-md mb-6 uppercase tracking-wider">Quick Links</h5>
+<ul class="space-y-4">
+<li><a class="text-on-surface-variant hover:text-primary transition-colors text-body-md" href="#">Home</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors text-body-md" href="#">Trending Recipes</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors text-body-md" href="#">Calorie Calculator</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors text-body-md" href="#">Personalized Coaching</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-bold text-label-md mb-6 uppercase tracking-wider">Company</h5>
+<ul class="space-y-4">
+<li><a class="text-on-surface-variant hover:text-primary transition-colors text-body-md" href="#">About Us</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors text-body-md" href="#">Privacy Policy</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors text-body-md" href="#">Terms of Service</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors text-body-md" href="#">Contact Us</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-bold text-label-md mb-6 uppercase tracking-wider">Newsletter</h5>
+<p class="text-body-md text-on-surface-variant mb-6">Join 50k+ healthy foodies. Get weekly recipes and tips.</p>
+<form class="flex flex-col gap-3">
+<input class="bg-white border-none rounded-lg px-4 py-3 text-body-md focus:ring-2 focus:ring-primary" placeholder="Your email address" type="email"/>
+<button class="bg-primary text-on-primary font-label-md py-3 rounded-lg hover:bg-primary-container transition-all">Subscribe</button>
+</form>
+</div>
+</div>
+<div class="pt-12 border-t border-surface-container-high flex flex-col md:flex-row justify-between items-center gap-6">
+<p class="text-label-sm text-on-surface-variant">© 2024 Verdant Table. Nourishing your body, mind, and spirit.</p>
+<div class="flex gap-8">
+<a class="text-label-sm text-on-surface-variant hover:text-primary" href="#">Sitemap</a>
+<a class="text-label-sm text-on-surface-variant hover:text-primary" href="#">Accessibility</a>
+</div>
+</div>
+</div>
+</footer>
+<script>
+        // Smooth scroll for horizontal carousel with buttons (optional extension)
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        if(mobileMenuBtn) {
+            mobileMenuBtn.onclick = () => {
+                alert('Mobile menu functionality would be implemented here in a real application.');
+            };
+        }
+
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100');
+                    entry.target.classList.remove('opacity-0', 'translate-y-10');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            section.classList.add('transition-all', 'duration-1000', 'opacity-0', 'translate-y-10');
+            observer.observe(section);
+        });
+    </script>
+</body></html>

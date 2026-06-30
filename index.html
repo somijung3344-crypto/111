@@ -1,0 +1,3022 @@
+<!DOCTYPE html>
+<html class="light scroll-smooth" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Verdant Table | Holistic Vitality Dashboard</title>
+    <!-- Google Fonts & Material Symbols -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "inverse-primary": "#a1d494",
+                        "tertiary": "#553112",
+                        "on-primary-container": "#9dd090",
+                        "surface-container-low": "#f2f4f2",
+                        "primary-container": "#2d5a27",
+                        "surface": "#f8faf8",
+                        "error-container": "#ffdad6",
+                        "on-primary-fixed-variant": "#23501e",
+                        "inverse-on-surface": "#eff1ef",
+                        "error": "#ba1a1a",
+                        "surface-container-high": "#e6e9e7",
+                        "primary-fixed-dim": "#a1d494",
+                        "on-error-container": "#93000a",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed-dim": "#f4bb92",
+                        "surface-container-highest": "#e1e3e1",
+                        "surface-variant": "#e1e3e1",
+                        "inverse-surface": "#2e3130",
+                        "background": "#f8faf8",
+                        "tertiary-fixed": "#ffdcc5",
+                        "outline-variant": "#c2c9bb",
+                        "on-secondary-fixed": "#2f1400",
+                        "secondary-container": "#ffab69",
+                        "on-secondary-fixed-variant": "#6f3800",
+                        "on-error": "#ffffff",
+                        "on-surface": "#191c1b",
+                        "surface-tint": "#3b6934",
+                        "secondary-fixed-dim": "#ffb780",
+                        "surface-container": "#eceeec",
+                        "on-secondary-container": "#783d01",
+                        "primary": "#154212",
+                        "on-tertiary-fixed-variant": "#653d1e",
+                        "on-background": "#191c1b",
+                        "on-tertiary-container": "#f0b78f",
+                        "surface-dim": "#d8dad9",
+                        "on-primary-fixed": "#002201",
+                        "on-primary": "#ffffff",
+                        "on-surface-variant": "#42493e",
+                        "tertiary-container": "#704727",
+                        "secondary-fixed": "#ffdcc4",
+                        "primary-fixed": "#bcf0ae",
+                        "outline": "#72796e",
+                        "surface-bright": "#f8faf8",
+                        "secondary": "#8e4e14",
+                        "on-tertiary-fixed": "#301400"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-max": "1280px",
+                        "gutter": "24px",
+                        "margin-desktop": "40px",
+                        "margin-mobile": "16px",
+                        "unit": "8px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "display-lg": ["Playfair Display"],
+                        "display-lg-mobile": ["Playfair Display"],
+                        "headline-md": ["Playfair Display"],
+                        "body-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-sm": ["Playfair Display"],
+                        "label-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "display-lg-mobile": ["36px", {"lineHeight": "42px", "fontWeight": "700"}],
+                        "headline-md": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                        "headline-sm": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.03em", "fontWeight": "500"}]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .recipe-card-shadow {
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+            transition: box-shadow 0.3s ease, transform 0.3s ease;
+        }
+        .recipe-card-shadow:hover {
+            box-shadow: 0 8px 30px rgba(21, 66, 18, 0.08);
+            transform: translateY(-4px);
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.04);
+        }
+        .gauge-container {
+            position: relative;
+            width: 240px;
+            height: 120px;
+            overflow: hidden;
+        }
+        .gauge-body {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 200%;
+            border-radius: 50%;
+            border: 24px solid #eceeec;
+            border-bottom-color: #154212;
+            transform: rotate(0.125turn);
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md selection:bg-primary-fixed selection:text-on-primary-fixed">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-50 bg-surface-container-lowest/80 backdrop-blur-md shadow-sm">
+        <nav class="flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 max-w-container-max mx-auto">
+            <div class="text-headline-sm md:text-headline-md font-headline-md font-bold text-primary cursor-pointer nav-logo" data-target-tab="home">
+                Verdant Table
+            </div>
+            <div class="hidden md:flex items-center gap-8">
+                <a class="nav-tab-btn text-label-md font-label-md text-primary border-b-2 border-primary pb-1 cursor-pointer transition-all" data-target-tab="home" data-i18n="nav-home">Home</a>
+                <a class="nav-tab-btn text-label-md font-label-md text-on-surface-variant hover:text-primary cursor-pointer transition-all" data-target-tab="recipes" data-i18n="nav-recipes">Recipes</a>
+                <a class="nav-tab-btn text-label-md font-label-md text-on-surface-variant hover:text-primary cursor-pointer transition-all" data-target-tab="calculator" data-i18n="nav-calc">Calorie Calculator</a>
+                <a class="nav-tab-btn text-label-md font-label-md text-on-surface-variant hover:text-primary cursor-pointer transition-all" data-target-tab="wellness" data-scroll-to="tips" data-i18n="nav-tips">Wellness Tips</a>
+                <a class="nav-tab-btn text-label-md font-label-md text-on-surface-variant hover:text-primary cursor-pointer transition-all" data-target-tab="wellness" data-scroll-to="workouts" data-i18n="nav-guide">Workout Guide</a>
+            </div>
+            <div class="flex items-center gap-4">
+                <!-- Search box only for Recipes tab (Desktop) -->
+                <div class="relative hidden lg:block opacity-0 transition-opacity duration-300 pointer-events-none" id="header-search-container">
+                    <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+                    <input id="search-input-desktop" class="bg-surface-container-low border-none rounded-full py-1.5 pl-10 pr-4 text-body-md w-60 focus:ring-2 focus:ring-primary" placeholder="Search recipes..." data-i18n="filters-placeholder-search" type="text"/>
+                </div>
+                <button id="profile-btn" class="material-symbols-outlined p-2 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-colors">person</button>
+                <button class="md:hidden material-symbols-outlined p-2 text-on-surface-variant" id="mobile-menu-btn">menu</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- MAIN VIEW CONTAINER -->
+    <main>
+        
+        <!-- ==================== VIEW 1: HOME ==================== -->
+        <div id="view-home" class="view-section">
+            <!-- Hero Section -->
+            <section class="relative overflow-hidden pt-12 pb-24 md:pt-24 md:pb-32">
+                <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop grid md:grid-cols-2 gap-12 items-center">
+                    <div class="z-10">
+                        <span class="inline-block py-1 px-3 rounded-full bg-primary-fixed text-on-primary-fixed text-label-sm font-label-sm mb-6" data-i18n="hero-badge">FRESH &amp; ORGANIC</span>
+                        <h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface mb-6 leading-tight" data-i18n="hero-title">Nourish Your Body with Every Bite</h1>
+                        <p class="text-body-lg text-on-surface-variant mb-10 max-w-lg" data-i18n="hero-desc">Discover a world of vibrant, whole-food recipes designed to energize your life and simplify your health journey.</p>
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <button class="bg-primary text-on-primary px-8 py-4 rounded-lg font-label-md hover:bg-primary-container transition-all shadow-md hover:shadow-lg active:scale-95 text-center nav-tab-btn" data-target-tab="calculator" data-i18n="hero-btn-start">Start Your Journey</button>
+                            <button class="bg-surface-container-high text-primary px-8 py-4 rounded-lg font-label-md hover:bg-surface-container-highest transition-all active:scale-95 text-center nav-tab-btn" data-target-tab="recipes" data-i18n="hero-btn-recipes">View All Recipes</button>
+                        </div>
+                    </div>
+                    <div class="relative group">
+                        <div class="absolute -inset-4 bg-primary-fixed/20 rounded-full blur-3xl opacity-50 transition-opacity duration-500 group-hover:opacity-70"></div>
+                        <div class="relative rounded-2xl overflow-hidden aspect-square shadow-2xl">
+                            <img class="w-full h-full object-cover" alt="Mediterranean salad bowl" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4vGJB8C7CVoBWR3thJvMu9HjWUzhZnHkrvZTzkIXBokBRPRLRZNjMtHTBJJS0dL1s8RXM3otLSdbLBjeNuavKH9-U3a1bRQ3aQB8sywe0n3a4kVX9affFoCwaE5WjzzIuuxCdjkvYHIbICd99mxt_fcZO_zby2Muipx5DNd3ouqhMrt_wiQgBPlFAbiBJsfxEaNhgXyfdkDjvM7CaK9khGYV0Z_mCB1k3K1uLVghxvrEZca2SjwMX0Xk7HNPt4Y_hxY3GeJ5RgEI"/>
+                        </div>
+                        <!-- Tactile Floating Badge -->
+                        <div class="absolute -bottom-6 -left-6 bg-white p-6 rounded-xl shadow-xl border border-surface-container-high hidden md:block">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 bg-secondary-fixed rounded-full flex items-center justify-center text-on-secondary-container">
+                                    <span class="material-symbols-outlined">eco</span>
+                                </div>
+                                <div>
+                                    <p class="text-label-md font-bold text-on-surface" data-i18n="hero-badge-title">100% Organic</p>
+                                    <p class="text-label-sm text-on-surface-variant" data-i18n="hero-badge-subtitle">Sustainably Sourced</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Featured Section: Trending Recipes -->
+            <section class="py-24 bg-surface-container-low">
+                <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+                    <div class="flex justify-between items-end mb-12">
+                        <div>
+                            <h2 class="font-headline-md text-headline-md text-on-surface mb-2" data-i18n="trending-title">Today's Trending Recipes</h2>
+                            <p class="text-body-md text-on-surface-variant" data-i18n="trending-desc">Handpicked seasonal favorites from our community. Click to view cooking steps.</p>
+                        </div>
+                        <a class="hidden md:flex items-center gap-2 text-primary font-label-md hover:underline cursor-pointer nav-tab-btn" data-target-tab="recipes">
+                            <span data-i18n="trending-more">Explore more</span> <span class="material-symbols-outlined">arrow_forward</span>
+                        </a>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter" id="trending-recipes-grid">
+                        <!-- Loaded dynamically via js to adapt language -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Nutrition Tips Carousel Section -->
+            <section class="py-24 overflow-hidden">
+                <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+                    <div class="mb-12">
+                        <h2 class="font-headline-md text-headline-md text-on-surface mb-2" data-i18n="tips-title">Quick Nutrition Tips</h2>
+                        <p class="text-body-md text-on-surface-variant" data-i18n="tips-desc">Bite-sized knowledge for a healthier lifestyle.</p>
+                    </div>
+                    <div class="flex gap-gutter overflow-x-auto hide-scrollbar pb-8 snap-x">
+                        <!-- Tip 1 -->
+                        <div class="snap-start min-w-[300px] md:min-w-[400px] bg-tertiary-fixed rounded-2xl p-8 flex flex-col gap-6">
+                            <div class="w-14 h-14 bg-tertiary rounded-full flex items-center justify-center text-tertiary-fixed">
+                                <span class="material-symbols-outlined text-[32px]">water_drop</span>
+                            </div>
+                            <div>
+                                <h4 class="text-headline-sm font-headline-sm text-on-tertiary-fixed mb-3" data-i18n="tip1-title">Hydration is Key</h4>
+                                <p class="text-body-md text-on-tertiary-fixed-variant" data-i18n="tip1-desc">Drinking a glass of water 30 minutes before a meal can aid digestion and prevent overeating by signaling fullness sooner.</p>
+                            </div>
+                            <div class="mt-auto">
+                                <span class="text-label-sm font-bold tracking-wider text-tertiary uppercase" data-i18n="habit-tag">Daily Habit</span>
+                            </div>
+                        </div>
+                        <!-- Tip 2 -->
+                        <div class="snap-start min-w-[300px] md:min-w-[400px] bg-primary-fixed rounded-2xl p-8 flex flex-col gap-6">
+                            <div class="w-14 h-14 bg-primary rounded-full flex items-center justify-center text-primary-fixed">
+                                <span class="material-symbols-outlined text-[32px]">restaurant</span>
+                            </div>
+                            <div>
+                                <h4 class="text-headline-sm font-headline-sm text-on-primary-fixed mb-3" data-i18n="tip2-title">Mindful Eating</h4>
+                                <p class="text-body-md text-on-primary-fixed-variant" data-i18n="tip2-desc">Try putting your fork down between bites. This simple act helps you appreciate flavors more and gives your brain time to register satiety.</p>
+                            </div>
+                            <div class="mt-auto">
+                                <span class="text-label-sm font-bold tracking-wider text-primary uppercase" data-i18n="well-tag">Wellness Tip</span>
+                            </div>
+                        </div>
+                        <!-- Tip 3 -->
+                        <div class="snap-start min-w-[300px] md:min-w-[400px] bg-secondary-fixed rounded-2xl p-8 flex flex-col gap-6">
+                            <div class="w-14 h-14 bg-secondary rounded-full flex items-center justify-center text-secondary-fixed">
+                                <span class="material-symbols-outlined text-[32px]">nutrition</span>
+                            </div>
+                            <div>
+                                <h4 class="text-headline-sm font-headline-sm text-on-secondary-fixed mb-3" data-i18n="tip3-title">Fiber First</h4>
+                                <p class="text-body-md text-on-secondary-fixed-variant" data-i18n="tip3-desc">Starting your meals with greens or a small salad can stabilize blood sugar levels and keep your energy consistent throughout the day.</p>
+                            </div>
+                            <div class="mt-auto">
+                                <span class="text-label-sm font-bold tracking-wider text-secondary uppercase" data-i18n="dig-tag">Digestive Health</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+
+        <!-- ==================== VIEW 2: RECIPES ==================== -->
+        <div id="view-recipes" class="view-section hidden max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-8 grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+            <!-- Sidebar Filters -->
+            <aside class="lg:col-span-3 space-y-8">
+                <div class="flex items-center justify-between lg:hidden mb-4 bg-surface-container p-4 rounded-xl">
+                    <h2 class="font-headline-sm text-headline-sm" data-i18n="filters-header">Filters</h2>
+                    <button id="toggle-sidebar-btn" class="p-2 bg-surface-container-high rounded-lg flex items-center"><span class="material-symbols-outlined">tune</span></button>
+                </div>
+                
+                <div id="sidebar-filters" class="hidden lg:block space-y-10 bg-white lg:bg-transparent p-6 lg:p-0 rounded-2xl shadow-lg lg:shadow-none border border-surface-container-high lg:border-none">
+                    <!-- Search Bar (Sidebar Mobile Fallback) -->
+                    <div class="lg:hidden relative">
+                        <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+                        <input id="search-input-sidebar" class="w-full bg-surface-container-low border-none rounded-xl py-3 pl-10 pr-4 text-body-md" placeholder="Search recipes..." data-i18n="filters-placeholder-search" type="text"/>
+                    </div>
+                    
+                    <!-- Dietary Section -->
+                    <section>
+                        <h3 class="text-label-md font-label-md uppercase tracking-wider text-outline mb-4" data-i18n="filters-diet">Dietary Preferences</h3>
+                        <div class="flex flex-wrap gap-2" id="diet-filters">
+                            <button data-diet="Vegan" class="px-4 py-2 rounded-full bg-surface-container text-on-surface-variant hover:bg-outline-variant/20 transition-colors text-label-sm font-label-sm" data-i18n="Vegan">Vegan</button>
+                            <button data-diet="Keto" class="px-4 py-2 rounded-full bg-surface-container text-on-surface-variant hover:bg-outline-variant/20 transition-colors text-label-sm font-label-sm" data-i18n="Keto">Keto</button>
+                            <button data-diet="Gluten-Free" class="px-4 py-2 rounded-full bg-surface-container text-on-surface-variant hover:bg-outline-variant/20 transition-colors text-label-sm font-label-sm" data-i18n="Gluten-Free">Gluten-Free</button>
+                            <button data-diet="Paleo" class="px-4 py-2 rounded-full bg-surface-container text-on-surface-variant hover:bg-outline-variant/20 transition-colors text-label-sm font-label-sm" data-i18n="Paleo">Paleo</button>
+                            <button data-diet="Vegetarian" class="px-4 py-2 rounded-full bg-surface-container text-on-surface-variant hover:bg-outline-variant/20 transition-colors text-label-sm font-label-sm" data-i18n="Vegetarian">Vegetarian</button>
+                        </div>
+                    </section>
+                    
+                    <!-- Meal Type Section -->
+                    <section>
+                        <h3 class="text-label-md font-label-md uppercase tracking-wider text-outline mb-4" data-i18n="filters-meal">Meal Type</h3>
+                        <ul class="space-y-3" id="meal-filters">
+                            <li data-meal="Breakfast" class="flex items-center gap-3 cursor-pointer group">
+                                <div class="w-5 h-5 rounded border-2 border-outline group-hover:border-primary transition-colors flex items-center justify-center checkbox-box">
+                                    <span class="material-symbols-outlined text-[16px] text-white opacity-0">check</span>
+                                </div>
+                                <span class="text-body-md text-on-surface-variant group-hover:text-primary checkbox-label" data-i18n="Breakfast">Breakfast</span>
+                            </li>
+                            <li data-meal="Lunch" class="flex items-center gap-3 cursor-pointer group">
+                                <div class="w-5 h-5 rounded border-2 border-outline group-hover:border-primary transition-colors flex items-center justify-center checkbox-box">
+                                    <span class="material-symbols-outlined text-[16px] text-white opacity-0">check</span>
+                                </div>
+                                <span class="text-body-md text-on-surface-variant group-hover:text-primary checkbox-label" data-i18n="Lunch">Lunch</span>
+                            </li>
+                            <li data-meal="Dinner" class="flex items-center gap-3 cursor-pointer group">
+                                <div class="w-5 h-5 rounded border-2 border-outline group-hover:border-primary transition-colors flex items-center justify-center checkbox-box">
+                                    <span class="material-symbols-outlined text-[16px] text-white opacity-0">check</span>
+                                </div>
+                                <span class="text-body-md text-on-surface-variant group-hover:text-primary checkbox-label" data-i18n="Dinner">Dinner</span>
+                            </li>
+                            <li data-meal="Snacks" class="flex items-center gap-3 cursor-pointer group">
+                                <div class="w-5 h-5 rounded border-2 border-outline group-hover:border-primary transition-colors flex items-center justify-center checkbox-box">
+                                    <span class="material-symbols-outlined text-[16px] text-white opacity-0">check</span>
+                                </div>
+                                <span class="text-body-md text-on-surface-variant group-hover:text-primary checkbox-label" data-i18n="Snacks">Snacks</span>
+                            </li>
+                        </ul>
+                    </section>
+                    
+                    <!-- Ingredients Checklist -->
+                    <section>
+                        <h3 class="text-label-md font-label-md uppercase tracking-wider text-outline mb-4" data-i18n="filters-must">Must Include</h3>
+                        <div class="space-y-4">
+                            <div class="relative">
+                                <input id="add-ingredient-input" class="w-full bg-transparent border-b border-outline focus:border-primary focus:ring-0 text-body-md py-1" placeholder="Add ingredient + Enter..." data-i18n="filters-placeholder-ing" type="text"/>
+                            </div>
+                            <div class="flex flex-wrap gap-2 pt-2" id="ingredient-tags-container">
+                                <!-- Tags loaded dynamically -->
+                            </div>
+                        </div>
+                    </section>
+                    
+                    <!-- Nutritional Ranges -->
+                    <section>
+                        <h3 class="text-label-md font-label-md uppercase tracking-wider text-outline mb-4 flex justify-between">
+                            <span data-i18n="filters-max-cal">Max Calories</span>
+                            <span class="text-primary font-bold" id="calorie-slider-val">800 kcal</span>
+                        </h3>
+                        <input id="calorie-slider" class="w-full accent-primary bg-surface-container h-2 rounded-lg appearance-none cursor-pointer" type="range" min="200" max="1200" step="50" value="800"/>
+                        <div class="flex justify-between mt-2 text-label-sm font-label-sm text-outline">
+                            <span>200 kcal</span>
+                            <span>1200 kcal</span>
+                        </div>
+                    </section>
+                </div>
+            </aside>
+            
+            <!-- Main Content Area -->
+            <div class="lg:col-span-9">
+                <!-- Header & Sorting -->
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+                    <div>
+                        <h1 class="text-display-lg-mobile md:text-display-lg font-display-lg mb-2" data-i18n="recipes-title">Curated Healthy Recipes</h1>
+                        <p class="text-body-lg text-on-surface-variant max-w-xl" data-i18n="recipes-desc">Nourish your body with recipes that prioritize fresh ingredients and balanced nutrition.</p>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <span class="text-label-md text-outline" data-i18n="recipes-sort">Sort by:</span>
+                        <select id="sort-select" class="bg-transparent border-none font-bold text-primary focus:ring-0 cursor-pointer">
+                            <option value="Most Recent" data-i18n="Most Recent">Most Recent</option>
+                            <option value="Shortest Prep Time" data-i18n="Shortest Prep Time">Shortest Prep Time</option>
+                            <option value="Lowest Calories" data-i18n="Lowest Calories">Lowest Calories</option>
+                            <option value="Most Popular" data-i18n="Most Popular">Most Popular</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <!-- Recipe Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8" id="recipes-grid">
+                    <!-- Cards loaded dynamically via JavaScript -->
+                </div>
+            </div>
+        </div>
+
+
+        <!-- ==================== VIEW 3: CALCULATOR ==================== -->
+        <div id="view-calculator" class="view-section hidden max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-12 w-full grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+            <!-- Inputs Column -->
+            <aside class="lg:col-span-4 space-y-6">
+                <div class="glass-card rounded-xl p-8">
+                    <h2 class="text-headline-sm font-headline-sm text-primary mb-6" data-i18n="calc-metrics">Your Metrics</h2>
+                    <form class="space-y-5" id="calculator-form">
+                        <div class="flex flex-col gap-2">
+                            <label class="text-label-md text-on-surface-variant" data-i18n="calc-gender">Gender</label>
+                            <div class="flex gap-2">
+                                <button class="gender-btn flex-1 py-3 px-4 rounded-lg border border-outline bg-surface-container text-on-surface font-label-md transition-all animate-none" data-gender="male" data-i18n="calc-male" type="button">Male</button>
+                                <button class="gender-btn flex-1 py-3 px-4 rounded-lg border border-primary bg-primary text-on-primary font-label-md transition-all shadow-md animate-none" data-gender="female" data-i18n="calc-female" type="button">Female</button>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="flex flex-col gap-2">
+                                <label class="text-label-md text-on-surface-variant" for="age" data-i18n="calc-age">Age</label>
+                                <input class="w-full px-4 py-3 rounded-lg border border-outline focus:border-primary focus:ring-1 focus:ring-primary bg-surface transition-all" id="age" type="number" value="28"/>
+                            </div>
+                            <div class="flex flex-col gap-2">
+                                <label class="text-label-md text-on-surface-variant" for="weight" data-i18n="calc-weight">Weight (kg)</label>
+                                <input class="w-full px-4 py-3 rounded-lg border border-outline focus:border-primary focus:ring-1 focus:ring-primary bg-surface transition-all" id="weight" type="number" value="65"/>
+                            </div>
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <label class="text-label-md text-on-surface-variant" for="height" data-i18n="calc-height">Height (cm)</label>
+                            <input class="w-full px-4 py-3 rounded-lg border border-outline focus:border-primary focus:ring-1 focus:ring-primary bg-surface transition-all" id="height" type="number" value="170"/>
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <label class="text-label-md text-on-surface-variant" for="activity" data-i18n="calc-activity">Activity Level</label>
+                            <select class="w-full px-4 py-3 rounded-lg border border-outline focus:border-primary focus:ring-1 focus:ring-primary bg-surface transition-all" id="activity">
+                                <option value="1.2" data-i18n="Sedentary">Sedentary (Little to no exercise)</option>
+                                <option selected="" value="1.375" data-i18n="Lightly Active">Lightly Active (1-3 days/week)</option>
+                                <option value="1.55" data-i18n="Moderately Active">Moderately Active (3-5 days/week)</option>
+                                <option value="1.725" data-i18n="Very Active">Very Active (6-7 days/week)</option>
+                                <option value="1.9" data-i18n="Extra Active">Extra Active (Athlete/Physical Job)</option>
+                            </select>
+                        </div>
+                    </form>
+                </div>
+            </aside>
+            
+            <!-- Results Column -->
+            <div class="lg:col-span-8 flex flex-col gap-gutter">
+                <!-- Main Result Display -->
+                <div class="glass-card rounded-xl p-8 bg-surface-container-low overflow-hidden relative">
+                    <div class="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                        <div class="flex flex-col items-center">
+                            <div class="gauge-container">
+                                <div class="gauge-body" id="gauge-ring"></div>
+                                <div class="absolute bottom-0 left-0 right-0 text-center">
+                                    <span class="text-headline-md font-bold text-primary" id="tdee-value">2,150</span>
+                                    <p class="text-label-sm text-on-surface-variant uppercase tracking-widest">Kcal / Day</p>
+                                </div>
+                            </div>
+                            <div class="mt-4 text-center">
+                                <span class="text-body-md font-semibold text-primary" data-i18n="calc-maintenance">Maintenance Calories</span>
+                                <p class="text-label-sm text-on-surface-variant" data-i18n="calc-tdee-sub">Total Daily Energy Expenditure (TDEE)</p>
+                            </div>
+                        </div>
+                        <div class="space-y-6">
+                            <h3 class="text-headline-sm font-headline-sm" data-i18n="calc-targets">Nutrition Targets</h3>
+                            <div class="space-y-4">
+                                <div>
+                                    <div class="flex justify-between text-label-md mb-2">
+                                        <span data-i18n="calc-protein">Protein (30%)</span>
+                                        <span class="font-bold" id="protein-val">161g</span>
+                                    </div>
+                                    <div class="w-full bg-outline-variant h-1.5 rounded-full overflow-hidden">
+                                        <div class="bg-primary h-full" style="width: 30%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-label-md mb-2">
+                                        <span data-i18n="calc-carbs">Carbohydrates (45%)</span>
+                                        <span class="font-bold" id="carbs-val">242g</span>
+                                    </div>
+                                    <div class="w-full bg-outline-variant h-1.5 rounded-full overflow-hidden">
+                                        <div class="bg-secondary-container h-full" style="width: 45%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-label-md mb-2">
+                                        <span data-i18n="calc-fats">Healthy Fats (25%)</span>
+                                        <span class="font-bold" id="fats-val">60g</span>
+                                    </div>
+                                    <div class="w-full bg-outline-variant h-1.5 rounded-full overflow-hidden">
+                                        <div class="bg-tertiary-container h-full" style="width: 25%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Meal Log & Cumulative Calories -->
+                <div class="glass-card rounded-xl p-8">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-headline-sm font-headline-sm text-primary" data-i18n="calc-meal-log">Meal Log</h3>
+                        <div class="flex items-center gap-2">
+                            <span class="text-label-md text-on-surface-variant" data-i18n="calc-consumed">Consumed:</span>
+                            <span class="text-body-lg font-bold text-primary" id="consumed-kcal">0 / 2,150 Kcal</span>
+                        </div>
+                    </div>
+                    <!-- Inputs -->
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-4 mb-8">
+                        <div class="md:col-span-6 relative">
+                            <input class="w-full px-4 py-3 rounded-lg border border-outline focus:border-primary focus:ring-1 focus:ring-primary bg-surface transition-all" id="ingredient-input" placeholder="Food item (e.g., Avocado, Chicken breast...)" data-i18n="calc-placeholder-food" type="text" autocomplete="off"/>
+                            <div id="food-suggestions" class="absolute left-0 right-0 mt-1 bg-white border border-outline-variant rounded-lg shadow-lg hidden z-20 max-h-48 overflow-y-auto">
+                                <!-- suggestions loaded dynamically -->
+                            </div>
+                        </div>
+                        <div class="md:col-span-3">
+                            <input class="w-full px-4 py-3 rounded-lg border border-outline focus:border-primary focus:ring-1 focus:ring-primary bg-surface transition-all" id="calories-input" placeholder="Calories (kcal)" data-i18n="calc-placeholder-cal" type="number" min="1"/>
+                        </div>
+                        <div class="md:col-span-3">
+                            <button class="w-full bg-primary text-on-primary py-3 px-6 rounded-lg font-label-md hover:bg-primary-container transition-all flex items-center justify-center gap-2" id="add-meal">
+                                <span class="material-symbols-outlined">add_circle</span> <span data-i18n="calc-btn-add">Add Item</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-3 min-h-[120px]" id="meal-list">
+                        <div class="text-center py-10 text-on-surface-variant italic" id="empty-state">
+                            No ingredients added yet. Start logging your day's fuel.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- ==================== VIEW 4: WELLNESS ==================== -->
+        <div id="view-wellness" class="view-section hidden max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop pt-12 pb-24 space-y-16">
+            <!-- Hero Header -->
+            <div class="text-center max-w-3xl mx-auto">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm uppercase tracking-widest mb-4" data-i18n="well-portal">The Vitality Portal</span>
+                <h1 class="text-display-lg-mobile md:text-display-lg font-display-lg text-primary mb-6" data-i18n="well-title">Nourish Your Body, Elevate Your Spirit.</h1>
+                <p class="text-body-lg text-on-surface-variant" data-i18n="well-desc">A curated synergy of mindful living practices and efficient movement patterns designed to fit seamlessly into your day.</p>
+            </div>
+            
+            <!-- Split Layout Container -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                <!-- Left Side: Healthy Living Tips (Magazine Style) -->
+                <section class="lg:col-span-7 space-y-12" id="tips">
+                    <div class="flex items-center justify-between border-b border-outline-variant pb-4">
+                        <h2 class="text-headline-sm font-headline-sm text-primary" data-i18n="well-tips-header">Healthy Living Tips</h2>
+                        <a class="text-label-md text-secondary hover:underline flex items-center gap-1 cursor-pointer" onclick="showInfoModal('Tips Archive / 아카이브', 'Our archive is full of evidence-based health articles. Stay tuned for weekly updates on sleep hygiene, smart supplementation, and dietary patterns! / 아카이브는 증명된 건강 아티클로 가득 차 있습니다. 매주 업데이트되는 정보를 확인해보세요.')" data-i18n="well-archive">View Archive <span class="material-symbols-outlined text-[16px]">arrow_forward</span></a>
+                    </div>
+                    
+                    <!-- Main Feature Tip -->
+                    <article class="group cursor-pointer article-card" data-article="circadian">
+                        <div class="relative rounded-xl overflow-hidden aspect-[16/10] mb-6 shadow-md transition-all duration-500 group-hover:shadow-xl">
+                            <div class="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover:scale-105" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAPr9M4McM9tiKZf_l0114u4xjfwmh6mBBaGQ1EqbeYz8Uy-9QBLGiW6MhaRRiT70dK3v4FmRly336ttSgQ3z0KZM6XGC5C2R71Vc3eDnHWDqfjcNLiiNrifeOJuAqggKaKC2pwJ2QW-HYVZeeHx8n8zCQedaoFPvJMhmj21nX6VliSq7CqBH7orJQj9cIfNxUeRvqKAf-nBUGPk-AoyHGN1Y-PRAwnlRJllVKskYBO0hLJw_nFQUuiVOmvI9-kx9nStjLLTJxzY3A')"></div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex flex-col justify-end p-8">
+                                <span class="text-white/80 font-label-sm mb-2">Restorative Practices • 8 min read</span>
+                                <h3 class="text-white text-headline-sm font-headline-sm mb-2">The Circadian Code: Master Your Sleep Architecture</h3>
+                            </div>
+                        </div>
+                        <p class="text-body-md text-on-surface-variant leading-relaxed">Understanding the delicate balance of light exposure and melatonin production isn't just about feeling rested—it's the foundation of metabolic health and cognitive longevity...</p>
+                    </article>
+                    
+                    <!-- Bento Style Tips Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <article class="flex flex-col gap-4 group cursor-pointer article-card" data-article="hydration">
+                            <div class="aspect-square rounded-lg overflow-hidden bg-surface-container-high relative">
+                                <div class="w-full h-full bg-cover bg-center group-hover:scale-110 transition-transform duration-500" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAL-P_YlYP2Bdc2N1jFlVzho29BhxBfPqzo-G-6FlERA5WDDekNHEkl1gL4pXr2iWMuWCl_UxyYkxjL-FLHDqX156jdwHRu3_dfl74yBg1gN6WppZTQIlqY8iS0r1lHxN8MA8YbQQZOyewmT5YIfMFKdIKZhCF18qiBuvAtbQu_hiJ6WefLvjQywvEp5qGjZAXKjZxlxYUQsaQBuma9euMWepXPqMBOwetw4FyFgFLHO6jGmTSCI_ZJI5sH9IrC3guIGrWKWnD3OP0')"></div>
+                                <span class="absolute top-4 left-4 bg-white/90 px-3 py-1 rounded-full text-label-sm text-primary font-bold shadow-sm">Nutrition</span>
+                            </div>
+                            <div>
+                                <h4 class="text-headline-sm font-headline-sm text-primary group-hover:text-secondary transition-colors">Beyond H2O: Smart Hydration</h4>
+                                <p class="text-label-md text-on-surface-variant mt-2">Why electrolytes matter more than the quantity of water you drink daily.</p>
+                            </div>
+                        </article>
+                        <article class="flex flex-col gap-4 group cursor-pointer article-card" data-article="detox">
+                            <div class="aspect-square rounded-lg overflow-hidden bg-surface-container-high relative">
+                                <div class="w-full h-full bg-cover bg-center group-hover:scale-110 transition-transform duration-500" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDw39uspEV3nwgoBvMuCogH29Qtj_bXKbujgCzwUT1iucPKzaQxAIq78Qziumdi23TmdMhuMXG8GUt6C-v2n7OkILCMLX5weMcgUHbP5C1IaKOiutnCukH9agLWAt2fKbYKahOtV44gQ3TIQlXlKz00bjKD7er84-_l1V1YLZ0T4O6YPzdGocIss7URUoTWZm4_-FI_QNPktoLMjWi6DoYJHyTgPvUePznvSc309ufAwZ7dZE6k44C8_pAU-OZhYgbBlU4D6YYu5J0')"></div>
+                                <span class="absolute top-4 left-4 bg-white/90 px-3 py-1 rounded-full text-label-sm text-primary font-bold shadow-sm">Mindfulness</span>
+                            </div>
+                            <div>
+                                <h4 class="text-headline-sm font-headline-sm text-primary group-hover:text-secondary transition-colors">Digital Detox Protocols</h4>
+                                <p class="text-label-md text-on-surface-variant mt-2">Managing cortisol levels in an always-on world through micro-boundaries.</p>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+                
+                <!-- Right Side: Quick Home Workouts (Card Layout) -->
+                <section class="lg:col-span-5 bg-surface-container-low rounded-3xl p-8 md:p-10" id="workouts">
+                    <div class="flex items-center justify-between mb-8">
+                        <h2 class="text-headline-sm font-headline-sm text-primary" data-i18n="well-workouts-header">Quick Workouts</h2>
+                        <span class="material-symbols-outlined text-primary cursor-pointer" onclick="showInfoModal('Workout Filter', 'All workouts below require zero equipment. Perfect for quick energizing sessions at home.')">tune</span>
+                    </div>
+                    
+                    <div class="space-y-6">
+                        <!-- Loaded dynamically via js to adapt language -->
+                        <div id="workouts-list-container" class="space-y-6"></div>
+                        
+                        <!-- CTA for personalized guide -->
+                        <div class="mt-12 bg-primary p-8 rounded-2xl text-white relative overflow-hidden group">
+                            <div class="relative z-10">
+                                <h4 class="text-headline-sm font-headline-sm mb-4" data-i18n="well-cta-title">Want a custom plan?</h4>
+                                <p class="text-body-md opacity-90 mb-6 leading-relaxed" data-i18n="well-cta-desc">Tell us your goals, and our experts will curate a 4-week wellness journey tailored specifically for you.</p>
+                                <button id="open-plan-wizard-btn" class="bg-on-primary text-primary px-6 py-2.5 rounded-lg font-label-md hover:bg-primary-fixed transition-colors" data-i18n="well-cta-btn">Build My Guide</button>
+                            </div>
+                            <span class="material-symbols-outlined absolute -bottom-4 -right-4 text-9xl opacity-10 group-hover:rotate-12 transition-transform duration-700">fitness_center</span>
+                        </div>
+                    </div>
+                </section>
+            </div>
+            
+            <!-- Weekly Wellness Stats / Infographic Section -->
+            <section class="mt-24 border-t border-outline-variant pt-16">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="flex flex-col items-center text-center p-6 bg-surface-container-lowest rounded-2xl shadow-sm border border-outline-variant/20">
+                        <span class="material-symbols-outlined text-secondary text-4xl mb-4">local_drink</span>
+                        <h6 class="text-label-md font-bold text-on-surface" data-i18n="stat-water-title">Daily Hydration Goal</h6>
+                        <div class="mt-4 relative w-24 h-24">
+                            <svg class="w-full h-full transform -rotate-90">
+                                <circle class="text-surface-container-high" cx="48" cy="48" fill="transparent" r="40" stroke="currentColor" stroke-width="8"></circle>
+                                <circle id="hydration-ring" class="text-secondary transition-all duration-300" cx="48" cy="48" fill="transparent" r="40" stroke="currentColor" stroke-dasharray="251.2" stroke-dashoffset="62.8" stroke-width="8"></circle>
+                            </svg>
+                            <div class="absolute inset-0 flex items-center justify-center font-bold text-primary" id="hydration-percent">75%</div>
+                        </div>
+                        <p class="mt-4 text-label-sm text-on-surface-variant" id="hydration-text" data-i18n="stat-water-sub">2.1L / 2.8L achieved today</p>
+                        <div class="mt-4 flex gap-2">
+                            <button id="add-water-250" class="px-3 py-1 bg-surface-container hover:bg-surface-container-high rounded text-label-sm font-bold text-primary transition-all active:scale-95 border border-outline-variant/20">+250ml</button>
+                            <button id="add-water-500" class="px-3 py-1 bg-surface-container hover:bg-surface-container-high rounded text-label-sm font-bold text-primary transition-all active:scale-95 border border-outline-variant/20">+500ml</button>
+                        </div>
+                    </div>
+                    
+                    <div class="flex flex-col items-center text-center p-6 bg-surface-container-lowest rounded-2xl shadow-sm border border-outline-variant/20">
+                        <span class="material-symbols-outlined text-primary text-4xl mb-4">bolt</span>
+                        <h6 class="text-label-md font-bold text-on-surface" data-i18n="stat-burn-title">Calorie Expenditure</h6>
+                        <div class="mt-6 w-full space-y-3">
+                            <div class="w-full bg-surface-container-high rounded-full h-4 relative overflow-hidden">
+                                <div id="active-burn-bar" class="bg-primary h-full rounded-full transition-all duration-500" style="width: 78%"></div>
+                            </div>
+                            <div class="flex justify-between text-[11px] font-bold text-on-surface-variant">
+                                <span data-i18n="stat-burn-sub">ACTIVE BURN</span>
+                                <span id="active-burn-text">1,400 / 1,800 KCAL</span>
+                            </div>
+                        </div>
+                        <p class="mt-6 text-label-sm text-on-surface-variant" data-i18n="stat-burn-desc">You're active and hitting goals!</p>
+                        <button id="log-workout-exp" class="mt-4 px-4 py-1.5 bg-primary text-on-primary hover:bg-primary-container rounded text-label-sm font-bold transition-all active:scale-95" data-i18n="stat-burn-btn">+200 kcal Burned</button>
+                    </div>
+                    
+                    <div class="flex flex-col items-center text-center p-6 bg-surface-container-lowest rounded-2xl shadow-sm border border-outline-variant/20">
+                        <span class="material-symbols-outlined text-tertiary text-4xl mb-4">nights_stay</span>
+                        <h6 class="text-label-md font-bold text-on-surface" data-i18n="stat-sleep-title">Sleep Quality</h6>
+                        <div class="mt-4 flex items-end gap-1.5 h-24">
+                            <div class="w-3 bg-tertiary-fixed h-[40px] rounded-t-sm cursor-pointer hover:bg-tertiary transition-colors" title="Mon: 6h 10m"></div>
+                            <div class="w-3 bg-tertiary-fixed h-[65px] rounded-t-sm cursor-pointer hover:bg-tertiary transition-colors" title="Tue: 7h 20m"></div>
+                            <div class="w-3 bg-tertiary-fixed h-[58px] rounded-t-sm cursor-pointer hover:bg-tertiary transition-colors" title="Wed: 6h 50m"></div>
+                            <div class="w-3 bg-tertiary h-[90px] rounded-t-sm cursor-pointer transition-colors" title="Thu (Today): 8h 15m"></div>
+                            <div class="w-3 bg-tertiary-fixed h-[78px] rounded-t-sm cursor-pointer hover:bg-tertiary transition-colors" title="Fri: 7h 45m"></div>
+                            <div class="w-3 bg-tertiary-fixed h-[60px] rounded-t-sm cursor-pointer hover:bg-tertiary transition-colors" title="Sat: 7h 00m"></div>
+                            <div class="w-3 bg-tertiary-fixed h-[85px] rounded-t-sm cursor-pointer hover:bg-tertiary transition-colors" title="Sun: 8h 00m"></div>
+                        </div>
+                        <p class="mt-6 text-label-sm text-on-surface-variant" data-i18n="stat-sleep-desc">Hover/tap bars to see daily sleep durations.</p>
+                        <p class="mt-1 text-label-sm font-bold text-tertiary" id="sleep-avg-container">7h 42m <span data-i18n="stat-sleep-avg">avg. duration</span> (<span data-i18n="stat-sleep-deep">Deep Sleep</span>: 22%)</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-surface-container-low text-on-surface py-16 mt-24">
+        <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter mb-12">
+                <div class="md:col-span-1">
+                    <div class="text-headline-sm font-headline-sm font-bold text-primary mb-4 cursor-pointer nav-logo" data-target-tab="home">Verdant Table</div>
+                    <p class="text-body-md text-on-surface-variant mb-6" data-i18n="footer-desc">Nourishing your body, mind, and spirit through holistic nutrition and mindful living.</p>
+                    <div class="flex gap-4">
+                        <a class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center hover:bg-primary hover:text-on-primary transition-colors text-primary" href="#">
+                            <svg class="w-5 h-5 fill-current" viewbox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"></path></svg>
+                        </a>
+                        <a class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center hover:bg-primary hover:text-on-primary transition-colors text-primary" href="#">
+                            <svg class="w-5 h-5 fill-current" viewbox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.058-1.69-.072-4.949-.072zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"></path></svg>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h5 class="font-bold text-label-md mb-6 uppercase tracking-wider text-primary" data-i18n="footer-explore">Quick Navigation</h5>
+                    <ul class="space-y-4">
+                        <li><a class="text-on-surface-variant hover:text-primary transition-colors text-body-md cursor-pointer nav-tab-btn" data-target-tab="home" data-i18n="nav-home">Home</a></li>
+                        <li><a class="text-on-surface-variant hover:text-primary transition-colors text-body-md cursor-pointer nav-tab-btn" data-target-tab="recipes" data-i18n="nav-recipes">Recipes</a></li>
+                        <li><a class="text-on-surface-variant hover:text-primary transition-colors text-body-md cursor-pointer nav-tab-btn" data-target-tab="calculator" data-i18n="nav-calc">Calorie Calculator</a></li>
+                        <li><a class="text-on-surface-variant hover:text-primary transition-colors text-body-md cursor-pointer nav-tab-btn" data-target-tab="wellness">Wellness Portal</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="font-bold text-label-md mb-6 uppercase tracking-wider text-primary" data-i18n="footer-company">Company</h5>
+                    <ul class="space-y-4">
+                        <li><a class="text-on-surface-variant hover:text-primary transition-colors text-body-md cursor-pointer" onclick="showInfoModal('About Us', 'Verdant Table is a holistic lifestyle platform dedicated to making healthy living accessible, intuitive, and organic.')">About Us</a></li>
+                        <li><a class="text-on-surface-variant hover:text-primary transition-colors text-body-md cursor-pointer" onclick="showInfoModal('Privacy Policy', 'Your metrics are stored locally on your device. We never sell your personal information.')">Privacy Policy</a></li>
+                        <li><a class="text-on-surface-variant hover:text-primary transition-colors text-body-md cursor-pointer" onclick="showInfoModal('Terms of Service', 'Our calorie calculations are for educational purposes. Consult a physician for clinical advice.')">Terms of Service</a></li>
+                        <li><a class="text-on-surface-variant hover:text-primary transition-colors text-body-md cursor-pointer" onclick="showInfoModal('Contact Us', 'Have questions? Get in touch at support@verdanttable.com')">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="font-bold text-label-md mb-6 uppercase tracking-wider text-primary" data-i18n="footer-newsletter">Newsletter</h5>
+                    <p class="text-body-md text-on-surface-variant mb-6" data-i18n="footer-news-desc">Join 50k+ healthy foodies. Get weekly recipes and tips.</p>
+                    <form class="flex flex-col gap-3">
+                        <input class="bg-white border border-outline-variant rounded-lg px-4 py-3 text-body-md focus:ring-2 focus:ring-primary" placeholder="Your email address" type="email" required/>
+                        <button class="bg-primary text-on-primary font-label-md py-3 rounded-lg hover:bg-primary-container transition-all" data-i18n="footer-news-btn">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <div class="pt-12 border-t border-surface-container-high flex flex-col md:flex-row justify-between items-center gap-6">
+                <p class="text-label-sm text-on-surface-variant" data-i18n="footer-copy">© 2024 Verdant Table. Nourishing your body, mind, and spirit.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== OVERLAYS & MODALS ==================== -->
+
+    <!-- Mobile Menu Drawer Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300">
+        <div class="fixed top-0 right-0 bottom-0 w-64 bg-surface p-6 shadow-xl transform translate-x-full transition-transform duration-300 flex flex-col gap-6">
+            <div class="flex justify-between items-center">
+                <span class="text-headline-sm font-headline-md text-primary">Menu</span>
+                <button id="close-mobile-menu" class="material-symbols-outlined p-2 text-on-surface-variant hover:bg-surface-container-high rounded-full">close</button>
+            </div>
+            <nav class="flex flex-col gap-4">
+                <a class="text-body-lg font-label-md text-primary pl-2 nav-tab-btn cursor-pointer" data-target-tab="home" data-i18n="nav-home">Home</a>
+                <a class="text-body-lg font-label-md text-on-surface-variant hover:text-primary pl-2 nav-tab-btn cursor-pointer" data-target-tab="recipes" data-i18n="nav-recipes">Recipes</a>
+                <a class="text-body-lg font-label-md text-on-surface-variant hover:text-primary pl-2 nav-tab-btn cursor-pointer" data-target-tab="calculator" data-i18n="nav-calc">Calorie Calculator</a>
+                <a class="text-body-lg font-label-md text-on-surface-variant hover:text-primary pl-2 nav-tab-btn cursor-pointer" data-target-tab="wellness" data-scroll-to="tips" data-i18n="nav-tips">Wellness Tips</a>
+                <a class="text-body-lg font-label-md text-on-surface-variant hover:text-primary pl-2 nav-tab-btn cursor-pointer" data-target-tab="wellness" data-scroll-to="workouts" data-i18n="nav-guide">Workout Guide</a>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Profile Modal -->
+    <div id="profile-modal" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-8 shadow-2xl transform scale-95 transition-transform duration-300 relative border border-surface-container-high">
+            <button id="close-profile-modal" class="material-symbols-outlined absolute top-4 right-4 text-on-surface-variant hover:bg-surface-container-high p-2 rounded-full">close</button>
+            <div class="flex flex-col items-center text-center">
+                <div class="w-20 h-20 bg-primary-fixed text-on-primary-fixed rounded-full flex items-center justify-center mb-4">
+                    <span class="material-symbols-outlined text-4xl">person</span>
+                </div>
+                <h3 class="text-headline-sm font-headline-sm text-on-surface" data-i18n="profile-title">Welcome back!</h3>
+                <p class="text-body-md text-on-surface-variant mt-1 mb-4">healthy_cook@verdant.com</p>
+                
+                <!-- Language Settings UI Section -->
+                <div class="w-full text-left mb-4">
+                    <h4 class="text-label-sm font-bold text-primary mb-1.5" data-i18n="lang-settings">Settings / 설정</h4>
+                    <div class="flex justify-between items-center bg-surface-container p-2.5 rounded-lg border border-outline-variant/30">
+                        <span class="text-label-sm text-on-surface" data-i18n="lang-label">Language / 언어</span>
+                        <div class="flex gap-1">
+                            <button id="lang-btn-en" class="px-2.5 py-1 text-[11px] font-bold rounded transition-all bg-primary text-on-primary shadow-sm" onclick="changeLanguage('en')">EN</button>
+                            <button id="lang-btn-ko" class="px-2.5 py-1 text-[11px] font-bold rounded transition-all bg-surface-container-high text-on-surface" onclick="changeLanguage('ko')">KO</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="w-full bg-surface-container rounded-xl p-4 mb-6 text-left">
+                    <h4 class="text-label-md font-bold text-primary mb-2" data-i18n="profile-summary">Your Dashboard Summary</h4>
+                    <div class="flex justify-between text-label-sm border-b border-outline-variant/30 py-1.5">
+                        <span data-i18n="profile-target-cal">Target Calories (TDEE)</span>
+                        <span class="font-bold" id="profile-tdee-display">2,150 Kcal</span>
+                    </div>
+                    <div class="flex justify-between text-label-sm border-b border-outline-variant/30 py-1.5">
+                        <span data-i18n="profile-water-intake">Water Intake achieved</span>
+                        <span class="font-bold" id="profile-water-display">2.1 L</span>
+                    </div>
+                    <div class="flex justify-between text-label-sm py-1.5">
+                        <span data-i18n="profile-saved-recipes">Saved Recipes</span>
+                        <span class="font-bold" id="saved-count-display">0 items</span>
+                    </div>
+                </div>
+                
+                <button id="profile-action-btn" class="w-full bg-primary text-on-primary py-3 rounded-lg font-label-md hover:bg-primary-container transition-all" data-i18n="profile-btn-update">Update My Metrics</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recipe Details Modal -->
+    <div id="recipe-modal" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 md:p-8 shadow-2xl transform scale-95 transition-transform duration-300 relative border border-surface-container-high scroll-smooth hide-scrollbar">
+            <button id="close-recipe-modal" class="material-symbols-outlined absolute top-4 right-4 text-on-surface-variant hover:bg-surface-container-high p-2 rounded-full z-10 bg-white/80 backdrop-blur shadow-sm">close</button>
+            <div id="recipe-modal-content">
+                <!-- Loaded dynamically by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Workout Timer Modal -->
+    <div id="workout-timer-modal" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-8 shadow-2xl transform scale-95 transition-transform duration-300 relative border border-surface-container-high text-center">
+            <button id="close-timer-modal" class="material-symbols-outlined absolute top-4 right-4 text-on-surface-variant hover:bg-surface-container-high p-2 rounded-full">close</button>
+            <h3 class="text-headline-sm font-headline-sm text-primary mb-2" id="timer-workout-title">Core Ignition Flow</h3>
+            <p class="text-label-sm text-on-surface-variant uppercase tracking-wider mb-6" id="timer-workout-type">15 Mins • High Intensity</p>
+            
+            <!-- Timer Circle -->
+            <div class="relative w-48 h-48 mx-auto mb-8 flex items-center justify-center">
+                <svg class="w-full h-full transform -rotate-90">
+                    <circle class="text-surface-container-high" cx="96" cy="96" r="80" fill="transparent" stroke="currentColor" stroke-width="10"></circle>
+                    <circle id="timer-progress" class="text-primary transition-all duration-100" cx="96" cy="96" r="80" fill="transparent" stroke="currentColor" stroke-width="10" stroke-dasharray="502.6" stroke-dashoffset="0"></circle>
+                </svg>
+                <div class="absolute text-headline-md font-bold text-on-surface" id="timer-display">15:00</div>
+            </div>
+            
+            <!-- Controls -->
+            <div class="flex justify-center gap-4">
+                <button id="timer-start-btn" class="bg-primary text-on-primary px-6 py-3 rounded-lg font-label-md hover:bg-primary-container transition-all flex items-center gap-2 active:scale-95 shadow"><span class="material-symbols-outlined">play_arrow</span> <span data-i18n="timer-start">Start</span></button>
+                <button id="timer-pause-btn" class="bg-surface-container-high text-on-surface px-6 py-3 rounded-lg font-label-md hover:bg-surface-container-highest transition-all flex items-center gap-2 hidden active:scale-95 shadow"><span class="material-symbols-outlined">pause</span> <span data-i18n="timer-pause">Pause</span></button>
+                <button id="timer-reset-btn" class="bg-surface-container text-on-surface-variant px-6 py-3 rounded-lg font-label-md hover:bg-surface-container-high transition-all flex items-center gap-2 active:scale-95 shadow"><span class="material-symbols-outlined">replay</span> <span data-i18n="timer-reset">Reset</span></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Plan Wizard Modal -->
+    <div id="custom-plan-modal" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-xl w-full p-8 shadow-2xl transform scale-95 transition-transform duration-300 relative border border-surface-container-high max-h-[90vh] overflow-y-auto hide-scrollbar">
+            <button id="close-plan-modal" class="material-symbols-outlined absolute top-4 right-4 text-on-surface-variant hover:bg-surface-container-high p-2 rounded-full">close</button>
+            
+            <!-- Step 1: Goal Selection -->
+            <div id="plan-step-1" class="plan-step">
+                <h3 class="text-headline-sm font-headline-sm text-primary mb-2" data-i18n="wizard-title">Build Your Wellness Guide</h3>
+                <p class="text-body-md text-on-surface-variant mb-6" data-i18n="wizard-desc">Select your health goal to let our system curate a personalized 4-week fitness and nutrition plan.</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8" id="goal-options-container"></div>
+                <div class="flex justify-end">
+                    <button id="plan-next-1" class="bg-primary text-on-primary px-6 py-3 rounded-lg font-label-md hover:bg-primary-container disabled:opacity-50 transition-all flex items-center gap-2" data-i18n="wizard-next" disabled>Next <span class="material-symbols-outlined">arrow_forward</span></button>
+                </div>
+            </div>
+            
+            <!-- Step 2: Experience level selection -->
+            <div id="plan-step-2" class="plan-step hidden">
+                <h3 class="text-headline-sm font-headline-sm text-primary mb-2" data-i18n="wizard-level-title">Select Fitness Level</h3>
+                <p class="text-body-md text-on-surface-variant mb-6" data-i18n="wizard-level-desc">How active are you currently?</p>
+                <div class="flex flex-col gap-3 mb-8" id="level-options-container"></div>
+                <div class="flex justify-between">
+                    <button id="plan-prev-2" class="bg-surface-container text-on-surface px-6 py-3 rounded-lg font-label-md hover:bg-surface-container-high transition-all flex items-center gap-2">
+                        <span class="material-symbols-outlined">arrow_back</span> <span data-i18n="wizard-back">Back</span>
+                    </button>
+                    <button id="plan-submit" class="bg-primary text-on-primary px-6 py-3 rounded-lg font-label-md hover:bg-primary-container transition-all flex items-center gap-2">
+                        <span data-i18n="wizard-generate">Generate Plan</span> <span class="material-symbols-outlined">bolt</span>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Step 3: Calendar Plan Output -->
+            <div id="plan-step-3" class="plan-step hidden text-center">
+                <h3 class="text-headline-sm font-headline-sm text-primary mb-2" data-i18n="wizard-summary-title">Your 4-Week Wellness Plan</h3>
+                <p class="text-body-md text-on-surface-variant mb-6" id="generated-plan-summary">Plan generated successfully!</p>
+                
+                <div class="w-full bg-surface-container rounded-xl p-5 mb-8 max-h-72 overflow-y-auto custom-scrollbar text-left">
+                    <div class="space-y-4" id="generated-plan-calendar">
+                        <!-- Dynamically filled -->
+                    </div>
+                </div>
+                
+                <div class="flex justify-end">
+                    <button id="plan-done" class="bg-primary text-on-primary px-8 py-3 rounded-lg font-label-md hover:bg-primary-container transition-all" data-i18n="wizard-done">Done</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Article Reading Modal -->
+    <div id="article-modal" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 md:p-8 shadow-2xl transform scale-95 transition-transform duration-300 relative border border-surface-container-high scroll-smooth hide-scrollbar text-left">
+            <button id="close-article-modal" class="material-symbols-outlined absolute top-4 right-4 text-on-surface-variant hover:bg-surface-container-high p-2 rounded-full z-10 bg-white/80 backdrop-blur shadow-sm">close</button>
+            <div id="article-modal-content">
+                <!-- Dynamically loaded -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Informational Modal -->
+    <div id="info-modal" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-8 shadow-2xl transform scale-95 transition-transform duration-300 relative border border-surface-container-high text-left">
+            <button id="close-info-modal" class="material-symbols-outlined absolute top-4 right-4 text-on-surface-variant hover:bg-surface-container-high p-2 rounded-full">close</button>
+            <h3 class="text-headline-sm font-headline-sm text-primary mb-4" id="info-modal-title">Information</h3>
+            <p class="text-body-md text-on-surface-variant whitespace-pre-line leading-relaxed animate-none" id="info-modal-body">Content goes here...</p>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-inverse-surface text-inverse-on-surface px-6 py-3 rounded-xl shadow-xl flex items-center gap-3 opacity-0 pointer-events-none transition-all duration-300">
+        <span class="material-symbols-outlined text-primary-fixed">check_circle</span>
+        <span class="text-label-md font-label-md" id="toast-text">Success!</span>
+    </div>
+
+    <!-- ==================== SCRIPTS AND BUSINESS LOGIC ==================== -->
+    <script>
+        // ==================== STATE MANAGEMENT ====================
+        let currentLang = localStorage.getItem('verdant_lang') || 'en';
+        let savedRecipes = new Set();
+        let currentTab = 'home';
+        let hydration = 2.1; // liters
+        const hydrationGoal = 2.8; // liters
+        let activeBurn = 1400; // kcal
+        const activeBurnGoal = 1800; // kcal
+
+        // Calculator State
+        let calculatorState = {
+            gender: 'female',
+            age: 28,
+            weight: 65,
+            height: 170,
+            activity: 1.375,
+            tdee: 2150,
+            consumed: 0,
+            meals: []
+        };
+
+        // Recipes Filter State
+        let activeDiet = null;
+        let activeMeal = null;
+        let activeIngredients = new Set(['Avocado', 'Spinach']);
+        let maxCalories = 1200;
+        let searchQuery = '';
+        let activeSort = 'Most Recent';
+
+        // ==================== TRANSLATIONS DICTIONARY ====================
+        const i18n = {
+            en: {
+                "nav-home": "Home",
+                "nav-recipes": "Recipes",
+                "nav-calc": "Calorie Calculator",
+                "nav-tips": "Wellness Tips",
+                "nav-guide": "Workout Guide",
+                
+                "hero-badge": "FRESH & ORGANIC",
+                "hero-title": "Nourish Your Body with Every Bite",
+                "hero-desc": "Discover a world of vibrant, whole-food recipes designed to energize your life and simplify your health journey.",
+                "hero-btn-start": "Start Your Journey",
+                "hero-btn-recipes": "View All Recipes",
+                "hero-badge-title": "100% Organic",
+                "hero-badge-subtitle": "Sustainably Sourced",
+                
+                "trending-title": "Today's Trending Recipes",
+                "trending-desc": "Handpicked seasonal favorites from our community. Click to view cooking steps.",
+                "trending-more": "Explore more",
+                
+                "tips-title": "Quick Nutrition Tips",
+                "tips-desc": "Bite-sized knowledge for a healthier lifestyle.",
+                
+                "habit-tag": "Daily Habit",
+                "well-tag": "Wellness Tip",
+                "dig-tag": "Digestive Health",
+                "sleep-tag": "Sleep Hygiene",
+                
+                "tip1-title": "Hydration is Key",
+                "tip1-desc": "Drinking a glass of water 30 minutes before a meal can aid digestion and prevent overeating by signaling fullness sooner.",
+                "tip2-title": "Mindful Eating",
+                "tip2-desc": "Try putting your fork down between bites. This simple act helps you appreciate flavors more and gives your brain time to register satiety.",
+                "tip3-title": "Fiber First",
+                "tip3-desc": "Starting your meals with greens or a small salad can stabilize blood sugar levels and keep your energy consistent throughout the day.",
+                
+                "cta-title": "Reach Your Goals with Precision",
+                "cta-desc": "Our Personalized Calorie Calculator takes the guesswork out of nutrition. Get custom macro goals based on your lifestyle and body composition.",
+                "cta-bullet1": "Personalized Macro Ratios",
+                "cta-bullet2": "Activity-Based Adjustments",
+                "cta-bullet3": "Meal Plan Integration",
+                "cta-btn": "Calculate My Needs",
+                
+                "preview-title": "Preview Insights",
+                "preview-badge": "REAL-TIME",
+                "preview-protein": "Daily Protein Target",
+                "preview-carbs": "Carbohydrates",
+                "preview-total": "Total Calories",
+                
+                "footer-desc": "Nourishing your body, mind, and spirit through holistic nutrition and mindful living.",
+                "footer-explore": "Quick Navigation",
+                "footer-company": "Company",
+                "footer-newsletter": "Newsletter",
+                "footer-news-desc": "Join 50k+ healthy foodies. Get weekly recipes and tips.",
+                "footer-news-btn": "Subscribe",
+                "footer-copy": "© 2024 Verdant Table. Nourishing your body, mind, and spirit.",
+                
+                "filters-header": "Filters",
+                "filters-diet": "Dietary Preferences",
+                "filters-meal": "Meal Type",
+                "filters-must": "Must Include",
+                "filters-max-cal": "Max Calories",
+                "filters-placeholder-ing": "Add ingredient + Enter...",
+                "filters-placeholder-search": "Search recipes...",
+                
+                "recipes-title": "Curated Healthy Recipes",
+                "recipes-desc": "Nourish your body with recipes that prioritize fresh ingredients and balanced nutrition.",
+                "recipes-sort": "Sort by:",
+                "recipes-reset": "Reset All Filters",
+                "recipes-no-found": "No recipes found matching your filters.",
+                "recipes-no-found-sub": "Try adjusting your filters, ingredients, or search term.",
+                
+                "calc-title": "Personal Vitality Calculator",
+                "calc-desc": "Understand your body's energy needs. Our precision tool uses the Mifflin-St Jeor equation to calculate your metabolic rate and daily targets.",
+                "calc-metrics": "Your Metrics",
+                "calc-gender": "Gender",
+                "calc-male": "Male",
+                "calc-female": "Female",
+                "calc-age": "Age",
+                "calc-weight": "Weight (kg)",
+                "calc-height": "Height (cm)",
+                "calc-activity": "Activity Level",
+                "calc-maintenance": "Maintenance Calories",
+                "calc-tdee-sub": "Total Daily Energy Expenditure (TDEE)",
+                "calc-targets": "Nutrition Targets",
+                "calc-protein": "Protein (30%)",
+                "calc-carbs": "Carbohydrates (45%)",
+                "calc-fats": "Healthy Fats (25%)",
+                "calc-meal-log": "Meal Log",
+                "calc-consumed": "Consumed:",
+                "calc-empty-log": "No ingredients added yet. Start logging your day's fuel.",
+                "calc-btn-add": "Add Item",
+                "calc-placeholder-food": "Food item (e.g., Avocado, Chicken breast...)",
+                "calc-placeholder-cal": "Calories (kcal)",
+                
+                "well-title": "Nourish Your Body, Elevate Your Spirit.",
+                "well-desc": "A curated synergy of mindful living practices and efficient movement patterns designed to fit seamlessly into your day.",
+                "well-tips-header": "Healthy Living Tips",
+                "well-archive": "View Archive",
+                "well-workouts-header": "Quick Workouts",
+                "well-cta-title": "Want a custom plan?",
+                "well-cta-desc": "Tell us your goals, and our experts will curate a 4-week wellness journey tailored specifically for you.",
+                "well-cta-btn": "Build My Guide",
+                
+                "stat-water-title": "Daily Hydration Goal",
+                "stat-water-sub": "achieved today",
+                "stat-burn-title": "Calorie Expenditure",
+                "stat-burn-sub": "ACTIVE BURN",
+                "stat-burn-desc": "You're active and hitting goals!",
+                "stat-burn-btn": "+200 kcal Burned",
+                "stat-sleep-title": "Sleep Quality",
+                "stat-sleep-desc": "Hover/tap bars to see daily sleep durations.",
+                "stat-sleep-avg": "avg. duration",
+                "stat-sleep-deep": "Deep Sleep",
+                
+                "profile-title": "Welcome back!",
+                "profile-summary": "Your Dashboard Summary",
+                "profile-target-cal": "Target Calories (TDEE)",
+                "profile-water-intake": "Water Intake achieved",
+                "profile-saved-recipes": "Saved Recipes",
+                "profile-btn-update": "Update My Metrics",
+                
+                "wizard-title": "Build Your Wellness Guide",
+                "wizard-desc": "Select your health goal to let our system curate a personalized 4-week fitness and nutrition plan.",
+                "wizard-next": "Next",
+                "wizard-back": "Back",
+                "wizard-generate": "Generate Plan",
+                "wizard-done": "Done",
+                "wizard-level-title": "Select Fitness Level",
+                "wizard-level-desc": "How active are you currently?",
+                "wizard-summary-title": "Your 4-Week Wellness Plan",
+                
+                "timer-start": "Start",
+                "timer-pause": "Pause",
+                "timer-reset": "Reset",
+                
+                "modal-ingredients": "Ingredients",
+                "modal-preparation": "Preparation",
+                "lang-settings": "Settings / 설정",
+                "lang-label": "Language / 언어",
+                "well-portal": "The Vitality Portal",
+                "sleep-intro": "Understanding the delicate balance of light exposure and melatonin production isn't just about feeling rested—it's the foundation of metabolic health and longevity...",
+                "Vegan": "Vegan",
+                "Keto": "Keto",
+                "Gluten-Free": "Gluten-Free",
+                "Paleo": "Paleo",
+                "Vegetarian": "Vegetarian",
+                "Breakfast": "Breakfast",
+                "Lunch": "Lunch",
+                "Dinner": "Dinner",
+                "Snacks": "Snacks",
+                "Most Recent": "Most Recent",
+                "Shortest Prep Time": "Shortest Prep Time",
+                "Lowest Calories": "Lowest Calories",
+                "Most Popular": "Most Popular",
+                "Sedentary": "Sedentary (Little to no exercise)",
+                "Lightly Active": "Lightly Active (1-3 days/week)",
+                "Moderately Active": "Moderately Active (3-5 days/week)",
+                "Very Active": "Very Active (6-7 days/week)",
+                "Extra Active": "Extra Active (Athlete/Physical Job)"
+            },
+            ko: {
+                "nav-home": "홈",
+                "nav-recipes": "레시피",
+                "nav-calc": "칼로리 계산기",
+                "nav-tips": "웰니스 팁",
+                "nav-guide": "운동 가이드",
+                
+                "hero-badge": "신선함 & 유기농",
+                "hero-title": "매 순간 한 입으로 당신의 몸을 건강하게",
+                "hero-desc": "활기찬 삶을 위해 설계된 유기농 자연식 레시피를 발견하고 건강 관리를 한층 더 단순하게 만들어 보세요.",
+                "hero-btn-start": "시작하기",
+                "hero-btn-recipes": "레시피 보러가기",
+                "hero-badge-title": "100% 유기농",
+                "hero-badge-subtitle": "친환경 공급 제품",
+                
+                "trending-title": "오늘의 인기 레시피",
+                "trending-desc": "우리 커뮤니티에서 엄선한 계절별 추천 식단입니다. 요리법을 확인하려면 클릭해 보세요.",
+                "trending-more": "더 알아보기",
+                
+                "tips-title": "빠른 영양 정보 팁",
+                "tips-desc": "더 건강한 라이프스타일을 위한 핵심 요약 정보입니다.",
+                
+                "habit-tag": "데일리 습관",
+                "well-tag": "웰니스 팁",
+                "dig-tag": "소화 건강",
+                "sleep-tag": "수면 건강",
+                
+                "tip1-title": "수분 섭취가 핵심입니다",
+                "tip1-desc": "식사 30분 전 물 한 잔을 마시면 소화를 돕고, 포만감 신호를 빠르게 보내 과식을 예방할 수 있습니다.",
+                "tip2-title": "마음챙김 식사",
+                "tip2-desc": "한 입 먹은 뒤 포크를 잠시 내려놓아 보세요. 음식 고유의 풍미를 더 음미할 수 있고, 뇌가 포만감을 느낄 시간을 벌어 줍니다.",
+                "tip3-title": "식이섬유 먼저",
+                "tip3-desc": "식사를 녹색 채소나 가벼운 샐러드로 시작하면 혈당 급상승을 막고, 하루 종일 에너지를 안정적으로 유지해 줍니다.",
+                
+                "cta-title": "과학적인 정밀함으로 목표를 달성하세요",
+                "cta-desc": "개인 맞춤형 칼로리 계산기로 막연한 영양 관리를 끝내세요. 라이프스타일과 신체 구성에 맞는 맞춤형 3대 영양소 목표를 제시합니다.",
+                "cta-bullet1": "개인 맞춤형 탄단지 비율",
+                "cta-bullet2": "활동량 기반 자동 보정",
+                "cta-bullet3": "식단 계획 통합 연동",
+                "cta-btn": "내 영양 계산하기",
+                
+                "preview-title": "결과 미리보기",
+                "preview-badge": "실시간",
+                "preview-protein": "일일 단백질 목표",
+                "preview-carbs": "탄수화물 목표",
+                "preview-total": "총 권장 칼로리",
+                
+                "footer-desc": "신선하고 가공되지 않은 음식을 통해 몸과 마음, 영혼을 이롭게 합니다.",
+                "footer-explore": "빠른 이동",
+                "footer-company": "회사 소개",
+                "footer-newsletter": "뉴스레터",
+                "footer-news-desc": "5만 명 이상의 헬시 푸디와 함께하세요. 매주 새로운 레시피와 팁을 보내드립니다.",
+                "footer-news-btn": "구독하기",
+                "footer-copy": "© 2024 Verdant Table. 당신의 몸과 마음, 영혼을 보살킵니다.",
+                
+                "filters-header": "상세 필터",
+                "filters-diet": "식단 선호도",
+                "filters-meal": "식사 종류",
+                "filters-must": "필수 포함 재료",
+                "filters-max-cal": "최대 칼로리 제한",
+                "filters-placeholder-ing": "재료 추가 후 Enter...",
+                "filters-placeholder-search": "레시피 검색...",
+                
+                "recipes-title": "엄선된 건강 레시피",
+                "recipes-desc": "신선한 재료와 균형 잡힌 영양을 최우선으로 고려한 식단을 몸에 선물해 보세요.",
+                "recipes-sort": "정렬 기준:",
+                "recipes-reset": "필터 초기화",
+                "recipes-no-found": "필터와 일치하는 레시피가 없습니다.",
+                "recipes-no-found-sub": "필터, 포함 재료 또는 검색어를 조정해 보세요.",
+                
+                "calc-title": "개인 맞춤 영양 계산기",
+                "calc-desc": "내 몸에 필요한 하루 에너지를 알아보세요. 미플린-세인트 지어(Mifflin-St Jeor) 공식을 기반으로 기초대사량과 일일 목표를 정확히 산출합니다.",
+                "calc-metrics": "나의 신체 정보 입력",
+                "calc-gender": "성별",
+                "calc-male": "남성",
+                "calc-female": "여성",
+                "calc-age": "나이",
+                "calc-weight": "체중 (kg)",
+                "calc-height": "신장 (cm)",
+                "calc-activity": "활동량 수준",
+                "calc-maintenance": "하루 권장 칼로리",
+                "calc-tdee-sub": "일일 총 에너지 소비량 (TDEE)",
+                "calc-targets": "탄단지 영양성분 목표",
+                "calc-protein": "단백질 (30%)",
+                "calc-carbs": "탄수화물 (45%)",
+                "calc-fats": "지방 (25%)",
+                "calc-meal-log": "오늘의 식사 기록",
+                "calc-consumed": "섭취 칼로리:",
+                "calc-empty-log": "기록된 식사가 없습니다. 오늘 드신 에너지를 채워보세요.",
+                "calc-btn-add": "기록 추가",
+                "calc-placeholder-food": "음식명 입력 (예: 아보카도, 닭가슴살...)",
+                "calc-placeholder-cal": "칼로리 (kcal)",
+                
+                "well-title": "몸을 보살피고, 마음의 활력을 올리세요.",
+                "well-desc": "일상생활에 부드럽게 스며드는 마음챙김 훈련과 효율적인 홈 피트니스 프로그램을 추천합니다.",
+                "well-tips-header": "라이프스타일 웰니스 팁",
+                "well-archive": "아카이브 보기",
+                "well-workouts-header": "손쉬운 홈 트레이닝",
+                "well-cta-title": "나만의 운동 가이드를 원하시나요?",
+                "well-cta-desc": "운동 목적을 선택해 주시면 저희 웰니스 전문가가 직접 추천하는 4주 계획표를 구성해 드립니다.",
+                "well-cta-btn": "맞춤 가이드북 만들기",
+                
+                "stat-water-title": "일일 수분 섭취 목표",
+                "stat-water-sub": "달성 완료",
+                "stat-burn-title": "활동 칼로리 소비",
+                "stat-burn-sub": "활동 소모 칼로리",
+                "stat-burn-desc": "오늘도 활발하게 소모량을 채워가고 있네요!",
+                "stat-burn-btn": "+200 kcal 추가 소모",
+                "stat-sleep-title": "수면의 질 관리",
+                "stat-sleep-desc": "각 바를 터치/마우스 호버 시 일별 수면 시간이 표기됩니다.",
+                "stat-sleep-avg": "평균 수면 시간",
+                "stat-sleep-deep": "깊은 수면",
+                
+                "profile-title": "다시 만나서 반가워요!",
+                "profile-summary": "나의 대시보드 요약",
+                "profile-target-cal": "권장 칼로리 (TDEE)",
+                "profile-water-intake": "현재 수분 섭취",
+                "profile-saved-recipes": "찜한 레시피 개수",
+                "profile-btn-update": "신체 정보 갱신하기",
+                
+                "wizard-title": "맞춤 4주 웰니스 가이드 만들기",
+                "wizard-desc": "목표로 하시는 분야를 선택해 주시면 4주 피트니스 캘린더와 올바른 식습관 스케줄을 준비해 드립니다.",
+                "wizard-next": "다음",
+                "wizard-back": "이전",
+                "wizard-generate": "가이드 생성하기",
+                "wizard-done": "완료",
+                "wizard-level-title": "현재 운동 능력",
+                "wizard-level-desc": "본인의 체력이나 평소 운동 빈도를 선택해 주세요.",
+                "wizard-summary-title": "나의 4주 웰니스 플랜 캘린더",
+                
+                "timer-start": "시작",
+                "timer-pause": "정지",
+                "timer-reset": "리셋",
+                
+                "modal-ingredients": "식재료 목록",
+                "modal-preparation": "조리 및 조리 순서",
+                "lang-settings": "설정 및 프로필",
+                "lang-label": "언어 설정 (Language)",
+                "well-portal": "웰니스 포털",
+                "sleep-intro": "빛 노출과 멜라토닌 분비 사이의 섬세한 균형을 이해하는 것은 단순히 피로 해소뿐만 아니라, 우리 몸의 신진대사 건강과 직결된 중요한 요소입니다...",
+                "Vegan": "비건",
+                "Keto": "키토",
+                "Gluten-Free": "글루텐 프리",
+                "Paleo": "팔레오",
+                "Vegetarian": "락토 오보 베지테리언",
+                "Breakfast": "아침 식사",
+                "Lunch": "점심 식사",
+                "Dinner": "저녁 식사",
+                "Snacks": "간식",
+                "Most Recent": "최근 등록순",
+                "Shortest Prep Time": "짧은 조리 시간순",
+                "Lowest Calories": "낮은 칼로리순",
+                "Most Popular": "인기 높은순",
+                "Sedentary": "비활동적 (운동 거의 없음)",
+                "Lightly Active": "가벼운 활동 (주 1~3일 운동)",
+                "Moderately Active": "보통 활동 (주 3~5일 운동)",
+                "Very Active": "매우 활동적 (주 6~7일 운동)",
+                "Extra Active": "매우 강한 활동 (선수 또는 육체 노동)"
+            }
+        };
+
+        // Dynamic Databases Localized
+        const recipesData = [
+            {
+                id: "tahini-glow-bowl",
+                title: { en: "Zesty Tahini Glow Bowl", ko: "제스티 타히니 글로우 보울" },
+                image: "https://lh3.googleusercontent.com/aida-public/AB6AXuDm3MEtXPOim4ka1I-pI2T-laLEUlxzy-xKx5gWnpuz_ne9lkige7TQbGzX0UwOkebloatQUUQj_Bzn-bMxNSEBTlQHciJxL3xKLsYYxtvtFyzkprMnu19zR-YtjSNuwiY9vGbJ6US5Sir_gXcqE_7q7LorWHAl97hU22u3DbCPXRqZinx1oT2qLV1mu7N0xc5nvp27xH8THX1jcQ4SjDcRFgj4kBCLyfxK4JbTEoegshz_m44_HfQLyznPKBwYgcVH4_7Wjb8kUaQ",
+                diet: { en: "Vegan", ko: "비건" },
+                mealType: { en: "Lunch", ko: "점심" },
+                prepTime: 20,
+                calories: 450,
+                popularity: 95,
+                dateAdded: "2024-06-25",
+                ingredients: ["Avocado", "Sweet potato", "Kale", "Tahini", "Quinoa", "Chickpeas"],
+                tags: { en: ["Vegan", "High Fiber"], ko: ["비건", "고식이섬유"] },
+                macros: { protein: "14g", carbs: "58g", fats: "15g" },
+                detailedIngredients: {
+                    en: [
+                        "1 cup cooked quinoa",
+                        "1/2 avocado, sliced",
+                        "1 medium sweet potato, roasted and diced",
+                        "2 cups organic kale, chopped",
+                        "1/2 cup cooked chickpeas",
+                        "2 tbsp tahini dressing"
+                    ],
+                    ko: [
+                        "익힌 퀴노아 1컵",
+                        "아보카도 1/2개 (슬라이스)",
+                        "구운 후 깍둑썰기한 중간 크기 고구마 1개",
+                        "다진 유기농 케일 2컵",
+                        "삶은 병아리콩 1/2컵",
+                        "타히니 드레싱 2큰술"
+                    ]
+                },
+                instructions: {
+                    en: [
+                        "Prepare quinoa according to package instructions.",
+                        "Roast sweet potato cubes at 400°F for 20 minutes with a pinch of salt.",
+                        "Massage kale with a drop of olive oil to soften.",
+                        "Assemble the bowl by placing quinoa at the base and arranging veggies and chickpeas on top.",
+                        "Drizzle with fresh tahini dressing before serving."
+                    ],
+                    ko: [
+                        "포장지 설명에 따라 퀴노아를 익혀 준비합니다.",
+                        "고구마를 깍둑썰기해 소금 한 꼬집을 넣고 200°C 오븐에서 20분간 굽습니다.",
+                        "케일에 올리브유 한 방울을 떨어뜨리고 조심스럽게 문질러 부드럽게 만듭니다.",
+                        "그릇에 퀴노아를 깔고 그 위에 준비한 야채들과 병아리콩을 보기 좋게 얹습니다.",
+                        "먹기 직전에 신선한 타히니 드레싱을 듬뿍 뿌려 완성합니다."
+                    ]
+                }
+            },
+            {
+                id: "salmon-asparagus",
+                title: { en: "Wild Salmon & Lemon Asparagus", ko: "구운 연어와 레몬 아스파라거스" },
+                image: "https://lh3.googleusercontent.com/aida-public/AB6AXuB6YqSJk9ScjU7hpmv1iV4qnBIi1QODptucgR1ive2EztYDDa-aGg-lpoA23BPTfVA4j5w5A98QNCDrqxCKGD8d7wWSZnS2SK0dlrjlCarIBXhaTym9bLSpxZ3Eif-mIK7Qtx9SFIbdyf8w2IIlZCFHg7rfRH4ee3WnV2_dDibKFh1fehGtAKvEiZFm0cBnroj8vOGiASb-F-h-3j4r3iaMZZv9eRJZ-8K2mSuDaVlie4wC0o4jHOk0Bzxg46V2wE17YF3u-MsuEzU",
+                diet: { en: "Keto", ko: "키토" },
+                mealType: { en: "Dinner", ko: "저녁" },
+                prepTime: 15,
+                calories: 380,
+                popularity: 98,
+                dateAdded: "2024-06-26",
+                ingredients: ["Salmon", "Asparagus", "Lemon", "Dill", "Garlic"],
+                tags: { en: ["Keto", "Protein Rich"], ko: ["키토", "고단백"] },
+                macros: { protein: "38g", carbs: "12g", fats: "28g" },
+                detailedIngredients: {
+                    en: [
+                        "6oz wild-caught salmon fillet",
+                        "1 bunch fresh asparagus, trimmed",
+                        "1 tbsp olive oil",
+                        "1 organic lemon, sliced",
+                        "Fresh dill and minced garlic",
+                        "Salt and pepper to taste"
+                    ],
+                    ko: [
+                        "자연산 연어 필레 170g",
+                        "다듬은 신선한 아스파라거스 1다발",
+                        "올리브유 1큰술",
+                        "유기농 레몬 1개 (슬라이스)",
+                        "신선한 딜 및 다진 마늘",
+                        "소금과 후추 적당량"
+                    ]
+                },
+                instructions: {
+                    en: [
+                        "Preheat oven to 400°F (200°C).",
+                        "Lay asparagus on a baking sheet, toss with olive oil, salt, and pepper.",
+                        "Place salmon fillet next to asparagus, season with garlic, lemon juice, and dill.",
+                        "Top with lemon slices and roast for 12-15 minutes until salmon flakes easily."
+                    ],
+                    ko: [
+                        "오븐을 200°C로 예열합니다.",
+                        "베이킹 시트에 아스파라거스를 얹고 올리브유, 소금, 후추로 버무립니다.",
+                        "아스파라거스 옆에 연어 필레를 놓고 마늘, 레몬즙, 딜로 밑간을 합니다.",
+                        "연어 위에 레몬 슬라이스를 올리고 12~15분간 구워 속까지 익혀 냅니다."
+                    ]
+                }
+            },
+            {
+                id: "quinoa-porridge",
+                title: { en: "Almond Berry Quinoa Porridge", ko: "아몬드 베리 퀴노아 죽" },
+                image: "https://lh3.googleusercontent.com/aida-public/AB6AXuBcqYIjsBd5Dlac81x4L14IrL4J8UyoOMZutOrFFNYQE0rtpxV73JvGEMP0PEeYz0aLWeQ-EA7NEdb8L2-D2FpuNUPObyQ1EJvgTjhFp5sNTLg7KMaQOYb1lj9UppuU5N79W4TCahn7OE9169pNzKHLESF55ZO3KswOWyp0kENWD1Dl-2VGArhhJd1henCLX3GBf-2ADIxFiyEEdEYxReAu3nXoMNRmsSOUJS1KIjgLmERIVKRXiiE52ZI3wYs4Q902aB48pGGigII",
+                diet: { en: "Vegetarian", ko: "베지테리언" },
+                mealType: { en: "Breakfast", ko: "아침" },
+                prepTime: 10,
+                calories: 320,
+                popularity: 88,
+                dateAdded: "2024-06-20",
+                ingredients: ["Quinoa", "Almonds", "Blueberries", "Honey", "Cinnamon"],
+                tags: { en: ["Breakfast", "High Fiber"], ko: ["아침식사", "고식이섬유"] },
+                macros: { protein: "10g", carbs: "48g", fats: "10g" },
+                detailedIngredients: {
+                    en: [
+                        "1/2 cup quinoa, rinsed",
+                        "1 cup unsweetened almond milk",
+                        "1/2 tsp ground cinnamon",
+                        "1/4 cup fresh blueberries",
+                        "1 tbsp almond butter",
+                        "1 tbsp honey"
+                    ],
+                    ko: [
+                        "씻어 둔 퀴노아 1/2컵",
+                        "무가당 아몬드 밀크 1컵",
+                        "계피가루 1/2작은술",
+                        "신선한 블루베리 1/4컵",
+                        "아몬드 버터 1큰술",
+                        "꿀 1큰술"
+                    ]
+                },
+                instructions: {
+                    en: [
+                        "Bring almond milk and quinoa to a boil in a small pot.",
+                        "Reduce heat to low, cover, and simmer for 12-15 minutes until liquid is absorbed.",
+                        "Stir in cinnamon and maple syrup/honey.",
+                        "Serve warm topped with blueberries, almond butter, and sliced almonds."
+                    ],
+                    ko: [
+                        "작은 냄비에 아몬드 밀크와 퀴노아를 넣고 끓입니다.",
+                        "끓기 시작하면 약불로 줄이고 뚜껑을 덮어 액체가 흡수될 때까지 12~15분간 졸입니다.",
+                        "계피가루와 꿀을 넣어 잘 섞어줍니다.",
+                        "따뜻하게 그릇에 담아 블루베리, 아몬드 버터, 슬라이스 아몬드를 고명으로 얹어 냅니다."
+                    ]
+                }
+            },
+            {
+                id: "green-smoothie",
+                title: { en: "Glow Green Smoothie", ko: "글로우 그린 스무디" },
+                image: "https://lh3.googleusercontent.com/aida-public/AB6AXuCUsW6UMoCU2P8SQ2_nkFwUNJU7ftPvx8BoNIP1igfdRk4hDIha9b6dfv5f6cxQOem3bvYxr0sgXlUwPOI54iocCR8ho9qmFa96fGrGGzNDJsl7pI3pw08Hv64K1uWGAmWJqax_ziQ8gy8W5f_aOQWjzfQG5yzHokdAIDo2zek65HNENmPwfotowmQjzqyxkt_nlvwh6HOAtJ2C8MmHBc2x6E-2hzk8B-_bLyyv7WUSOfBbdrAkIDlESIe71Y7jHsjp3kRxib04apo",
+                diet: { en: "Vegan", ko: "비건" },
+                mealType: { en: "Breakfast", ko: "아침" },
+                prepTime: 5,
+                calories: 180,
+                popularity: 91,
+                dateAdded: "2024-06-21",
+                ingredients: ["Spinach", "Avocado", "Ginger", "Apple", "Lemon"],
+                tags: { en: ["Vegan", "Low Calorie"], ko: ["비건", "저칼로리"] },
+                macros: { protein: "4g", carbs: "26g", fats: "8g" },
+                detailedIngredients: {
+                    en: [
+                        "2 cups fresh organic spinach",
+                        "1/2 avocado, pitted",
+                        "1/2 green apple",
+                        "1/2 inch fresh ginger, peeled",
+                        "Juice of 1/2 lemon",
+                        "1 cup coconut water"
+                    ],
+                    ko: [
+                        "신선한 유기농 시금치 2컵",
+                        "씨를 뺀 아보카도 1/2개",
+                        "청사과 1/2개",
+                        "껍질을 벗긴 신선한 생강 1.2cm",
+                        "레몬 1/2개 즙",
+                        "코코넛 워터 1컵"
+                    ]
+                },
+                instructions: {
+                    en: [
+                        "Roughly chop the green apple and ginger.",
+                        "Add all ingredients to a high-speed blender.",
+                        "Blend on high for 60 seconds until completely smooth and creamy.",
+                        "Pour into a chilled glass and enjoy immediately."
+                    ],
+                    ko: [
+                        "청사과와 생강을 큼직하게 썹니다.",
+                        "모든 재료를 초고속 블렌더에 넣습니다.",
+                        "덩어리 없이 부드럽고 크리미해질 때까지 최고 속도로 60초간 갈아줍니다.",
+                        "시원하게 보관해 둔 유리잔에 담아 즉시 마십니다."
+                    ]
+                }
+            },
+            {
+                id: "chickpea-wrap",
+                title: { en: "Mediterranean Chickpea Wrap", ko: "지중해식 병아리콩 랩" },
+                image: "https://lh3.googleusercontent.com/aida-public/AB6AXuDMeUqM0C3G-0G8iE-v_qWjR-1R6z6pM9lKx5gWnpuz_ne9lkige7TQbGzX0UwOkebloatQUUQj_Bzn-bMxNSEBTlQHciJxL3xKLsYYxtvtFyzkprMnu19zR-YtjSNuwiY9vGbJ6US5Sir_gXcqE_7q7LorWHAl97hU22u3DbCPXRqZinx1oT2qLV1mu7N0xc5nvp27xH8THX1jcQ4SjDcRFgj4kBCLyfxK4JbTEoegshz_m44_HfQLyznPKBwYgcVH4_7Wjb8kUaQ",
+                diet: { en: "Vegan", ko: "비건" },
+                mealType: { en: "Lunch", ko: "점심" },
+                prepTime: 15,
+                calories: 390,
+                popularity: 87,
+                dateAdded: "2024-06-24",
+                ingredients: ["Chickpeas", "Cucumber", "Onion", "Parsley", "Tzatziki"],
+                tags: { en: ["Vegan", "Lunch"], ko: ["비건", "점심식사"] },
+                macros: { protein: "12g", carbs: "52g", fats: "14g" },
+                detailedIngredients: {
+                    en: [
+                        "2 organic whole-wheat wraps",
+                        "1 cup cooked chickpeas, lightly mashed",
+                        "1/2 cucumber, diced",
+                        "1/4 red onion, finely chopped",
+                        "3 tbsp vegan tzatziki sauce",
+                        "Fresh parsley and a pinch of cumin"
+                    ],
+                    ko: [
+                        "유기농 통밀 랩 2장",
+                        "삶은 후 가볍게 으깬 병아리콩 1컵",
+                        "오이 1/2개 (깍둑썰기)",
+                        "적양파 1/4개 (잘게 다짐)",
+                        "비건 차지키 소스 3큰술",
+                        "신선한 파슬리 및 큐민 가루 한 꼬집"
+                    ]
+                },
+                instructions: {
+                    en: [
+                        "Toss mashed chickpeas with cumin, salt, and pepper.",
+                        "Warm the wraps slightly in a pan.",
+                        "Spread vegan tzatziki over the wraps, then add chickpeas, cucumber, onion, and parsley.",
+                        "Roll up tightly and slice in half to serve."
+                    ],
+                    ko: [
+                        "으깬 병아리콩을 큐민 가루, 소금, 후추와 섞어 버무립니다.",
+                        "팬에 통밀 랩을 올려 가볍게 데워 줍니다.",
+                        "랩 위에 비건 차지키 소스를 얇게 펴 바르고, 병아리콩, 오이, 양파, 파슬리를 차례로 올립니다.",
+                        "돌돌 말아 단단하게 랩을 씌운 뒤, 반으로 썰어 완성합니다."
+                    ]
+                }
+            },
+            {
+                id: "kale-salad",
+                title: { en: "Pomegranate & Kale Harvest", ko: "석류 케일 하베스트 샐러드" },
+                image: "https://lh3.googleusercontent.com/aida-public/AB6AXuATAcuc6I1WBLmaUZ9klMUlR5Yq6OGJrc9Uz1czErD2qC57nnw16ujfxEYGkN-mf9RwrSHadnEhay4TSjMw6FceSrMSKWDVDwwyzQ5iFodLXwWy0vwZa4Dwe5dELxPgaS3EDEYqmUMs6LW859yj9zWq-1JI9jtRZrmemjc_MPwYkc6tyjcKS0IhoFwF1fjQ9BDXGYIx6-3L85eUVk_sja8UViu5jRw7lESZnfAUNpMUEwz_pojgNkTH2wwDO_Krri11XYbDOYlk5lk",
+                diet: { en: "Gluten-Free", ko: "글루텐 프리" },
+                mealType: { en: "Dinner", ko: "저녁" },
+                prepTime: 15,
+                calories: 280,
+                popularity: 90,
+                dateAdded: "2024-06-22",
+                ingredients: ["Kale", "Pomegranate", "Fennel", "Pine nuts", "Olive oil"],
+                tags: { en: ["Gluten-Free", "Low Calorie"], ko: ["글루텐프리", "저칼로리"] },
+                macros: { protein: "6g", carbs: "30g", fats: "14g" },
+                detailedIngredients: {
+                    en: [
+                        "4 cups curly kale, destemmed and chopped",
+                        "1/2 cup pomegranate seeds",
+                        "1/4 fennel bulb, thinly shaved",
+                        "2 tbsp toasted pine nuts",
+                        "1 tbsp extra virgin olive oil",
+                        "Juice of 1/2 lemon"
+                    ],
+                    ko: [
+                        "줄기를 제거하고 잘게 뜯은 곱슬 케일 4컵",
+                        "석류 알갱이 1/2컵",
+                        "얇게 썬 펜넬 뿌리 1/4개",
+                        "구운 잣 2큰술",
+                        "엑스트라 버진 올리브유 1큰술",
+                        "레몬 1/2개 즙"
+                    ]
+                },
+                instructions: {
+                    en: [
+                        "Drizzle olive oil and lemon juice over kale in a bowl.",
+                        "Massage the kale firmly with your hands for 2-3 minutes until deep green and soft.",
+                        "Toss in shaved fennel and pomegranate seeds.",
+                        "Top with toasted pine nuts and serve fresh."
+                    ],
+                    ko: [
+                        "그릇에 담아둔 케일 위에 올리브유와 레몬즙을 뿌립니다.",
+                        "케일의 숨이 죽고 짙은 녹색으로 부드러워질 때까지 손으로 2~3분간 꾹꾹 문지릅니다.",
+                        "슬라이스한 펜넬과 석류 알갱이를 섞어 가볍게 버무립니다.",
+                        "그 위에 구운 잣을 고명으로 올려 즉시 서빙합니다."
+                    ]
+                }
+            },
+            {
+                id: "lentil-stew",
+                title: { en: "Hearty Moroccan Lentil Stew", ko: "하티 모로코 렌틸 스튜" },
+                image: "https://lh3.googleusercontent.com/aida-public/AB6AXuDLeouQggz-UdbecSEhtDC1qvh0NEAXNVPk5R1pr6fbkrVT0OEysQbjf6bp3uP4EArDjnuotDETGrKEJW8M0WzclKpPGV1u5crlJAGjCVTITsk68oOE1J91eyhS04dRTEF854uDnlxQOr7qEuurCTYXpXmD5g_TZShaKM2eDBUWo0YjroyQTw7f0oXdZs7zG1l8x6ikLXndexDmlaKS--yLvNTKySQwzBq2aq9GbmrHZGkhjg8p9hK7EdfzreWueNzyD2Jih8BbfQw",
+                diet: { en: "Vegetarian", ko: "베지테리언" },
+                mealType: { en: "Dinner", ko: "저녁" },
+                prepTime: 40,
+                calories: 420,
+                popularity: 94,
+                dateAdded: "2024-06-23",
+                ingredients: ["Lentils", "Yogurt", "Cilantro", "Turmeric", "Garlic", "Onion"],
+                tags: { en: ["Dinner", "Warm"], ko: ["저녁식사", "따뜻한스튜"] },
+                macros: { protein: "22g", carbs: "58g", fats: "8g" },
+                detailedIngredients: {
+                    en: [
+                        "1 cup brown lentils, rinsed",
+                        "1 onion, diced",
+                        "2 cloves garlic, minced",
+                        "1 can (14oz) diced tomatoes",
+                        "3 cups vegetable broth",
+                        "1 tbsp Moroccan spice blend",
+                        "Greek yogurt and fresh cilantro"
+                    ],
+                    ko: [
+                        "물에 깨끗이 씻어 둔 브라운 렌틸콩 1컵",
+                        "양파 1개 (깍둑썰기)",
+                        "마늘 2쪽 (다짐)",
+                        "토마토 캔(390g) 1개",
+                        "야채 육수 3컵",
+                        "모로코식 믹스 향신료 1큰술",
+                        "그릭 요거트 및 고명용 고수 적당량"
+                    ]
+                },
+                instructions: {
+                    en: [
+                        "Sauté onion and garlic in a pot with a splash of olive oil until soft.",
+                        "Add the spice blend and stir for 1 minute until fragrant.",
+                        "Add diced tomatoes, broth, and lentils. Bring to a boil.",
+                        "Cover and simmer on low for 30-35 minutes until lentils are tender.",
+                        "Serve hot with a dollop of yogurt and chopped fresh cilantro."
+                    ],
+                    ko: [
+                        "냄비에 올리브유를 두르고 다진 마늘과 양파를 넣어 투명해질 때까지 볶습니다.",
+                        "모로코 향신료를 넣고 1분간 저어가며 향을 돋웁니다.",
+                        "캔 토마토, 육수, 렌틸콩을 넣고 한소끔 끓입니다.",
+                        "뚜껑을 덮고 약불로 줄여 렌틸콩이 부드러워질 때까지 30~35분간 뭉근히 끓여 줍니다.",
+                        "그릇에 담아 요거트 한 스푼과 다진 고수를 얹어 따뜻하게 먹습니다."
+                    ]
+                }
+            }
+        ];
+
+        const foodDb = [
+            { name: "Avocado", nameKr: "아보카도", kcal: 160 },
+            { name: "Chicken breast", nameKr: "닭가슴살", kcal: 165 },
+            { name: "Brown rice", nameKr: "현미밥", kcal: 130 },
+            { name: "Banana", nameKr: "바나나", kcal: 100 },
+            { name: "Sweet potato", nameKr: "고구마", kcal: 90 },
+            { name: "Greek yogurt", nameKr: "그릭 요거트", kcal: 120 },
+            { name: "Hard boiled egg", nameKr: "삶은 달걀", kcal: 80 },
+            { name: "Salmon fillet", nameKr: "연어 구이", kcal: 200 },
+            { name: "Mixed salad greens", nameKr: "믹스 샐러드", kcal: 30 },
+            { name: "Oatmeal", nameKr: "오트밀", kcal: 150 },
+            { name: "Apple", nameKr: "사과", kcal: 80 },
+            { name: "Almond milk", nameKr: "아몬드 밀크", kcal: 45 },
+            { name: "Protein shake", nameKr: "단백질 쉐이크", kcal: 140 }
+        ];
+
+        const articlesDb = {
+            circadian: {
+                title: { en: "The Circadian Code: Master Your Sleep Architecture", ko: "서카디안 리듬: 올바른 수면 주기를 마스터하라" },
+                category: { en: "Restorative Practices • 8 min read", ko: "신체 회복 요법 • 8분 분량" },
+                image: "https://lh3.googleusercontent.com/aida-public/AB6AXuAPr9M4McM9tiKZf_l0114u4xjfwmh6mBBaGQ1EqbeYz8Uy-9QBLGiW6MhaRRiT70dK3v4FmRly336ttSgQ3z0KZM6XGC5C2R71Vc3eDnHWDqfjcNLiiNrifeOJuAqggKaKC2pwJ2QW-HYVZeeHx8n8zCQedaoFPvJMhmj21nX6VliSq7CqBH7orJQj9cIfNxUeRvqKAf-nBUGPk-AoyHGN1Y-PRAwnlRJllVKskYBO0hLJw_nFQUuiVOmvI9-kx9nStjLLTJxzY3A",
+                content: {
+                    en: `Our bodies operate on a precise 24-hour cycle known as the circadian rhythm. This rhythm regulates everything from body temperature and hormone production to metabolic rate and cognitive efficiency.\n\n### The Role of Melatonin & Cortisol\nWhen darkness falls, the pineal gland releases melatonin, signalling the body to wind down. In contrast, morning light triggers a cortisol surge, helping us wake up.\n\n### Practical Steps to Sync Your Circadian Rhythm\n1. **Morning Light Exposure**: Get 10-15 minutes of direct sunlight within 1 hour of waking up.\n2. **Avoid Blue Light at Night**: Shut off phones, tablets, and computers at least 1.5 hours before sleeping.`,
+                    ko: `우리 신체는 24시간 동안 정교하게 움직이는 생체 주기인 '서카디안 리듬'에 지배됩니다. 이 리듬은 체온 조절, 호르몬 분비, 기초 대사량 및 인지 기능까지 통제합니다.\n\n### 멜라토닌과 코르티솔의 상호작용\n어두워지면 송과선에서 멜라토닌이 나와 잠을 유도하고, 아침에 햇빛을 쬐면 코르티솔이 솟구쳐 잠을 깨웁니다. 스마트 기기 블루라이트는 이 호르몬 균형을 깨트려 비만과 피로를 유발합니다.\n\n### 생활 속 실천 수칙\n1. **아침 햇빛 쬐기**: 기상 후 1시간 이내에 10~15분 동안 직접 햇빛을 받으세요.\n2. **야간 블루라이트 차단**: 잠들기 최소 1시간 30분 전에는 스마트폰과 TV 전원을 끄세요.`
+                }
+            },
+            hydration: {
+                title: { en: "Beyond H2O: Smart Hydration", ko: "수분 섭취 그 이상: 똑똑한 수분 공급" },
+                category: { en: "Nutrition • 5 min read", ko: "영양 정보 • 5분 분량" },
+                image: "https://lh3.googleusercontent.com/aida-public/AB6AXuAL-P_YlYP2Bdc2N1jFlVzho29BhxBfPqzo-G-6FlERA5WDDekNHEkl1gL4pXr2iWMuWCl_UxyYkxjL-FLHDqX156jdwHRu3_dfl74yBg1gN6WppZTQIlqY8iS0r1lHxN8MA8YbQQZOyewmT5YIfMFKdIKZhCF18qiBuvAtbQu_hiJ6WefLvjQywvEp5qGjZAXKjZxlxYUQsaQBuma9euMWepXPqMBOwetw4FyFgFLHO6jGmTSCI_ZJI5sH9IrC3guIGrWKWnD3OP0",
+                content: {
+                    en: `Most people assume that drinking 3 liters of plain water is the gold standard for hydration. However, true hydration is about electrolyte absorption.\n\n### Why Electrolytes Matter\nElectrolytes—specifically sodium, potassium, and magnesium—are minerals that draw water inside our cells.\n\n### Tips for Optimal Cellular Hydration\n- **Add Mineral Salts**: Add a tiny pinch of unrefined sea salt to your drinking water.\n- **Eat Your Hydration**: Fresh cucumbers and melons are packed with structured water and minerals.`,
+                    ko: `대부분의 사람들은 하루 3L의 일반 맹물을 마시는 것이 수분 보충의 정답이라고 생각하지만, 진정한 수분 공급은 세포가 전해질과 함께 수분을 얼마나 잘 흡수하느냐에 달려 있습니다.\n\n### 전해질의 중요성\n나트륨, 칼륨, 마그네슘 같은 전해질 미네랄은 체수분을 세포 안으로 끌어당기는 자석 역할을 합니다. 미네랄 없이 맹물만 과도하게 마시면 삼투압으로 수분이 흡수되지 않고 신장으로 배출됩니다.\n\n### 똑똑한 수분 흡수 팁\n- **천연 소금 활용**: 마시는 물에 정제되지 않은 천연 바다 소금을 한 꼬집 아주 살짝 타서 드세요.\n- **야채로 수분 섭취**: 오이, 셀러리, 수박 등 수분과 미네랄이 균형 잡힌 신선한 과채류를 먹는 것이 좋습니다.`
+                }
+            },
+            detox: {
+                title: { en: "Digital Detox Protocols", ko: "디지털 디톡스 프로토콜" },
+                category: { en: "Mindfulness • 6 min read", ko: "마음챙김 • 6분 분량" },
+                image: "https://lh3.googleusercontent.com/aida-public/AB6AXuDw39uspEV3nwgoBvMuCogH29Qtj_bXKbujgCzwUT1iucPKzaQxAIq78Qziumdi23TmdMhuMXG8GUt6C-v2n7OkILCMLX5weMcgUHbP5C1IaKOiutnCukH9agLWAt2fKbYKahOtV44gQ3TIQlXlKz00bjKD7er84-_l1V1YLZ0T4O6YPzdGocIss7URUoTWZm4_-FI_QNPktoLMjWi6DoYJHyTgPvUePznvSc309ufAwZ7dZE6k44C8_pAU-OZhYgbBlU4D6YYu5J0",
+                content: {
+                    en: `Our nervous systems were never evolved to handle the constant, hyper-stimulating feedback loops of modern smartphones. Taking intentional breaks from digital devices is a physiological necessity.\n\n### Cortisol and Stress\nWhen cortisol is elevated chronically due to notifications, it impairs sleep quality and metabolism.\n\n### Easy Micro-Boundary Techniques\n1. **Screen-Free Morning**: Spend the first 30 minutes of your day without looking at a screen.\n2. **The 20-20-20 Rule**: Every 20 minutes, look at something 20 feet away for 20 seconds.`,
+                    ko: `인간의 신경계는 현대 스마트폰의 끊임없는 고자극 알림에 대처할 수 있도록 진화하지 않았습니다. 디지털 기기로부터 의도적인 휴식을 갖는 것은 선택이 아닌 생리적 필수조건입니다.\n\n### 코르티솔과 스트레스 호르몬\n시도 때도 없이 울리는 알림으로 인해 코르티솔 호르몬이 계속 높은 상태를 유지하면 수면의 질이 극도로 떨어지고 세포 염증이 심해집니다.\n\n### Easy Micro-Boundary Techniques\n1. **기상 직후 디지털 금지**: 아침에 일어나 첫 30분 동안은 절대 폰 화면을 보지 마세요.\n2. **20-20-20 규칙**: 컴퓨터 작업을 할 때 20분마다 20피트(약 6미터) 먼 곳을 20초간 바라보며 안구 신경을 풀어주세요.`
+                }
+            }
+        };
+
+        const workoutsDb = {
+            core: {
+                title: { en: "Core Ignition Flow", ko: "코어 파워 플로우" },
+                duration: 15,
+                type: { en: "Core Intensity", ko: "고강도 코어" },
+                color: "text-secondary",
+                level: { en: "Advanced", ko: "상급자" },
+                equip: { en: "No Equipment", ko: "맨몸 운동" },
+                target: { en: "Fat Burn", ko: "체지방 연소" },
+                image: "https://lh3.googleusercontent.com/aida-public/AB6AXuA-L9huvUlRP7xHubj-OZDvU4K3BNSrYfh_c_8yYIq3f-Kvpj5YOMmVACzrzKDDsFJwrAyn9xbfTcWlQdKLgG77mx_TAYF0wvvEMPv-4s85Dp4j-z8BN7og6aK4zGoP8HaUiw2kfFlw1zGSYP21eEATjxxsSj-jfyXu9GNkw6zyLq-QaM05vRseEqS-zz-XpFXtZOenlxGwN3yIsdfnH0KNQ4KEL2sEXxaZ0lF7d8b4BMU1MrHA6h2obC36qsvZRPehRklXK6nfXHQ"
+            },
+            mobility: {
+                title: { en: "Sunrise Mobility", ko: "일출 모빌리티 스트레칭" },
+                duration: 10,
+                type: { en: "Flexibility & Flow", ko: "유연성 증진" },
+                color: "text-primary",
+                level: { en: "Beginner", ko: "초보자" },
+                equip: { en: "Active Recovery", ko: "회복 플로우" },
+                target: { en: "Joint Health", ko: "관절 유연성" },
+                image: "https://lh3.googleusercontent.com/aida-public/AB6AXuBwjUDAQOiNfiDqpDYUrxRJ2U1erzoAL4d5xcFikSYs3gyH4531GGThDMeUjiZNrHb_BRq8WWn6fTRUHzZ-8FuS1XqMjWOlxVxZurT0ZZyzpJqR11RKtkuZ6BxyFfsGAV_F7pHaJUbzm8YQX2avKSWIOICvKvYRdXx9G6Mipu9tQPd7iKFs5MPPqPfOF7rC5mwP-IpU1Xi7F7EqpO-GXW0ETjHWN8uFZ2CtAATF-2ozSAKC02OwzY5KDkPh2UGU5sLMs_rY8fXeJi8"
+            },
+            sculpt: {
+                title: { en: "Lower Body Sculpt", ko: "하체 조각 웨이트" },
+                duration: 20,
+                type: { en: "Strength Focus", ko: "근력 강화" },
+                color: "text-secondary-fixed",
+                level: { en: "Intermediate", ko: "중급자" },
+                equip: { en: "Glutes & Quads", ko: "엉덩이 & 허벅지" },
+                target: { en: "Calorie Burn", ko: "칼로리 소모" },
+                image: "https://lh3.googleusercontent.com/aida-public/AB6AXuBAZ96Lmuq7lkN2f9bgmEcwQX3--Y2aHP4wpBPq7HNX4BI_nkKiumEPNeqr5tF3Tat_91v8KxdO8fzqtcSTCxggonFT6G23bP_kihOAIKsYwOGC2tqIMrDXhmhawpVI8SQy5XxPVmQ8ROSXDNb0i_tJPyTtMqvFuG0w0D8A_UAYW5G6ODn2gIcaZY1mosUHCPDQVPr7Z4AGQWU1nWyPSiPYpYDvu8fT4YtH8IPfbdyeejQWQY53A_Q-uiEHOrYMwEtLQo1G7A4viNE"
+            }
+        };
+
+        // ==================== DOM ELEMENTS ====================
+        const toast = document.getElementById('toast');
+        const toastText = document.getElementById('toast-text');
+        
+        // Tab elements
+        const viewHome = document.getElementById('view-home');
+        const viewRecipes = document.getElementById('view-recipes');
+        const viewCalculator = document.getElementById('view-calculator');
+        const viewWellness = document.getElementById('view-wellness');
+        const viewSections = [viewHome, viewRecipes, viewCalculator, viewWellness];
+        
+        // Header Search Container
+        const headerSearchContainer = document.getElementById('header-search-container');
+
+        // ==================== TOAST & MODAL HELPERS ====================
+        function showToast(message, isSuccess = true) {
+            toastText.textContent = message;
+            const icon = toast.querySelector('.material-symbols-outlined');
+            if (isSuccess) {
+                icon.textContent = "check_circle";
+                icon.className = "material-symbols-outlined text-primary-fixed";
+            } else {
+                icon.textContent = "error";
+                icon.className = "material-symbols-outlined text-error";
+            }
+            toast.classList.remove('opacity-0', 'pointer-events-none');
+            toast.classList.add('opacity-100');
+            setTimeout(() => {
+                toast.classList.remove('opacity-100');
+                toast.classList.add('opacity-0', 'pointer-events-none');
+            }, 3000);
+        }
+
+        // Informational Modal
+        const infoModal = document.getElementById('info-modal');
+        const infoTitle = document.getElementById('info-modal-title');
+        const infoBody = document.getElementById('info-modal-body');
+        const closeInfoModalBtn = document.getElementById('close-info-modal');
+
+        function showInfoModal(title, body) {
+            infoTitle.textContent = title;
+            infoBody.textContent = body;
+            infoModal.classList.remove('opacity-0', 'pointer-events-none');
+            infoModal.querySelector('.transform').classList.remove('scale-95');
+            infoModal.querySelector('.transform').classList.add('scale-100');
+        }
+
+        closeInfoModalBtn.addEventListener('click', () => {
+            infoModal.classList.add('opacity-0', 'pointer-events-none');
+            infoModal.querySelector('.transform').classList.remove('scale-100');
+            infoModal.querySelector('.transform').classList.add('scale-95');
+        });
+
+        infoModal.addEventListener('click', (e) => {
+            if (e.target === infoModal) closeInfoModalBtn.click();
+        });
+
+        // ==================== LOCALIZATION RENDER FUNCTION ====================
+        function applyLanguage(lang) {
+            // Apply simple text replacements
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (i18n[lang] && i18n[lang][key]) {
+                    const translation = i18n[lang][key];
+                    if (el.tagName === 'INPUT') {
+                        el.placeholder = translation;
+                    } else {
+                        el.innerHTML = translation;
+                    }
+                }
+            });
+
+            // Adjust language buttons style
+            const enBtn = document.getElementById('lang-btn-en');
+            const koBtn = document.getElementById('lang-btn-ko');
+            if (enBtn && koBtn) {
+                if (lang === 'en') {
+                    enBtn.className = "px-2.5 py-1 text-[11px] font-bold rounded transition-all bg-primary text-on-primary shadow-sm";
+                    koBtn.className = "px-2.5 py-1 text-[11px] font-bold rounded transition-all bg-surface-container-high text-on-surface";
+                } else {
+                    koBtn.className = "px-2.5 py-1 text-[11px] font-bold rounded transition-all bg-primary text-on-primary shadow-sm";
+                    enBtn.className = "px-2.5 py-1 text-[11px] font-bold rounded transition-all bg-surface-container-high text-on-surface";
+                }
+            }
+
+            // Sync placeholders manually if they didn't catch up
+            document.getElementById('ingredient-input').placeholder = i18n[lang]['calc-placeholder-food'];
+            document.getElementById('calories-input').placeholder = i18n[lang]['calc-placeholder-cal'];
+            document.getElementById('add-ingredient-input').placeholder = i18n[lang]['filters-placeholder-ing'];
+            
+            // Re-render Dynamic Templates in Selected Language
+            renderTrendingRecipes();
+            filterAndSortRecipes();
+            renderWorkoutsList();
+            updateHydrationUI();
+            renderGoalsWizardOptions();
+            renderLevelWizardOptions();
+        }
+
+        window.changeLanguage = function(lang) {
+            currentLang = lang;
+            localStorage.setItem('verdant_lang', lang);
+            applyLanguage(lang);
+            showToast(lang === 'ko' ? "한국어로 변경되었습니다!" : "Language changed to English!");
+        };
+
+        // ==================== SPA TAB SWITCHING LOGIC ====================
+        function switchTab(tabId, scrollToId = null) {
+            currentTab = tabId;
+            
+            // Hide all views, show target view
+            viewSections.forEach(section => {
+                section.classList.add('hidden');
+            });
+            
+            const targetView = document.getElementById(`view-${tabId}`);
+            if (targetView) {
+                targetView.classList.remove('hidden');
+            }
+
+            // Sync Header Navigation Active State
+            document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+                if (btn.getAttribute('data-target-tab') === tabId) {
+                    btn.className = "nav-tab-btn text-label-md font-label-md text-primary border-b-2 border-primary pb-1 cursor-pointer transition-all";
+                } else {
+                    btn.className = "nav-tab-btn text-label-md font-label-md text-on-surface-variant hover:text-primary cursor-pointer transition-all";
+                }
+            });
+
+            // Show search bar in header ONLY for recipes tab
+            if (tabId === 'recipes') {
+                headerSearchContainer.classList.remove('opacity-0', 'pointer-events-none');
+            } else {
+                headerSearchContainer.classList.add('opacity-0', 'pointer-events-none');
+            }
+
+            // Auto Scroll if requested
+            if (scrollToId) {
+                setTimeout(() => {
+                    const element = document.getElementById(scrollToId);
+                    if (element) {
+                        element.scrollIntoView({ behavior: 'smooth' });
+                    }
+                }, 100);
+            } else {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            // Close Mobile Nav Menu Drawer if open
+            hideMobileMenu();
+            
+            // Trigger specific page renders if needed
+            if (tabId === 'recipes') {
+                filterAndSortRecipes();
+            }
+        }
+
+        // Attach listeners to all tab buttons (Header, Hero, Footer, Logo)
+        document.querySelectorAll('.nav-tab-btn, .nav-logo').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const target = btn.getAttribute('data-target-tab');
+                const scrollTarget = btn.getAttribute('data-scroll-to');
+                switchTab(target, scrollTarget);
+            });
+        });
+
+        // ==================== MOBILE MENU DRAWER ====================
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const closeMobileMenu = document.getElementById('close-mobile-menu');
+        const mobileDrawer = mobileMenu.querySelector('.transform');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.remove('opacity-0', 'pointer-events-none');
+            mobileDrawer.classList.remove('translate-x-full');
+        });
+
+        function hideMobileMenu() {
+            mobileMenu.classList.add('opacity-0', 'pointer-events-none');
+            mobileDrawer.classList.add('translate-x-full');
+        }
+
+        closeMobileMenu.addEventListener('click', hideMobileMenu);
+        mobileMenu.addEventListener('click', (e) => {
+            if (e.target === mobileMenu) hideMobileMenu();
+        });
+
+        // ==================== PROFILE MODAL ====================
+        const profileBtn = document.getElementById('profile-btn');
+        const profileModal = document.getElementById('profile-modal');
+        const closeProfileModal = document.getElementById('close-profile-modal');
+        const profileActionBtn = document.getElementById('profile-action-btn');
+        const savedCountDisplay = document.getElementById('saved-count-display');
+        const profileTdeeDisplay = document.getElementById('profile-tdee-display');
+        const profileWaterDisplay = document.getElementById('profile-water-display');
+
+        profileBtn.addEventListener('click', () => {
+            savedCountDisplay.textContent = `${savedRecipes.size} item${savedRecipes.size === 1 ? '' : 's'}`;
+            profileTdeeDisplay.textContent = `${calculatorState.tdee.toLocaleString()} Kcal`;
+            profileWaterDisplay.textContent = `${hydration.toFixed(1)} L`;
+            
+            profileModal.classList.remove('opacity-0', 'pointer-events-none');
+            profileModal.querySelector('.transform').classList.remove('scale-95');
+            profileModal.querySelector('.transform').classList.add('scale-100');
+        });
+
+        function hideProfileModal() {
+            profileModal.classList.add('opacity-0', 'pointer-events-none');
+            profileModal.querySelector('.transform').classList.remove('scale-100');
+            profileModal.querySelector('.transform').classList.add('scale-95');
+        }
+
+        closeProfileModal.addEventListener('click', hideProfileModal);
+        profileModal.addEventListener('click', (e) => {
+            if (e.target === profileModal) hideProfileModal();
+        });
+
+        profileActionBtn.addEventListener('click', () => {
+            hideProfileModal();
+            switchTab('calculator');
+        });
+
+        // ==================== RENDER FEATURED RECIPES DYNAMICALLY ====================
+        function renderTrendingRecipes() {
+            const container = document.getElementById('trending-recipes-grid');
+            if (!container) return;
+            container.innerHTML = '';
+            
+            recipesData.forEach(recipe => {
+                const isSaved = savedRecipes.has(recipe.id);
+                const title = recipe.title[currentLang];
+                const diet = recipe.diet[currentLang];
+                const tagLabel = recipe.tags[currentLang][0];
+                
+                const card = document.createElement('div');
+                card.className = "bg-white rounded-2xl overflow-hidden recipe-card-shadow recipe-clickable cursor-pointer relative flex flex-col justify-between";
+                card.setAttribute('data-recipe', recipe.id);
+                card.innerHTML = `
+                    <div>
+                        <div class="h-44 relative overflow-hidden">
+                            <img class="w-full h-full object-cover transition-transform duration-700 hover:scale-105" src="${recipe.image}" alt="${title}">
+                            <div class="absolute top-3 left-3 bg-secondary-container text-on-secondary-container px-2.5 py-0.5 rounded-full text-label-sm font-semibold">${tagLabel}</div>
+                        </div>
+                        <div class="p-5 pr-14">
+                            <h3 class="text-body-lg font-bold text-on-surface line-clamp-1">${title}</h3>
+                            <div class="mt-3 flex justify-between items-center text-label-sm text-on-surface-variant font-medium">
+                                <span>${recipe.prepTime} mins</span>
+                                <span>${recipe.calories} kcal</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="absolute bottom-4 right-4 z-10">
+                        <button class="w-10 h-10 rounded-full ${isSaved ? 'text-error bg-red-50' : 'bg-surface-container'} shadow-sm flex items-center justify-center hover:text-error transition-all duration-300 heart-btn">
+                            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' ${isSaved ? 1 : 0}">favorite</span>
+                        </button>
+                    </div>
+                `;
+                
+                card.addEventListener('click', (e) => {
+                    if (e.target.closest('.heart-btn')) return;
+                    openRecipeModal(recipe.id);
+                });
+                
+                const heartBtn = card.querySelector('.heart-btn');
+                heartBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    toggleFavorite(recipe.id, heartBtn);
+                });
+                
+                container.appendChild(card);
+            });
+        }
+
+        function toggleFavorite(id, btnElement) {
+            const icon = btnElement.querySelector('span');
+            if (savedRecipes.has(id)) {
+                savedRecipes.delete(id);
+                icon.style.fontVariationSettings = "'FILL' 0";
+                btnElement.className = "w-10 h-10 rounded-full bg-surface-container shadow-sm flex items-center justify-center hover:text-error transition-all duration-300 heart-btn";
+                showToast(currentLang === 'ko' ? "즐겨찾기에서 삭제되었습니다." : "Removed from saved recipes!");
+            } else {
+                savedRecipes.add(id);
+                icon.style.fontVariationSettings = "'FILL' 1";
+                btnElement.className = "w-10 h-10 rounded-full text-error bg-red-50 shadow-sm flex items-center justify-center hover:text-error transition-all duration-300 heart-btn";
+                btnElement.animate([
+                    { transform: 'scale(1)' },
+                    { transform: 'scale(1.2)' },
+                    { transform: 'scale(1)' }
+                ], { duration: 300 });
+                showToast(currentLang === 'ko' ? "즐겨찾기에 저장되었습니다!" : "Added to saved recipes!");
+            }
+            renderTrendingRecipes();
+            filterAndSortRecipes();
+        }
+
+        // ==================== RECIPE DETAIL MODAL ====================
+        const recipeModal = document.getElementById('recipe-modal');
+        const closeRecipeModalBtn = document.getElementById('close-recipe-modal');
+        const recipeModalContent = document.getElementById('recipe-modal-content');
+
+        function openRecipeModal(key) {
+            const recipe = recipesData.find(r => r.id === key) || recipesData[0];
+            const title = recipe.title[currentLang];
+            const diet = recipe.diet[currentLang];
+            const ings = recipe.detailedIngredients[currentLang];
+            const steps = recipe.instructions[currentLang];
+            
+            recipeModalContent.innerHTML = `
+                <div class="rounded-xl overflow-hidden aspect-video mb-6 relative">
+                    <img class="w-full h-full object-cover" src="${recipe.image}" alt="${title}">
+                    <div class="absolute bottom-4 left-4 flex gap-2">
+                        <span class="px-3 py-1 bg-primary text-white text-label-sm font-label-sm rounded-lg">${diet}</span>
+                    </div>
+                </div>
+                
+                <h2 class="text-headline-sm md:text-headline-md font-headline-md text-on-surface mb-2">${title}</h2>
+                
+                <div class="flex gap-6 text-on-surface-variant text-label-md border-b border-outline-variant/30 pb-4 mb-6">
+                    <span class="flex items-center gap-1"><span class="material-symbols-outlined text-[18px]">schedule</span> ${recipe.prepTime} mins</span>
+                    <span class="flex items-center gap-1"><span class="material-symbols-outlined text-[18px]">local_fire_department</span> ${recipe.calories} kcal</span>
+                </div>
+                
+                <div class="grid grid-cols-3 gap-4 mb-8 bg-surface-container rounded-xl p-4 text-center">
+                    <div>
+                        <p class="text-label-sm text-on-surface-variant">Protein</p>
+                        <p class="text-body-lg font-bold text-primary">${recipe.macros.protein}</p>
+                    </div>
+                    <div>
+                        <p class="text-label-sm text-on-surface-variant">Carbs</p>
+                        <p class="text-body-lg font-bold text-secondary">${recipe.macros.carbs}</p>
+                    </div>
+                    <div>
+                        <p class="text-label-sm text-on-surface-variant">Healthy Fats</p>
+                        <p class="text-body-lg font-bold text-tertiary">${recipe.macros.fats}</p>
+                    </div>
+                </div>
+                
+                <div class="grid md:grid-cols-12 gap-8">
+                    <div class="md:col-span-5 text-left">
+                        <h3 class="text-body-lg font-bold text-primary mb-4 flex items-center gap-2">
+                            <span class="material-symbols-outlined">shopping_basket</span> <span data-i18n="modal-ingredients">${i18n[currentLang]['modal-ingredients']}</span>
+                        </h3>
+                        <ul class="space-y-2">
+                            ${ings.map(ing => `
+                                <li class="flex items-start gap-2 text-body-md text-on-surface-variant cursor-pointer group hover:text-primary transition-colors">
+                                    <span class="material-symbols-outlined text-primary text-[20px] select-none">check_box_outline_blank</span>
+                                    <span>${ing}</span>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+                    <div class="md:col-span-7 text-left">
+                        <h3 class="text-body-lg font-bold text-primary mb-4 flex items-center gap-2">
+                            <span class="material-symbols-outlined">cooking</span> <span data-i18n="modal-preparation">${i18n[currentLang]['modal-preparation']}</span>
+                        </h3>
+                        <ol class="space-y-4">
+                            ${steps.map((step, idx) => `
+                                <li class="flex gap-3 text-body-md text-on-surface-variant">
+                                    <span class="w-6 h-6 rounded-full bg-primary-fixed text-on-primary-fixed text-label-sm font-bold flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+                                    <span>${step}</span>
+                                </li>
+                            `).join('')}
+                        </ol>
+                    </div>
+                </div>
+            `;
+
+            // Setup checklist interaction
+            const listItems = recipeModalContent.querySelectorAll('.md\:col-span-5 li');
+            listItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    const icon = item.querySelector('span.material-symbols-outlined');
+                    if (icon.textContent === 'check_box_outline_blank') {
+                        icon.textContent = 'check_box';
+                        icon.classList.add('text-primary-fixed-dim');
+                        item.classList.add('line-through', 'opacity-50');
+                    } else {
+                        icon.textContent = 'check_box_outline_blank';
+                        icon.classList.remove('text-primary-fixed-dim');
+                        item.classList.remove('line-through', 'opacity-50');
+                    }
+                });
+            });
+
+            recipeModal.classList.remove('opacity-0', 'pointer-events-none');
+            recipeModal.querySelector('.transform').classList.remove('scale-95');
+            recipeModal.querySelector('.transform').classList.add('scale-100');
+        }
+
+        function hideRecipeModal() {
+            recipeModal.classList.add('opacity-0', 'pointer-events-none');
+            recipeModal.querySelector('.transform').classList.remove('scale-100');
+            recipeModal.querySelector('.transform').classList.add('scale-95');
+        }
+
+        closeRecipeModalBtn.addEventListener('click', hideRecipeModal);
+        recipeModal.addEventListener('click', (e) => {
+            if (e.target === recipeModal) hideRecipeModal();
+        });
+
+
+        // ==================== RECIPES VIEW LOGIC ====================
+        const gridContainer = document.getElementById('recipes-grid');
+        const tagContainer = document.getElementById('ingredient-tags-container');
+        const addIngredientInput = document.getElementById('add-ingredient-input');
+        const calorieSlider = document.getElementById('calorie-slider');
+        const calorieSliderVal = document.getElementById('calorie-slider-val');
+        const sortSelect = document.getElementById('sort-select');
+        const searchInputDesktop = document.getElementById('search-input-desktop');
+        const searchInputSidebar = document.getElementById('search-input-sidebar');
+
+        // Sidebar filters mobile toggle
+        const toggleSidebarBtn = document.getElementById('toggle-sidebar-btn');
+        const sidebarFilters = document.getElementById('sidebar-filters');
+        if (toggleSidebarBtn) {
+            toggleSidebarBtn.addEventListener('click', () => {
+                sidebarFilters.classList.toggle('hidden');
+            });
+        }
+
+        // Sync Search
+        function onSearchChange(e) {
+            searchQuery = e.target.value;
+            searchInputDesktop.value = searchQuery;
+            searchInputSidebar.value = searchQuery;
+            filterAndSortRecipes();
+        }
+        searchInputDesktop.addEventListener('input', onSearchChange);
+        searchInputSidebar.addEventListener('input', onSearchChange);
+
+        // Render Ingredient Tags
+        function renderIngredientTags() {
+            tagContainer.innerHTML = '';
+            activeIngredients.forEach(ing => {
+                const span = document.createElement('span');
+                span.className = "inline-flex items-center gap-1 bg-secondary-fixed text-on-secondary-fixed px-3 py-1 rounded-lg text-label-sm font-label-sm";
+                span.innerHTML = `
+                    ${ing} <button class="material-symbols-outlined text-sm remove-tag-btn" data-ing="${ing}">close</button>
+                `;
+                tagContainer.appendChild(span);
+            });
+            
+            tagContainer.querySelectorAll('.remove-tag-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const ing = btn.getAttribute('data-ing');
+                    activeIngredients.delete(ing);
+                    renderIngredientTags();
+                    filterAndSortRecipes();
+                });
+            });
+        }
+
+        addIngredientInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                const val = addIngredientInput.value.trim();
+                if (val) {
+                    const capitalized = val.charAt(0).toUpperCase() + val.slice(1);
+                    activeIngredients.add(capitalized);
+                    addIngredientInput.value = '';
+                    renderIngredientTags();
+                    filterAndSortRecipes();
+                }
+            }
+        });
+
+        // Diet filters toggle
+        const dietButtons = document.querySelectorAll('#diet-filters button');
+        dietButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const diet = btn.getAttribute('data-diet');
+                if (activeDiet === diet) {
+                    activeDiet = null;
+                    btn.className = "px-4 py-2 rounded-full bg-surface-container text-on-surface-variant hover:bg-outline-variant/20 transition-colors text-label-sm font-label-sm";
+                } else {
+                    activeDiet = diet;
+                    dietButtons.forEach(b => {
+                        b.className = "px-4 py-2 rounded-full bg-surface-container text-on-surface-variant hover:bg-outline-variant/20 transition-colors text-label-sm font-label-sm";
+                    });
+                    btn.className = "px-4 py-2 rounded-full bg-primary-container text-on-primary-container text-label-sm font-label-sm";
+                }
+                filterAndSortRecipes();
+            });
+        });
+
+        // Meal type filters checklist
+        const mealItems = document.querySelectorAll('#meal-filters li');
+        mealItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const meal = item.getAttribute('data-meal');
+                const box = item.querySelector('.checkbox-box');
+                const icon = item.querySelector('.material-symbols-outlined');
+                const label = item.querySelector('.checkbox-label');
+                
+                if (activeMeal === meal) {
+                    activeMeal = null;
+                    box.className = "w-5 h-5 rounded border-2 border-outline group-hover:border-primary transition-colors flex items-center justify-center checkbox-box";
+                    icon.classList.add('opacity-0');
+                    label.className = "text-body-md text-on-surface-variant group-hover:text-primary checkbox-label";
+                } else {
+                    activeMeal = meal;
+                    mealItems.forEach(i => {
+                        const b = i.querySelector('.checkbox-box');
+                        const ic = i.querySelector('.material-symbols-outlined');
+                        const lb = i.querySelector('.checkbox-label');
+                        b.className = "w-5 h-5 rounded border-2 border-outline group-hover:border-primary transition-colors flex items-center justify-center checkbox-box";
+                        ic.classList.add('opacity-0');
+                        lb.className = "text-body-md text-on-surface-variant group-hover:text-primary checkbox-label";
+                    });
+                    
+                    box.className = "w-5 h-5 rounded bg-primary border-2 border-primary transition-colors flex items-center justify-center checkbox-box";
+                    icon.classList.remove('opacity-0');
+                    label.className = "text-body-md text-primary font-bold checkbox-label";
+                }
+                filterAndSortRecipes();
+            });
+        });
+
+        // Calorie Slider & Sorting
+        calorieSlider.addEventListener('input', () => {
+            maxCalories = parseInt(calorieSlider.value);
+            calorieSliderVal.textContent = `${maxCalories} kcal`;
+            filterAndSortRecipes();
+        });
+
+        sortSelect.addEventListener('change', () => {
+            activeSort = sortSelect.value;
+            filterAndSortRecipes();
+        });
+
+        window.resetFilters = function() {
+            activeDiet = null;
+            activeMeal = null;
+            activeIngredients.clear();
+            maxCalories = 1200;
+            searchQuery = '';
+            
+            dietButtons.forEach(btn => {
+                btn.className = "px-4 py-2 rounded-full bg-surface-container text-on-surface-variant hover:bg-outline-variant/20 transition-colors text-label-sm font-label-sm";
+            });
+            mealItems.forEach(i => {
+                const b = i.querySelector('.checkbox-box');
+                const ic = i.querySelector('.material-symbols-outlined');
+                const lb = i.querySelector('.checkbox-label');
+                b.className = "w-5 h-5 rounded border-2 border-outline group-hover:border-primary transition-colors flex items-center justify-center checkbox-box";
+                ic.classList.add('opacity-0');
+                lb.className = "text-body-md text-on-surface-variant group-hover:text-primary checkbox-label";
+            });
+            calorieSlider.value = 1200;
+            calorieSliderVal.textContent = "1200 kcal";
+            searchInputDesktop.value = '';
+            searchInputSidebar.value = '';
+            
+            renderIngredientTags();
+            filterAndSortRecipes();
+            showToast(currentLang === 'ko' ? "필터가 초기화되었습니다!" : "Filters reset successfully!");
+        }
+
+        // Filter and Sort core logic
+        function filterAndSortRecipes() {
+            let filtered = recipesData.filter(recipe => {
+                const title = recipe.title[currentLang].toLowerCase();
+                const diet = recipe.diet[currentLang].toLowerCase();
+                
+                if (searchQuery) {
+                    const query = searchQuery.toLowerCase().trim();
+                    const matchTitle = title.includes(query);
+                    const matchIng = recipe.ingredients.some(i => i.toLowerCase().includes(query));
+                    if (!matchTitle && !matchIng) return false;
+                }
+                
+                if (activeDiet) {
+                    const dietVal = recipe.diet.en;
+                    if (dietVal !== activeDiet && !recipe.tags.en.includes(activeDiet)) return false;
+                }
+                
+                if (activeMeal) {
+                    const mealVal = recipe.mealType.en;
+                    if (mealVal !== activeMeal) return false;
+                }
+                
+                if (activeIngredients.size > 0) {
+                    const matchesAny = recipe.ingredients.some(i => activeIngredients.has(i));
+                    if (!matchesAny) return false;
+                }
+                
+                if (recipe.calories > maxCalories) return false;
+                return true;
+            });
+            
+            if (activeSort === 'Most Recent') {
+                filtered.sort((a, b) => new Date(b.dateAdded) - new Date(a.dateAdded));
+            } else if (activeSort === 'Shortest Prep Time') {
+                filtered.sort((a, b) => a.prepTime - b.prepTime);
+            } else if (activeSort === 'Lowest Calories') {
+                filtered.sort((a, b) => a.calories - b.calories);
+            } else if (activeSort === 'Most Popular') {
+                filtered.sort((a, b) => b.popularity - a.popularity);
+            }
+            
+            renderRecipesGrid(filtered);
+        }
+
+        // Render to recipes grid
+        function renderRecipesGrid(list) {
+            gridContainer.innerHTML = '';
+            
+            if (list.length === 0) {
+                gridContainer.innerHTML = `
+                    <div class="col-span-full text-center py-20 bg-white rounded-2xl border border-dashed border-outline-variant/50">
+                        <span class="material-symbols-outlined text-[48px] text-on-surface-variant mb-4 opacity-50">search_off</span>
+                        <h3 class="text-body-lg font-bold text-on-surface" data-i18n="recipes-no-found">${i18n[currentLang]['recipes-no-found']}</h3>
+                        <p class="text-label-md text-on-surface-variant mt-2" data-i18n="recipes-no-found-sub">${i18n[currentLang]['recipes-no-found-sub']}</p>
+                        <button onclick="resetFilters()" class="mt-6 bg-primary text-on-primary px-6 py-3 rounded-lg font-label-md hover:bg-primary-container active:scale-95 transition-all" data-i18n="recipes-reset">${i18n[currentLang]['recipes-reset']}</button>
+                    </div>
+                `;
+                return;
+            }
+            
+            list.forEach(recipe => {
+                const isSaved = savedRecipes.has(recipe.id);
+                const title = recipe.title[currentLang];
+                const diet = recipe.diet[currentLang];
+                const card = document.createElement('article');
+                card.className = "bg-white rounded-xl overflow-hidden recipe-card-shadow group relative recipe-card cursor-pointer";
+                card.setAttribute('data-id', recipe.id);
+                card.innerHTML = `
+                    <div class="relative h-64 overflow-hidden">
+                        <div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" style="background-image: url('${recipe.image}')"></div>
+                        <div class="absolute top-4 right-4 z-10">
+                            <button class="w-10 h-10 rounded-full ${isSaved ? 'text-error bg-red-50' : 'bg-white/90'} backdrop-blur shadow-sm flex items-center justify-center hover:text-error transition-all duration-300 heart-btn">
+                                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' ${isSaved ? 1 : 0}">favorite</span>
+                            </button>
+                        </div>
+                        <div class="absolute bottom-4 left-4">
+                            <span class="px-3 py-1 bg-primary text-white text-label-sm font-label-sm rounded-lg">${diet}</span>
+                        </div>
+                    </div>
+                    <div class="p-6 text-left">
+                        <h4 class="text-headline-sm font-headline-sm mb-3 group-hover:text-primary transition-colors line-clamp-1">${title}</h4>
+                        <div class="flex items-center gap-6 text-on-surface-variant font-medium">
+                            <div class="flex items-center gap-1">
+                                <span class="material-symbols-outlined text-[18px]">schedule</span>
+                                <span class="text-label-md font-label-md">${recipe.prepTime} min</span>
+                            </div>
+                            <div class="flex items-center gap-1">
+                                <span class="material-symbols-outlined text-[18px]">local_fire_department</span>
+                                <span class="text-label-md font-label-md">${recipe.calories} kcal</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                card.addEventListener('click', (e) => {
+                    if (e.target.closest('.heart-btn')) return;
+                    openRecipeModal(recipe.id);
+                });
+                
+                const heartBtn = card.querySelector('.heart-btn');
+                heartBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    toggleFavorite(recipe.id, heartBtn);
+                });
+                
+                gridContainer.appendChild(card);
+            });
+        }
+
+
+        // ==================== CALORIE CALCULATOR LOGIC ====================
+        const ageInput = document.getElementById('age');
+        const weightInput = document.getElementById('weight');
+        const heightInput = document.getElementById('height');
+        const activitySelect = document.getElementById('activity');
+        const tdeeDisplay = document.getElementById('tdee-value');
+        const consumedDisplay = document.getElementById('consumed-kcal');
+        const gaugeRing = document.getElementById('gauge-ring');
+        const mealList = document.getElementById('meal-list');
+        const emptyState = document.getElementById('empty-state');
+        
+        const calcFoodInput = document.getElementById('ingredient-input');
+        const calcKcalInput = document.getElementById('calories-input');
+        const suggestionsBox = document.getElementById('food-suggestions');
+        const addMealBtn = document.getElementById('add-meal');
+
+        const proteinVal = document.getElementById('protein-val');
+        const carbsVal = document.getElementById('carbs-val');
+        const fatsVal = document.getElementById('fats-val');
+
+        // BMR and TDEE calculations
+        function updateCalculations() {
+            let bmr;
+            if (calculatorState.gender === 'male') {
+                bmr = (10 * calculatorState.weight) + (6.25 * calculatorState.height) - (5 * calculatorState.age) + 5;
+            } else {
+                bmr = (10 * calculatorState.weight) + (6.25 * calculatorState.height) - (5 * calculatorState.age) - 161;
+            }
+
+            calculatorState.tdee = Math.round(bmr * calculatorState.activity);
+            
+            tdeeDisplay.textContent = calculatorState.tdee.toLocaleString();
+            
+            const totalText = currentLang === 'ko' ? '하루' : 'Day';
+            const kcalValText = calculatorState.tdee.toLocaleString();
+            const consumedValText = calculatorState.consumed.toLocaleString();
+            consumedDisplay.textContent = `${consumedValText} / ${kcalValText} Kcal`;
+
+            // Macros (30/45/25 split)
+            const p = Math.round((calculatorState.tdee * 0.30) / 4);
+            const c = Math.round((calculatorState.tdee * 0.45) / 4);
+            const f = Math.round((calculatorState.tdee * 0.25) / 9);
+
+            proteinVal.textContent = `${p}g`;
+            carbsVal.textContent = `${c}g`;
+            fatsVal.textContent = `${f}g`;
+
+            // Gauge Rotation
+            const ratio = Math.min(calculatorState.consumed / calculatorState.tdee, 1);
+            const deg = 0.125 + (ratio * 0.5);
+            gaugeRing.style.transform = `rotate(${deg}turn)`;
+        }
+
+        // Listeners for calculator form input
+        document.querySelectorAll('#view-calculator .gender-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                calculatorState.gender = e.target.dataset.gender;
+                document.querySelectorAll('#view-calculator .gender-btn').forEach(b => {
+                    b.className = "gender-btn flex-1 py-3 px-4 rounded-lg border border-outline bg-surface-container text-on-surface font-label-md transition-all";
+                });
+                e.target.className = "gender-btn flex-1 py-3 px-4 rounded-lg border border-primary bg-primary text-on-primary font-label-md transition-all shadow-md";
+                updateCalculations();
+            });
+        });
+
+        [ageInput, weightInput, heightInput, activitySelect].forEach(input => {
+            input.addEventListener('input', () => {
+                calculatorState[input.id] = parseFloat(input.value) || 0;
+                updateCalculations();
+            });
+        });
+
+        // Food autocomplete suggestion logic
+        calcFoodInput.addEventListener('input', () => {
+            const val = calcFoodInput.value.toLowerCase().trim();
+            if (!val) {
+                suggestionsBox.classList.add('hidden');
+                return;
+            }
+
+            const filtered = foodDb.filter(f => 
+                f.name.toLowerCase().includes(val) || 
+                f.nameKr.includes(val)
+            );
+
+            if (filtered.length === 0) {
+                suggestionsBox.classList.add('hidden');
+                return;
+            }
+
+            suggestionsBox.innerHTML = '';
+            filtered.forEach(f => {
+                const displayName = currentLang === 'ko' ? `${f.nameKr} (${f.name})` : `${f.name} (${f.nameKr})`;
+                const div = document.createElement('div');
+                div.className = "px-4 py-2 hover:bg-surface-container cursor-pointer text-body-md flex justify-between";
+                div.innerHTML = `<span>${displayName}</span><span class="text-primary font-bold">${f.kcal} kcal</span>`;
+                div.addEventListener('click', () => {
+                    calcFoodInput.value = displayName;
+                    calcKcalInput.value = f.kcal;
+                    suggestionsBox.classList.add('hidden');
+                });
+                suggestionsBox.appendChild(div);
+            });
+            suggestionsBox.classList.remove('hidden');
+        });
+
+        document.addEventListener('click', (e) => {
+            if (e.target !== calcFoodInput && e.target !== suggestionsBox) {
+                suggestionsBox.classList.add('hidden');
+            }
+        });
+
+        // Add Meal Log
+        addMealBtn.addEventListener('click', () => {
+            const name = calcFoodInput.value.trim();
+            const kcalVal = parseInt(calcKcalInput.value);
+            
+            if (!name) {
+                showToast(currentLang === 'ko' ? "음식명을 입력해 주세요!" : "Please enter a food name!");
+                return;
+            }
+            if (isNaN(kcalVal) || kcalVal <= 0) {
+                showToast(currentLang === 'ko' ? "올바른 칼로리 값을 입력해 주세요!" : "Please enter a valid calorie amount!");
+                return;
+            }
+
+            const newMeal = { id: Date.now(), name, kcal: kcalVal };
+            calculatorState.meals.push(newMeal);
+            calculatorState.consumed += kcalVal;
+            
+            calcFoodInput.value = '';
+            calcKcalInput.value = '';
+            
+            renderMeals();
+            updateCalculations();
+            
+            const addedMsg = currentLang === 'ko' ? 
+                `식단 기록에 ${name} (${kcalVal} Kcal)이 추가되었습니다!` : 
+                `Added ${name} (${kcalVal} Kcal) to meal log!`;
+            showToast(addedMsg);
+        });
+
+        function renderMeals() {
+            if (calculatorState.meals.length > 0) {
+                emptyState.classList.add('hidden');
+            } else {
+                emptyState.classList.remove('hidden');
+                emptyState.innerHTML = i18n[currentLang]['calc-empty-log'];
+            }
+
+            mealList.innerHTML = '';
+            calculatorState.meals.forEach(meal => {
+                const div = document.createElement('div');
+                div.className = "flex justify-between items-center p-4 bg-white rounded-lg border border-outline-variant hover:border-primary transition-all group";
+                div.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <span class="material-symbols-outlined text-primary-container">restaurant</span>
+                        <span class="font-label-md text-on-surface">${meal.name}</span>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <span class="text-label-md font-bold text-primary">${meal.kcal} Kcal</span>
+                        <button onclick="removeMeal(${meal.id})" class="material-symbols-outlined text-on-surface-variant hover:text-error opacity-0 group-hover:opacity-100 transition-opacity">delete</button>
+                    </div>
+                `;
+                mealList.prepend(div);
+            });
+        }
+
+        window.removeMeal = function(id) {
+            const index = calculatorState.meals.findIndex(m => m.id === id);
+            if (index > -1) {
+                const name = calculatorState.meals[index].name;
+                calculatorState.consumed -= calculatorState.meals[index].kcal;
+                calculatorState.meals.splice(index, 1);
+                renderMeals();
+                updateCalculations();
+                
+                const removeMsg = currentLang === 'ko' ? 
+                    `식사 기록에서 ${name} 항목을 삭제했습니다.` : 
+                    `Removed ${name} from meal log.`;
+                showToast(removeMsg);
+            }
+        };
+
+
+        // ==================== WELLNESS VIEW LOGIC ====================
+        
+        // Render Workouts List dynamically to support multilingual translations
+        function renderWorkoutsList() {
+            const container = document.getElementById('workouts-list-container');
+            if (!container) return;
+            container.innerHTML = '';
+            
+            Object.keys(workoutsDb).forEach(key => {
+                const w = workoutsDb[key];
+                const title = w.title[currentLang];
+                const type = w.type[currentLang];
+                const level = w.level[currentLang];
+                const equip = w.equip[currentLang];
+                const target = w.target[currentLang];
+                
+                const card = document.createElement('div');
+                card.className = "bg-surface rounded-2xl p-4 flex gap-4 items-center shadow-sm hover:shadow-md transition-shadow group cursor-pointer border border-outline-variant/20 workout-card";
+                card.setAttribute('data-workout', key);
+                card.innerHTML = `
+                    <div class="w-24 h-24 rounded-xl overflow-hidden shrink-0 relative">
+                        <div class="w-full h-full bg-cover bg-center" style="background-image: url('${w.image}')"></div>
+                        <div class="absolute inset-0 flex items-center justify-center bg-black/20 group-hover:bg-black/10 transition-colors">
+                            <span class="material-symbols-outlined text-white text-3xl" style="font-variation-settings: 'FILL' 1;">play_circle</span>
+                        </div>
+                    </div>
+                    <div class="flex-grow text-left">
+                        <div class="flex justify-between items-start">
+                            <h5 class="font-bold text-on-surface">${title}</h5>
+                            <span class="bg-tertiary-fixed text-on-tertiary-fixed px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider">${level}</span>
+                        </div>
+                        <p class="text-label-sm text-on-surface-variant mt-1">${w.duration} Mins • ${type}</p>
+                        <div class="flex gap-2 mt-2">
+                            <span class="bg-surface-container text-on-surface-variant px-2 py-0.5 rounded-full text-[10px]">${equip}</span>
+                            <span class="bg-surface-container text-on-surface-variant px-2 py-0.5 rounded-full text-[10px]">${target}</span>
+                        </div>
+                    </div>
+                `;
+                
+                card.addEventListener('click', () => openTimerModal(key));
+                container.appendChild(card);
+            });
+        }
+
+        // Water intake Logger
+        const hydrationRing = document.getElementById('hydration-ring');
+        const hydrationPercent = document.getElementById('hydration-percent');
+        const hydrationText = document.getElementById('hydration-text');
+        const addWater250 = document.getElementById('add-water-250');
+        const addWater500 = document.getElementById('add-water-500');
+
+        function updateHydrationUI() {
+            const percent = Math.round((hydration / hydrationGoal) * 100);
+            hydrationPercent.textContent = `${percent}%`;
+            
+            const hydrationValText = currentLang === 'ko' ? 
+                `오늘 하루 ${hydration.toFixed(2)}L / ${hydrationGoal}L 마심` : 
+                `${hydration.toFixed(2)}L / ${hydrationGoal}L achieved today`;
+            hydrationText.textContent = hydrationValText;
+            
+            const ratio = Math.min(hydration / hydrationGoal, 1);
+            const offset = 251.2 * (1 - ratio);
+            hydrationRing.style.strokeDashoffset = offset;
+        }
+
+        addWater250.addEventListener('click', () => {
+            hydration += 0.25;
+            updateHydrationUI();
+            showToast(currentLang === 'ko' ? "물 250ml를 기록했습니다!" : "Logged 250ml of water!");
+        });
+
+        addWater500.addEventListener('click', () => {
+            hydration += 0.50;
+            updateHydrationUI();
+            showToast(currentLang === 'ko' ? "물 500ml를 기록했습니다!" : "Logged 500ml of water!");
+        });
+
+        // Workout active burn logger
+        const activeBurnBar = document.getElementById('active-burn-bar');
+        const activeBurnText = document.getElementById('active-burn-text');
+        const logWorkoutExp = document.getElementById('log-workout-exp');
+
+        logWorkoutExp.addEventListener('click', () => {
+            activeBurn += 200;
+            const percent = Math.min((activeBurn / activeBurnGoal) * 100, 100);
+            activeBurnBar.style.width = `${percent}%`;
+            activeBurnText.textContent = `${activeBurn.toLocaleString()} / ${activeBurnGoal.toLocaleString()} KCAL`;
+            showToast(currentLang === 'ko' ? "운동 소모 칼로리 200 kcal 추가 등록!" : "Logged 200 kcal workout burn!");
+        });
+
+        // Workout Timer Modal Controls
+        const timerModal = document.getElementById('workout-timer-modal');
+        const closeTimerBtn = document.getElementById('close-timer-modal');
+        const timerTitle = document.getElementById('timer-workout-title');
+        const timerType = document.getElementById('timer-workout-type');
+        
+        const timerDisplay = document.getElementById('timer-display');
+        const timerProgress = document.getElementById('timer-progress');
+        const timerStartBtn = document.getElementById('timer-start-btn');
+        const timerPauseBtn = document.getElementById('timer-pause-btn');
+        const timerResetBtn = document.getElementById('timer-reset-btn');
+
+        let countdownInterval = null;
+        let timerSecondsLeft = 0;
+        let totalWorkoutSeconds = 0;
+
+        function openTimerModal(workoutKey) {
+            const w = workoutsDb[workoutKey];
+            if (!w) return;
+
+            timerTitle.textContent = w.title[currentLang];
+            timerType.textContent = `${w.duration} Mins • ${w.type[currentLang]}`;
+            
+            // Set Timer
+            totalWorkoutSeconds = w.duration * 60;
+            timerSecondsLeft = totalWorkoutSeconds;
+            
+            updateTimerDisplay();
+            resetTimerInterval();
+
+            timerModal.classList.remove('opacity-0', 'pointer-events-none');
+            timerModal.querySelector('.transform').classList.remove('scale-95');
+            timerModal.querySelector('.transform').classList.add('scale-100');
+        }
+
+        function updateTimerDisplay() {
+            const mins = Math.floor(timerSecondsLeft / 60);
+            const secs = timerSecondsLeft % 60;
+            timerDisplay.textContent = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+            
+            const ratio = timerSecondsLeft / totalWorkoutSeconds;
+            const offset = 502.6 * (1 - ratio);
+            timerProgress.style.strokeDashoffset = offset;
+        }
+
+        function resetTimerInterval() {
+            clearInterval(countdownInterval);
+            countdownInterval = null;
+            timerStartBtn.classList.remove('hidden');
+            timerPauseBtn.classList.add('hidden');
+        }
+
+        timerStartBtn.addEventListener('click', () => {
+            if (timerSecondsLeft <= 0) return;
+            
+            timerStartBtn.classList.add('hidden');
+            timerPauseBtn.classList.remove('hidden');
+            
+            countdownInterval = setInterval(() => {
+                timerSecondsLeft--;
+                updateTimerDisplay();
+                
+                if (timerSecondsLeft <= 0) {
+                    resetTimerInterval();
+                    showToast(currentLang === 'ko' ? "운동 완료! 정말 수고하셨습니다!" : "Workout complete! Awesome job!", true);
+                    // Add workout calories to active burn
+                    activeBurn += 150;
+                    const percent = Math.min((activeBurn / activeBurnGoal) * 100, 100);
+                    activeBurnBar.style.width = `${percent}%`;
+                    activeBurnText.textContent = `${activeBurn.toLocaleString()} / ${activeBurnGoal.toLocaleString()} KCAL`;
+                }
+            }, 1000);
+        });
+
+        timerPauseBtn.addEventListener('click', () => {
+            resetTimerInterval();
+        });
+
+        timerResetBtn.addEventListener('click', () => {
+            resetTimerInterval();
+            timerSecondsLeft = totalWorkoutSeconds;
+            updateTimerDisplay();
+        });
+
+        function closeTimerModal() {
+            resetTimerInterval();
+            timerModal.classList.add('opacity-0', 'pointer-events-none');
+            timerModal.querySelector('.transform').classList.remove('scale-100');
+            timerModal.querySelector('.transform').classList.add('scale-95');
+        }
+        
+        closeTimerBtn.addEventListener('click', closeTimerModal);
+        timerModal.addEventListener('click', (e) => {
+            if (e.target === timerModal) closeTimerModal();
+        });
+
+        // Custom Plan Calendar Generator
+        const planModal = document.getElementById('custom-plan-modal');
+        const closePlanModalBtn = document.getElementById('close-plan-modal');
+        const openPlanWizardBtn = document.getElementById('open-plan-wizard-btn');
+        
+        const planStep1 = document.getElementById('plan-step-1');
+        const planStep2 = document.getElementById('plan-step-2');
+        const planStep3 = document.getElementById('plan-step-3');
+        const planSteps = [planStep1, planStep2, planStep3];
+        
+        const planNext1 = document.getElementById('plan-next-1');
+        const planPrev2 = document.getElementById('plan-prev-2');
+        const planSubmit = document.getElementById('plan-submit');
+        const planDone = document.getElementById('plan-done');
+        
+        const generatedPlanSummary = document.getElementById('generated-plan-summary');
+        const generatedPlanCalendar = document.getElementById('generated-plan-calendar');
+        
+        let selectedGoal = '';
+        
+        openPlanWizardBtn.addEventListener('click', () => {
+            selectedGoal = '';
+            // Reset Step 1 buttons
+            document.querySelectorAll('.goal-select-btn').forEach(btn => {
+                btn.className = "goal-select-btn p-6 rounded-xl border-2 border-outline-variant hover:border-primary text-left transition-all flex flex-col gap-2 cursor-pointer bg-white w-full";
+            });
+            planNext1.disabled = true;
+            
+            showStep(1);
+            planModal.classList.remove('opacity-0', 'pointer-events-none');
+            planModal.querySelector('.transform').classList.remove('scale-95');
+            planModal.querySelector('.transform').classList.add('scale-100');
+        });
+
+        function showStep(stepNum) {
+            planSteps.forEach((step, idx) => {
+                if (idx + 1 === stepNum) {
+                    step.classList.remove('hidden');
+                } else {
+                    step.classList.add('hidden');
+                }
+            });
+        }
+
+        planNext1.addEventListener('click', () => showStep(2));
+        planPrev2.addEventListener('click', () => showStep(1));
+        
+        planSubmit.addEventListener('click', () => {
+            const level = document.querySelector('input[name="level-select"]:checked').value;
+            generateWellnessCalendar(selectedGoal, level);
+            showStep(3);
+        });
+
+        planDone.addEventListener('click', () => {
+            planModal.classList.add('opacity-0', 'pointer-events-none');
+            planModal.querySelector('.transform').classList.remove('scale-100');
+            planModal.querySelector('.transform').classList.add('scale-95');
+        });
+
+        closePlanModalBtn.addEventListener('click', () => {
+            planModal.classList.add('opacity-0', 'pointer-events-none');
+            planModal.querySelector('.transform').classList.remove('scale-100');
+            planModal.querySelector('.transform').classList.add('scale-95');
+        });
+
+        planModal.addEventListener('click', (e) => {
+            if (e.target === planModal) closePlanModalBtn.click();
+        });
+
+        // 4-Week Wellness Plan Generator Localized
+        function generateWellnessCalendar(goal, level) {
+            const summaryText = currentLang === 'ko' ? 
+                `맞춤형 알고리즘을 통해 생성된 <strong>${level}</strong> 회원 전용 <strong>${goal} 4주 플랜 스케줄</strong>입니다.` : 
+                `Our algorithm has customized a <strong>4-Week ${goal} Guide</strong> tailored for an <strong>${level}</strong> lifestyle.`;
+            generatedPlanSummary.innerHTML = summaryText;
+            
+            let schedule = [];
+            if (goal === 'Weight Loss') {
+                schedule = [
+                    { day: { en: "Mon", ko: "월" }, workout: { en: "Core Ignition Flow (15 min)", ko: "코어 파워 플로우 (15분)" }, nutrition: { en: "Increase protein to 150g, zesty glow bowls", ko: "단백질 섭취를 150g으로 증량, 녹색 아보카도 샐러드 식단" } },
+                    { day: { en: "Tue", ko: "화" }, workout: { en: "Brisk walk (30 min)", ko: "빠르게 걷기 (30분)" }, nutrition: { en: "Include fiber-rich greens first for dinner", ko: "식이섬유가 풍부한 채소 위주로 저녁 식사 시작" } },
+                    { day: { en: "Wed", ko: "수" }, workout: { en: "Lower Body Sculpt (20 min)", ko: "하체 조각 웨이트 (20분)" }, nutrition: { en: "Snack on Greek yogurt with berries", ko: "간식으로 과일을 얹은 무설탕 그릭 요거트 섭취" } },
+                    { day: { en: "Thu", ko: "목" }, workout: { en: "Active Recovery / Stretching", ko: "가벼운 스트레칭 및 휴식" }, nutrition: { en: "Limit carb intake, focus on salmon dinner", ko: "탄수화물을 제한하고 구운 연어 아스파라거스 저녁 식사" } },
+                    { day: { en: "Fri", ko: "금" }, workout: { en: "Core Ignition Flow (15 min)", ko: "코어 파워 플로우 (15분)" }, nutrition: { en: "Hydrate properly, add sea salt to water", ko: "적정 수분량 섭취, 물에 천연 소금 한 꼬집 추가" } },
+                    { day: { en: "Sat", ko: "토" }, workout: { en: "Outdoor jogging (40 min)", ko: "야외 조깅 또는 가벼운 러닝 (40분)" }, nutrition: { en: "Whole-foods only, home-cooked salad bowls", ko: "가공식품 금지, 가정식 샐러드 보울 위주 섭취" } },
+                    { day: { en: "Sun", ko: "일" }, workout: { en: "Rest & Stretch", ko: "완전 휴식 및 스트레칭" }, nutrition: { en: "Stop eating 3 hours before sleep", ko: "취침 3시간 전 금식 (수면 유해 방지)" } }
+                ];
+            } else if (goal === 'Build Muscle') {
+                schedule = [
+                    { day: { en: "Mon", ko: "월" }, workout: { en: "Lower Body Sculpt (20 min)", ko: "하체 조각 웨이트 (20분)" }, nutrition: { en: "High protein wild salmon dinner", ko: "고단백질 연어 필레 구이 저녁 식사" } },
+                    { day: { en: "Tue", ko: "화" }, workout: { en: "Core Ignition Flow (15 min)", ko: "코어 파워 플로우 (15분)" }, nutrition: { en: "Snack on almond butter and banana", ko: "간식으로 바나나와 아몬드 버터 1큰술" } },
+                    { day: { en: "Wed", ko: "수" }, workout: { en: "Rest & Hydrate", ko: "휴식 및 수분 집중 섭취" }, nutrition: { en: "Protein shake post-recovery", ko: "회복용 단백질 쉐이크 섭취 (+140kcal)" } },
+                    { day: { en: "Thu", ko: "목" }, workout: { en: "Lower Body Sculpt (20 min)", ko: "하체 조각 웨이트 (20분)" }, nutrition: { en: "High protein: chicken breast & rice", ko: "닭가슴살과 현미밥 식단으로 풍부한 탄수화물/단백질 공급" } },
+                    { day: { en: "Fri", ko: "금" }, workout: { en: "Core Ignition Flow (15 min)", ko: "코어 파워 플로우 (15분)" }, nutrition: { en: "Maintain positive calorie balance", ko: "근육 합성을 위한 잉여 칼로리 밸런스 유지" } },
+                    { day: { en: "Sat", ko: "토" }, workout: { en: "Bodyweight strength workouts", ko: "기본 맨몸 전신 근력 운동" }, nutrition: { en: "Overnight berry chia seed breakfast", ko: "식이섬유가 풍부한 오버나이트 치아시드 푸딩 아침 식사" } },
+                    { day: { en: "Sun", ko: "일" }, workout: { en: "Rest & Foam Roll", ko: "폼롤러 마사지 및 스트레칭" }, nutrition: { en: "High magnesium dinner, sleep sync check", ko: "수면 질 향상을 위한 마그네슘이 풍부한 견과류 섭취" } }
+                ];
+            } else if (goal === 'Flexibility') {
+                schedule = [
+                    { day: { en: "Mon", ko: "월" }, workout: { en: "Sunrise Mobility (10 min)", ko: "일출 모빌리티 스트레칭 (10분)" }, nutrition: { en: "Mindful eating, chew food slowly", ko: "마음챙김 식사법 적용, 음식을 30번씩 씹어 삼키기" } },
+                    { day: { en: "Tue", ko: "화" }, workout: { en: "Joint flexibility stretching", ko: "전신 관절 가동성 향상 요가" }, nutrition: { en: "Drink green tea, focus on antioxidants", ko: "녹차 섭취 및 항산화 물질이 가득한 베리류 섭취" } },
+                    { day: { en: "Wed", ko: "수" }, workout: { en: "Sunrise Mobility (10 min)", ko: "일출 모빌리티 스트레칭 (10분)" }, nutrition: { en: "Detoxify, zero processed sugars", ko: "완전한 디지털 및 가공당 디톡스 데이" } },
+                    { day: { en: "Thu", ko: "목" }, workout: { en: "Rest & Meditation", ko: "완전 휴식 및 마음챙김 명상 (10분)" }, nutrition: { en: "Electrolyte rich water, add avocado", ko: "미네랄이 풍부한 식수 및 아보카도 섭취" } },
+                    { day: { en: "Fri", ko: "금" }, workout: { en: "Sunrise Mobility (10 min)", ko: "일출 모빌리티 스트레칭 (10분)" }, nutrition: { en: "Light vegan meal plan, quinoa salads", ko: "가벼운 비건 식단, 퀴노아 샐러드 보울 점심" } },
+                    { day: { en: "Sat", ko: "토" }, workout: { en: "Yoga flow (30 min)", ko: "전신 이완 요가 플로우 (30분)" }, nutrition: { en: "Eat fresh local berries, seeds", ko: "유기농 과일 및 불포화지방산이 풍부한 씨앗류 섭취" } },
+                    { day: { en: "Sun", ko: "일" }, workout: { en: "Mindfulness walking & Rest", ko: "공원 마음챙김 걷기 및 가벼운 휴식" }, nutrition: { en: "Fast overnight for 12 hours", ko: "12시간 동안의 야간 간헐적 단식 유지" } }
+                ];
+            } else {
+                schedule = [
+                    { day: { en: "Mon", ko: "월" }, workout: { en: "Brisk morning walk (20 min)", ko: "가벼운 아침 공원 산책 (20분)" }, nutrition: { en: "Balanced macros (30/45/25 split)", ko: "탄단지 30/45/25 비율의 영양소 섭취" } },
+                    { day: { en: "Tue", ko: "화" }, workout: { en: "Sunrise Mobility (10 min)", ko: "일출 모빌리티 스트레칭 (10분)" }, nutrition: { en: "Avoid screens 1.5h before bed", ko: "수면 유도 호르몬 분비를 위해 스마트폰 방치" } },
+                    { day: { en: "Wed", ko: "수" }, workout: { en: "Lower Body Sculpt (20 min)", ko: "하체 조각 웨이트 (20분)" }, nutrition: { en: "Add leafy greens to dinner plate", ko: "저녁 식사에 케일 및 시금치 다량 추가" } },
+                    { day: { en: "Thu", ko: "목" }, workout: { en: "Stretching & Walking", ko: "가벼운 스트레칭 및 걷기 운동" }, nutrition: { en: "Hydrate with 2.8L of mineral water", ko: "일일 수분 공급 목표인 2.8L of 식수 섭취" } },
+                    { day: { en: "Fri", ko: "금" }, workout: { en: "Core Ignition Flow (15 min)", ko: "코어 파워 플로우 (15분)" }, nutrition: { en: "Avoid caffeine after 2:00 PM", ko: "오후 2시 이후 카페인 음료 완전 섭취 제한" } },
+                    { day: { en: "Sat", ko: "토" }, workout: { en: "Outdoor walking / hiking", ko: "야외 하이킹 또는 가벼운 둘레길 산책" }, nutrition: { en: "Mindful Sunday meal-prep shopping list", ko: "일주일 치 샐러드 식재료 및 식단 장보기" } },
+                    { day: { en: "Sun", ko: "일" }, workout: { en: "Deep rest & sleeping focus", ko: "충분한 수면 유도 및 피로 해소" }, nutrition: { en: "Healthy breakfast: oats and eggs", ko: "든든한 오트밀 죽 및 아침 달걀 요리 섭취" } }
+                ];
+            }
+
+            generatedPlanCalendar.innerHTML = '';
+            schedule.forEach(item => {
+                const day = item.day[currentLang];
+                const workout = item.workout[currentLang];
+                const nutrition = item.nutrition[currentLang];
+                
+                const row = document.createElement('div');
+                row.className = "flex items-start gap-4 pb-3 border-b border-outline-variant/30";
+                row.innerHTML = `
+                    <span class="w-12 text-label-md font-bold text-primary shrink-0">${day}</span>
+                    <div class="flex-grow text-left">
+                        <p class="text-label-md font-semibold text-on-surface flex items-center gap-1">
+                            <span class="material-symbols-outlined text-[16px] text-secondary">fitness_center</span> ${workout}
+                        </p>
+                        <p class="text-label-sm text-on-surface-variant flex items-center gap-1 mt-0.5">
+                            <span class="material-symbols-outlined text-[16px] text-primary">eco</span> ${nutrition}
+                        </p>
+                    </div>
+                `;
+                generatedPlanCalendar.appendChild(row);
+            });
+        }
+
+        // Article Reading Modal
+        const articleModal = document.getElementById('article-modal');
+        const closeArticleModalBtn = document.getElementById('close-article-modal');
+        const articleModalContent = document.getElementById('article-modal-content');
+
+        function openArticleModal(articleKey) {
+            const art = articlesDb[articleKey];
+            if (!art) return;
+
+            articleModalContent.innerHTML = `
+                <div class="rounded-xl overflow-hidden aspect-video mb-6 relative">
+                    <img class="w-full h-full object-cover" src="${art.image}" alt="${art.title[currentLang]}">
+                    <div class="absolute bottom-4 left-4">
+                        <span class="px-3 py-1 bg-primary text-white text-label-sm font-label-sm rounded-lg">${art.category[currentLang]}</span>
+                    </div>
+                </div>
+                <h2 class="text-headline-sm md:text-headline-md font-headline-md text-primary mb-6">${art.title[currentLang]}</h2>
+                <div class="text-body-lg text-on-surface-variant leading-relaxed whitespace-pre-line prose text-left">
+                    ${art.content[currentLang]}
+                </div>
+            `;
+
+            articleModal.classList.remove('opacity-0', 'pointer-events-none');
+            articleModal.querySelector('.transform').classList.remove('scale-95');
+            articleModal.querySelector('.transform').classList.add('scale-100');
+        }
+
+        function closeArticleModal() {
+            articleModal.classList.add('opacity-0', 'pointer-events-none');
+            articleModal.querySelector('.transform').classList.remove('scale-100');
+            articleModal.querySelector('.transform').classList.add('scale-95');
+        }
+
+        closeArticleModalBtn.addEventListener('click', closeArticleModal);
+        articleModal.addEventListener('click', (e) => {
+            if (e.target === articleModal) closeArticleModal();
+        });
+
+        // Click handler for article cards
+        document.querySelectorAll('.article-card').forEach(card => {
+            card.addEventListener('click', () => {
+                const key = card.getAttribute('data-article');
+                openArticleModal(key);
+            });
+        });
+
+        // ==================== WIZARD OPTIONS POPULATION FOR I18N ====================
+        function renderGoalsWizardOptions() {
+            const container = document.getElementById('goal-options-container');
+            if (!container) return;
+            
+            const goals = [
+                { id: "Weight Loss", icon: "local_fire_department", color: "text-secondary", titleEn: "Weight Loss", titleKo: "체중 감량", descEn: "Burn active calories & stabilize blood sugar", descKo: "활동 칼로리 소비 촉진 및 혈당 수치 안정을 돕습니다." },
+                { id: "Build Muscle", icon: "fitness_center", color: "text-primary", titleEn: "Build Muscle", titleKo: "근육 증가", descEn: "Focus on protein-rich diets & core strength", descKo: "고단백 식단 및 신체 코어 강도를 향상시킵니다." },
+                { id: "Flexibility", icon: "self_improvement", color: "text-tertiary", titleEn: "Flexibility & Recovery", titleKo: "유연성 및 회복", descEn: "Sunrise mobility flow & mindful practices", descKo: "모빌리티 웜업 및 마음챙김 스트레칭을 가이드합니다." },
+                { id: "General Vitality", icon: "eco", color: "text-primary-fixed-dim", titleEn: "General Vitality", titleKo: "일반 활력", descEn: "Balanced macros, daily walking & sleep tips", descKo: "균형 잡힌 균형 영양, 하루 걷기 및 수면 위생을 맞춤 처방합니다." }
+            ];
+
+            // Re-render
+            const currentSelectedGoal = selectedGoal;
+            container.innerHTML = '';
+            goals.forEach(g => {
+                const title = currentLang === 'ko' ? g.titleKo : g.titleEn;
+                const desc = currentLang === 'ko' ? g.descKo : g.descEn;
+                const isSelected = currentSelectedGoal === g.id;
+                
+                const btn = document.createElement('button');
+                btn.className = isSelected ? 
+                    "goal-select-btn p-6 rounded-xl border-2 border-primary bg-primary/5 text-left transition-all flex flex-col gap-2 cursor-pointer w-full" :
+                    "goal-select-btn p-6 rounded-xl border-2 border-outline-variant hover:border-primary text-left transition-all flex flex-col gap-2 cursor-pointer bg-white w-full";
+                btn.setAttribute('data-goal', g.id);
+                btn.innerHTML = `
+                    <span class="material-symbols-outlined ${g.color} text-3xl">${g.icon}</span>
+                    <span class="font-bold text-on-surface">${title}</span>
+                    <span class="text-label-sm text-on-surface-variant">${desc}</span>
+                `;
+                
+                btn.addEventListener('click', () => {
+                    selectedGoal = g.id;
+                    container.querySelectorAll('.goal-select-btn').forEach(b => {
+                        b.className = "goal-select-btn p-6 rounded-xl border-2 border-outline-variant hover:border-primary text-left transition-all flex flex-col gap-2 cursor-pointer bg-white w-full";
+                    });
+                    btn.className = "goal-select-btn p-6 rounded-xl border-2 border-primary bg-primary/5 text-left transition-all flex flex-col gap-2 cursor-pointer w-full";
+                    planNext1.disabled = false;
+                });
+                
+                container.appendChild(btn);
+            });
+        }
+
+        function renderLevelWizardOptions() {
+            const container = document.getElementById('level-options-container');
+            if (!container) return;
+            
+            const levels = [
+                { id: "Beginner", labelEn: "Beginner", labelKo: "초급자", descEn: "Just getting started or returning after a break (1-2 times/week)", descKo: "이제 막 시작했거나 오랜만에 다시 시작하는 유저 (주 1~2회)" },
+                { id: "Intermediate", labelEn: "Intermediate", labelKo: "중급자", descEn: "Moderately active, familiar with bodyweight movements (3-4 times/week)", descKo: "평소 운동을 어느 정도 하며, 동작들이 익숙한 유저 (주 3~4회)" },
+                { id: "Advanced", labelEn: "Advanced", labelKo: "상급자", descEn: "Highly active, looking for a progressive challenge (5+ times/week)", descKo: "고강도 트레이닝 및 매일 꾸준히 체력을 관리하는 유저 (주 5회 이상)" }
+            ];
+
+            const checkedVal = document.querySelector('input[name="level-select"]:checked') ? 
+                document.querySelector('input[name="level-select"]:checked').value : 'Beginner';
+
+            container.innerHTML = '';
+            levels.forEach(l => {
+                const label = currentLang === 'ko' ? l.labelKo : l.labelEn;
+                const desc = currentLang === 'ko' ? l.descKo : l.descEn;
+                const isChecked = checkedVal === l.id;
+                
+                const wrapper = document.createElement('label');
+                wrapper.className = "flex items-center gap-3 p-4 rounded-xl border border-outline-variant hover:border-primary cursor-pointer transition-colors text-left w-full";
+                wrapper.innerHTML = `
+                    <input type="radio" name="level-select" value="${l.id}" class="text-primary focus:ring-primary" ${isChecked ? 'checked' : ''}>
+                    <div>
+                        <p class="font-bold text-on-surface">${label}</p>
+                        <p class="text-label-sm text-on-surface-variant">${desc}</p>
+                    </div>
+                `;
+                container.appendChild(wrapper);
+            });
+        }
+
+        // ==================== INITS & LOADINGS ====================
+        // Global setups
+        updateCalculations();
+        
+        // Setup initial default view (home)
+        switchTab('home');
+
+        // Check window hash for deep links
+        window.addEventListener('load', () => {
+            const hash = window.location.hash;
+            if (hash === '#recipes') {
+                switchTab('recipes');
+            } else if (hash === '#calculator') {
+                switchTab('calculator');
+            } else if (hash === '#tips') {
+                switchTab('wellness', 'tips');
+            } else if (hash === '#workouts') {
+                switchTab('wellness', 'workouts');
+            }
+        });
+
+        // Set initial language from localStorage or default
+        applyLanguage(currentLang);
+    </script>
+    
+    <!-- Script overrides and bindings -->
+    <script>
+        // Timer Start/Stop binding
+        const timerStartBtn = document.getElementById('timer-start-btn');
+        const timerPauseBtn = document.getElementById('timer-pause-btn');
+        const timerResetBtn = document.getElementById('timer-reset-btn');
+
+        timerStartBtn.addEventListener('click', () => {
+            if (timerSecondsLeft <= 0) return;
+            timerStartBtn.classList.add('hidden');
+            timerPauseBtn.classList.remove('hidden');
+            
+            countdownInterval = setInterval(() => {
+                timerSecondsLeft--;
+                updateTimerDisplay();
+                
+                if (timerSecondsLeft <= 0) {
+                    resetTimerInterval();
+                    showToast(currentLang === 'ko' ? "운동 완료! 정말 수고하셨습니다!" : "Workout complete! Awesome job!", true);
+                    
+                    activeBurn += 150;
+                    const percent = Math.min((activeBurn / activeBurnGoal) * 100, 100);
+                    activeBurnBar.style.width = `${percent}%`;
+                    activeBurnText.textContent = `${activeBurn.toLocaleString()} / ${activeBurnGoal.toLocaleString()} KCAL`;
+                }
+            }, 1000);
+        });
+
+        timerPauseBtn.addEventListener('click', resetTimerInterval);
+        timerResetBtn.addEventListener('click', () => {
+            resetTimerInterval();
+            timerSecondsLeft = totalWorkoutSeconds;
+            updateTimerDisplay();
+        });
+
+        function resetTimerInterval() {
+            clearInterval(countdownInterval);
+            countdownInterval = null;
+            timerStartBtn.classList.remove('hidden');
+            timerPauseBtn.classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
